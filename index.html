@@ -1,12 +1,24 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.3 · Treino livre</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.4 · Treino livre</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
 @media(max-width:450px){nav button{font-size:13px;padding:0 9px;gap:4px}nav button svg:last-child:not(:first-child){display:none}}@media(max-width:390px){nav button{font-size:12px;padding:0 6px}nav button:not(.square) svg{display:none}footer button:not(#mix){min-width:60px;padding:0 5px}}@media(max-height:580px){main{padding:4px 0 8px}section{position:absolute;left:2%;top:27%}#hint{display:none}nav{position:absolute;right:2%;top:24%;flex-direction:column;align-items:end}footer{margin-top:0}footer button,nav button{height:41px}}
+
+#log{pointer-events:auto;position:relative;height:22px;border:none;background:transparent;padding:0 7px;gap:10px}
+#log:before{content:"";position:absolute;inset:-10px 0}
+#log svg{width:17px;color:var(--gold)}
+#recent{color:var(--gold);font:600 15px ui-monospace,monospace;letter-spacing:.4px}
+#recent:empty{display:none}
+#log:hover #count{color:white}
+#record{border:1px solid #ffffff24;background:#09090c;color:var(--gold);border-radius:14px;padding:14px;max-height:28dvh;overflow:auto;font:16px/1.8 ui-monospace,monospace;user-select:text;white-space:pre-wrap}
+#copyLog{margin-top:10px;width:100%}
+#modal b{color:var(--gold)}
+@media(max-width:350px),(max-height:580px){#recent{font-size:13px}#log{gap:4px}#count{font-size:13px}}
+@media(max-height:580px){#log{flex-direction:column;height:auto}#log svg{display:none}}
 </style>
 <main><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
 <header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
-<section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><div id="count">0 movimentos</div></section>
+<section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
 <div id="area"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
 <nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button></nav>
 <footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button></footer>
@@ -160,7 +172,16 @@ function stamp(){
 }
 setInterval(()=>{if(started!==null)stamp()},32)
 const modes=['Normal','Foco','Estrutural','Transparente'],locks=['Livre','Orientação fixa','Bloqueado']
+// Referencial fixo da câmera inicial. Cada camada tem um sentido horário próprio.
+const layers=['LMR','DEU','BSF']
+function notation({i,l,a}){
+ const letter=layers[i][l+1]
+ const clockwise='LMDEB'.includes(letter)?1:-1
+ return letter+(a===clockwise?'':"'")
+}
+function sequence(list){return list.map(notation).join(' ')}
 function update(){
+ $('recent').textContent=sequence(moves.slice(-5))
  $('count').textContent=moves.length+(moves.length===1?' movimento':' movimentos')
  $('title').textContent=done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
  const mode=[view,lock,done,base.length].join('/')
@@ -297,7 +318,25 @@ function choose(title,items,descriptions,current,fn){
 }
 $('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.','Acompanhe apenas o par amarelo e vermelho da base verde.','Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>view=i)
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
-$('help').onclick=()=>panel('Como jogar','<p>Toque em Embaralhar e deixe cada face com uma única cor. O tempo começa no primeiro giro concluído.</p><p>Deslize sobre uma peça na direção de uma fileira ou coluna. Um gesto curto e rápido também completa o giro.</p><p>Arraste o fundo para explorar. Use dois dedos para girar a imagem e ajustar o zoom ou use a roda do mouse. Toque duas vezes no fundo para restaurar a câmera.</p><p>Reiniciar recupera a posição inicial da tentativa. Para voltar ao cubo montado, abra as configurações.</p>')
+$('log').onclick=()=>{
+ const history=sequence(moves)
+ panel('Histórico de giros', '<p>'+ $('count').textContent+' · Tentativa atual</p>'+
+ '<div id="record" tabindex="0"></div><button id="copyLog">Copiar sequência</button>'+
+ '<p>O registro usa a posição inicial da câmera, mesmo quando você gira a imagem. No início, a frente é amarela, o topo azul e a direita vermelha.</p>'+
+ '<p><b>R / L</b> direita e esquerda<br><b>U / D</b> topo e base<br><b>F / B</b> frente e trás</p>'+
+ '<p>Uma letra indica 90° no sentido horário olhando de frente para a face. O apóstrofo indica o sentido inverso.</p>'+
+ '<p>As fatias centrais <b>M, E, S</b> seguem, respectivamente, os sentidos de <b>L, D, F</b>.</p>'+
+ '<p>Cada giro ocupa uma entrada. Reiniciar ou embaralhar limpa a lista.</p>')
+ const box=$('record'),copy=$('copyLog')
+ box.textContent=history||'Faça o primeiro giro para começar.'
+ box.scrollTop=box.scrollHeight
+ copy.disabled=!history
+ copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(history);copy.textContent='Sequência copiada'}
+   catch{const range=document.createRange();range.selectNodeContents(box);const selected=window.getSelection();selected.removeAllRanges();selected.addRange(range);copy.textContent='Use Copiar no texto selecionado'}
+ }
+}
+$('help').onclick=()=>panel('Como jogar','<p>Toque em Embaralhar e deixe cada face com uma única cor. O tempo começa no primeiro giro concluído. Toque no contador de movimentos para ver a sequência completa.</p><p>Deslize sobre uma peça na direção de uma fileira ou coluna. Um gesto curto e rápido também completa o giro.</p><p>Arraste o fundo para explorar. Use dois dedos para girar a imagem e ajustar o zoom ou use a roda do mouse. Toque duas vezes no fundo para restaurar a câmera.</p><p>Reiniciar recupera a posição inicial da tentativa. Para voltar ao cubo montado, abra as configurações.</p>')
 $('settings').onclick=()=>{
  panel('Configurações','<label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
  let [r,c,l]=modal.querySelectorAll('input');r.oninput=()=>sensitivity=+r.value;c.onchange=()=>vibrate=c.checked

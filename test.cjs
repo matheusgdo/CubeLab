@@ -62,3 +62,17 @@ for(lite of [false,true]){
  }
 }
 `)
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+draw=()=>{};vibrate=false;orient();init()
+assert.equal(sequence([0,1,2].flatMap(i=>range.map(l=>({i,l,a:1})))),"L M R' D E U' B S' F'")
+const seq=[{i:0,l:1,a:-1},{i:1,l:1,a:-1},{i:0,l:1,a:1},{i:1,l:1,a:1}]
+for(let n=0;n<6;n++)seq.forEach(m=>finish(m))
+update()
+assert(solved());assert.equal(moves.length,24)
+assert.equal(sequence(moves),Array(6).fill("R U R' U'").join(' '))
+assert.equal($('recent').textContent,"U' R U R' U'")
+finish({...seq[3],a:-1},true);update();assert.equal(moves.length,23)
+assert.equal($('recent').textContent,"R' U' R U R'")
+restart();assert.equal($('recent').textContent,'')
+console.log('OK: notation, six repetitions, undo and restart')
+`)
