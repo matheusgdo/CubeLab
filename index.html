@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab · Treino livre</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.3 · Treino livre</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -73,20 +73,30 @@ function sky(){
  }
  g.restore()
 }
+// A resolução de desenho não altera as coordenadas dos gestos.
+let lite=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches
+try{const saved=localStorage.getItem('cubelab.lite');if(saved!==null)lite=saved==='1'}catch{}
+function density(background){return Math.min(devicePixelRatio,lite?(background?1:1.5):2.5)}
 function resize(){
  W=innerWidth;H=innerHeight
  let rect=$('area').getBoundingClientRect()
  C=[W/2,rect.y+rect.height/2];S=Math.min(W*.183,rect.height/5.8,104)
- for(let c of [canvas,$('sky')]){let d=Math.min(devicePixelRatio,2.5);c.width=W*d;c.height=H*d;c.getContext('2d').scale(d,d)}
+ for(let c of [canvas,$('sky')]){let d=density(c!==canvas);c.width=Math.round(W*d);c.height=Math.round(H*d);c.getContext('2d').scale(c.width/W,c.height/H)}
  sky();draw()
 }
 const colors=[['#ff5544','#e51b12'],['#ffad43','#fc6504'],['#42a4ff','#005bf5'],['#3bea99','#00aa5c'],['#fff059','#ffb900'],['#fff','#d9e4ee'],['#626573','#333641']]
 function quad(o,u,v,w,r){
- let points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>add(o,mul(add(mul(u,x),mul(v,y)),w)))
- let path=new Path2D()
- const blend=(a,b,t)=>add(mul(a,1-t),mul(b,t))
- path.moveTo(...blend(points[3],points[0],.5))
- points.forEach((p,i)=>{path.lineTo(...blend(p,points[(i+3)%4],r));path.quadraticCurveTo(...p,...blend(p,points[(i+1)%4],r))})
+ const path=new Path2D(),x=o[0],y=o[1],a=u[0]*w,b=u[1]*w,c=v[0]*w,d=v[1]*w
+ const q=1-2*r
+ path.moveTo(x-a,y-b)
+ path.lineTo(x-a-q*c,y-b-q*d)
+ path.quadraticCurveTo(x-a-c,y-b-d,x-q*a-c,y-q*b-d)
+ path.lineTo(x+q*a-c,y+q*b-d)
+ path.quadraticCurveTo(x+a-c,y+b-d,x+a-q*c,y+b-q*d)
+ path.lineTo(x+a+q*c,y+b+q*d)
+ path.quadraticCurveTo(x+a+c,y+b+d,x+q*a+c,y+q*b+d)
+ path.lineTo(x-q*a+c,y-q*b+d)
+ path.quadraticCurveTo(x-a+c,y-b+d,x-a+q*c,y-b+q*d)
  path.closePath();return path
 }
 function draw(){
@@ -94,7 +104,15 @@ function draw(){
  let k=S*zoom,screen=v=>[v[0]*k,-v[1]*k]
  // A mesma rotação vale para todas as peças da camada.
  const rotated=active?axes.map(v=>project(rotate(v,axes[active.i],active.angle))):camera
+ // As faces paradas mantêm seus caminhos e gradientes até o encaixe.
+ let fixed=null
+ if(active){
+   if(active.origin!==C){active.origin=C;active.fixed=new Map()}
+   fixed=active.fixed
+ }
  for(let b of pieces){
+ if(fixed?.has(b)){faces.push(...fixed.get(b));continue}
+ const first=faces.length
  let moving=active&&b.p[active.i]===active.l
  let basis=moving?rotated:camera
  let pos=basis[0].map((_,j)=>b.p[0]*basis[0][j]+b.p[1]*basis[1][j]+b.p[2]*basis[2][j])
@@ -108,32 +126,50 @@ function draw(){
  let color=s?.color
  if(view===1&&!b.pair||view===2&&!b.structure)color=6
  faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
- }}
+ }
+ if(fixed&&!moving)fixed.set(b,faces.slice(first))
+ }
  faces.sort((a,b)=>a.depth-b.depth)
  for(let f of faces){
  let {o,u,v,color,b,back}=f
- let p=f.path=quad(o,u,v,.504,.105)
+ let p=f.path??=quad(o,u,v,.504,.105)
  ctx.globalAlpha=view===3?.15:1;ctx.fillStyle='#08090f';ctx.fill(p);ctx.lineWidth=1;ctx.strokeStyle='#08090f';ctx.stroke(p)
  if(!f.sticker)continue
  ctx.globalAlpha=view===3?(b.pair?.95:back?.48:.62):1
- let tile=quad(o,u,v,.469,.20),grad=ctx.createLinearGradient(o[0]-k*.27,o[1]-k*.5,o[0]+k*.25,o[1]+k*.48)
- grad.addColorStop(0,colors[color][0]);grad.addColorStop(1,colors[color][1]);ctx.fillStyle=grad;ctx.fill(tile)
+ let tile=f.tile??=quad(o,u,v,.469,.20)
+ if(lite){
+   ctx.fillStyle=['#f93626','#ff8815','#2180fc','#11ca79','#ffda24','#f7faff','#4c4f5a'][color]
+ }else{
+   if(!f.grad){
+     f.grad=ctx.createLinearGradient(o[0]-k*.27,o[1]-k*.5,o[0]+k*.25,o[1]+k*.48)
+     f.grad.addColorStop(0,colors[color][0]);f.grad.addColorStop(1,colors[color][1])
+   }
+   ctx.fillStyle=f.grad
+ }
+ ctx.fill(tile)
  ctx.lineWidth=view===2&&b.pair?2.5:1;ctx.strokeStyle=view===2&&b.pair?'white':'#ffffff45';ctx.stroke(tile)
  }
  ctx.globalAlpha=1
 }
+let lastMode='',lastSeconds=''
 function stamp(){
  let t=Math.floor((elapsed+(started===null?0:performance.now()-started))/10),pad=n=>String(n).padStart(2,'0')
- $('timer').innerHTML=pad(Math.floor(t/6000))+':'+pad(Math.floor(t/100)%60)+'<span>.'+pad(t%100)+'</span>'
+ const seconds=pad(Math.floor(t/6000))+':'+pad(Math.floor(t/100)%60),timer=$('timer')
+ if(lastSeconds!==seconds){timer.innerHTML=seconds+'<span>.'+pad(t%100)+'</span>';lastSeconds=seconds}
+ else if(timer.lastElementChild)timer.lastElementChild.textContent='.'+pad(t%100)
 }
 setInterval(()=>{if(started!==null)stamp()},32)
 const modes=['Normal','Foco','Estrutural','Transparente'],locks=['Livre','Orientação fixa','Bloqueado']
 function update(){
  $('count').textContent=moves.length+(moves.length===1?' movimento':' movimentos')
  $('title').textContent=done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
+ const mode=[view,lock,done,base.length].join('/')
+ if(mode!==lastMode){
+ lastMode=mode
  $('view').innerHTML=icon('view')+modes[view]+icon('down')
  $('lock').innerHTML=icon(lock?'lock':'free')+locks[lock]+icon('down')
  $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par amarelo e vermelho':view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
+ }
  $('undo').disabled=!moves.length||lock===2
  $('home').disabled=!!lock
  $('reset').disabled=$('mix').disabled=lock===2
@@ -158,7 +194,7 @@ function follow(layer,now){
  layer.queued=false
  const dt=clamp(now-layer.last,1,50)
  layer.last=now
- layer.angle+=(layer.target-layer.angle)*(1-Math.exp(-dt/14))
+ layer.angle+=(layer.target-layer.angle)*(1-Math.exp(-dt/(lite?10:14)))
  if(Math.abs(layer.target-layer.angle)<.002)layer.angle=layer.target
  draw()
  if(layer.angle!==layer.target)queueDraw(layer)
@@ -172,7 +208,7 @@ let settle=null
 function snap(a,undo=false){
  busy=true
  const layer=active,t=performance.now(),from=layer.angle,goal=a*pi/2
- const duration=layer.touch?Math.min(155,54+75*Math.abs(goal-from)):135
+ const duration=layer.touch?(lite?Math.min(128,46+63*Math.abs(goal-from)):Math.min(155,54+75*Math.abs(goal-from))):135
  function complete(){
    if(active!==layer)return
    if(a)finish({i:layer.i,l:layer.l,a},undo)
@@ -202,7 +238,7 @@ canvas.onpointerdown=e=>{
  if(points.size===2){
  active=null;draw();gesture=lock?null:{pair:pair(),camera,zoom};lastTap=null;return
  }
- let hit=faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,...mul(p,canvas.width/W)))
+ let hit=faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
  gesture={p,hit,camera,touch:e.pointerType==="touch",start:performance.now()}
 }
 canvas.onpointermove=e=>{
@@ -263,8 +299,13 @@ $('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.','
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
 $('help').onclick=()=>panel('Como jogar','<p>Toque em Embaralhar e deixe cada face com uma única cor. O tempo começa no primeiro giro concluído.</p><p>Deslize sobre uma peça na direção de uma fileira ou coluna. Um gesto curto e rápido também completa o giro.</p><p>Arraste o fundo para explorar. Use dois dedos para girar a imagem e ajustar o zoom ou use a roda do mouse. Toque duas vezes no fundo para restaurar a câmera.</p><p>Reiniciar recupera a posição inicial da tentativa. Para voltar ao cubo montado, abra as configurações.</p>')
 $('settings').onclick=()=>{
- panel('Configurações','<label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><p>A vibração depende do dispositivo e do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
- let [r,c]=modal.querySelectorAll('input');r.oninput=()=>sensitivity=+r.value;c.onchange=()=>vibrate=c.checked
+ panel('Configurações','<label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
+ let [r,c,l]=modal.querySelectorAll('input');r.oninput=()=>sensitivity=+r.value;c.onchange=()=>vibrate=c.checked
+ l.onchange=()=>{
+   lite=l.checked
+   try{localStorage.setItem('cubelab.lite',lite?'1':'0')}catch{}
+   resize()
+ }
  $('solve').disabled=lock===2;$('solve').onclick=()=>{base=[];restart();modal.close()}
 }
 $('home').onclick=()=>{orient();draw()}
