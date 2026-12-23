@@ -92,15 +92,22 @@ function quad(o,u,v,w,r){
 function draw(){
  ctx.clearRect(0,0,W,H);faces=[]
  let k=S*zoom,screen=v=>[v[0]*k,-v[1]*k]
+ // A mesma rotação vale para todas as peças da camada.
+ const rotated=active?axes.map(v=>project(rotate(v,axes[active.i],active.angle))):camera
  for(let b of pieces){
- let spin=v=>project(active&&b.p[active.i]===active.l?rotate(v,axes[active.i],active.angle):v)
+ let moving=active&&b.p[active.i]===active.l
+ let basis=moving?rotated:camera
+ let pos=basis[0].map((_,j)=>b.p[0]*basis[0][j]+b.p[1]*basis[1][j]+b.p[2]*basis[2][j])
  for(let i=0;i<3;i++)for(let sign of [-1,1]){
- let n=mul(axes[i],sign),normal=spin(n),s=b.stick.find(t=>dot(t.n,n)===1),back=normal[2]<0
- if(Math.abs(normal[2])<.001||back&&view!==3||!s&&(!active||view===3))continue
- let center=add(spin(b.p),mul(normal,.5)),u=axes[(i+1)%3],v=axes[(i+2)%3]
+ let z=basis[i][2]*sign,back=z<0
+ if(Math.abs(z)<.001||back&&view!==3)continue
+ let s=b.stick.find(t=>t.n[i]===sign)
+ // Só as superfícies do corte ficam expostas durante o giro.
+ if(!s&&(!active||view===3||i!==active.i||(!moving&&b.p[i]+sign!==active.l)))continue
+ let n=mul(axes[i],sign),center=add(pos,mul(basis[i],sign*.5)),u=basis[(i+1)%3],v=basis[(i+2)%3]
  let color=s?.color
  if(view===1&&!b.pair||view===2&&!b.structure)color=6
- faces.push({o:add(C,screen(center)),u:screen(spin(u)),v:screen(spin(v)),depth:center[2],color,b,n,back,sticker:!!s})
+ faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
  }}
  faces.sort((a,b)=>a.depth-b.depth)
  for(let f of faces){
@@ -145,15 +152,42 @@ function finish(m,undo){
  else if(started===null)started=performance.now()
  if(vibrate)navigator.vibrate?.(9)
 }
+// No toque, consolida os eventos em um desenho por quadro.
+function follow(layer,now){
+ if(active!==layer||busy)return
+ layer.queued=false
+ const dt=clamp(now-layer.last,1,50)
+ layer.last=now
+ layer.angle+=(layer.target-layer.angle)*(1-Math.exp(-dt/14))
+ if(Math.abs(layer.target-layer.angle)<.002)layer.angle=layer.target
+ draw()
+ if(layer.angle!==layer.target)queueDraw(layer)
+}
+function queueDraw(layer){
+ if(layer.queued)return
+ layer.queued=true
+ requestAnimationFrame(now=>follow(layer,now))
+}
+let settle=null
 function snap(a,undo=false){
  busy=true
- let t=performance.now(),from=active.angle,goal=a*pi/2
+ const layer=active,t=performance.now(),from=layer.angle,goal=a*pi/2
+ const duration=layer.touch?Math.min(155,54+75*Math.abs(goal-from)):135
+ function complete(){
+   if(active!==layer)return
+   if(a)finish({i:layer.i,l:layer.l,a},undo)
+   active=null;busy=false;settle=null;update()
+ }
+ settle=complete
  function frame(now){
- let x=clamp((now-t)/135,0,1)
- active.angle=from+(goal-from)*(1-(1-x)**3)
- if(x<1){draw();requestAnimationFrame(frame)}
- else{if(a)finish({i:active.i,l:active.l,a},undo);active=null;busy=false;update()}
- }requestAnimationFrame(frame)
+   if(active!==layer)return
+   const x=clamp((now-t)/duration,0,1)
+   layer.angle=from+(goal-from)*(1-(1-x)**3)
+   if(x<1){draw();requestAnimationFrame(frame)}
+   else complete()
+ }
+ if(layer.touch&&Math.abs(goal-from)<.01)complete()
+ else requestAnimationFrame(frame)
 }
 let points=new Map(),gesture,lastTap
 const idle=()=>!busy&&!points.size
@@ -161,6 +195,7 @@ function pair(){
  let [a,b]=points.values(),[x,y]=add(b,mul(a,-1));return {d:Math.max(1,Math.hypot(x,y)),angle:Math.atan2(y,x)}
 }
 canvas.onpointerdown=e=>{
+ if(busy&&active?.touch&&e.pointerType==="touch")settle()
  if(busy||lock===2||e.button!==0||points.size>=2)return
  let p=[e.clientX,e.clientY]
  canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,p)
@@ -168,7 +203,7 @@ canvas.onpointerdown=e=>{
  active=null;draw();gesture=lock?null:{pair:pair(),camera,zoom};lastTap=null;return
  }
  let hit=faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,...mul(p,canvas.width/W)))
- gesture={p,hit,camera,start:performance.now()}
+ gesture={p,hit,camera,touch:e.pointerType==="touch",start:performance.now()}
 }
 canvas.onpointermove=e=>{
  if(!points.has(e.pointerId))return
@@ -179,7 +214,7 @@ canvas.onpointermove=e=>{
  camera=g.camera.map(v=>rotate(v,axes[2],g.pair.angle-q.angle));draw();return
  }
  let delta=add(p,mul(g.p,-1)),d=Math.hypot(...delta)
- if(!g.moved&&d<6)return
+ if(!g.moved&&d<(g.touch&&g.hit?4:6))return
  g.moved=true
  if(!g.hit){
  if(lock)return
@@ -192,18 +227,21 @@ canvas.onpointermove=e=>{
  return {dir:mul(dir,axis[i]),i,l:b.p[i],score:Math.abs(dot(dir,delta))}
  })
  let best=options.sort((a,b)=>b.score-a.score)[0]
- active={...best,angle:0}
+ active={...best,angle:0,touch:g.touch,target:0,last:performance.now()-16}
  }
- active.angle=clamp(dot(active.dir,delta)*sensitivity/(S*zoom*1.25),-pi/2,pi/2);draw()
+ active.target=clamp(dot(active.dir,delta)*sensitivity/(S*zoom*1.25),-pi/2,pi/2)
+ if(g.touch)queueDraw(active)
+ else{active.angle=active.target;draw()}
 }
 function release(e){
+ if(e.type==="pointerup"&&gesture?.touch&&gesture.hit&&points.has(e.pointerId))canvas.onpointermove(e)
  if(!points.delete(e.pointerId))return
  let g=gesture;gesture=null
  if(!g||g.pair)return
  let dt=performance.now()-g.start
  if(active){
- let r=Math.abs(active.angle)
- snap(e.type!=='pointercancel'&&(r>=pi/4||r>.28&&dt<190)?Math.sign(active.angle):0)
+ let angle=active.touch?active.target:active.angle,r=Math.abs(angle)
+ snap(e.type!=='pointercancel'&&(r>=pi/4||r>.28&&dt<190)?Math.sign(angle):0)
  }else if(!g.hit&&!g.moved&&!lock&&dt<300){
  if(lastTap&&performance.now()-lastTap.time<330&&Math.hypot(...add(g.p,mul(lastTap.p,-1)))<30){orient();draw();lastTap=null}
  else lastTap={time:performance.now(),p:g.p}

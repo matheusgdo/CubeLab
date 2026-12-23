@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict')
 const script=require('fs').readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 const elements={},document={getElementById:id=>elements[id]??={getContext:()=>({isPointInPath:()=>true}),setPointerCapture(){}},querySelectorAll:()=>[],addEventListener(){}}
-const setInterval=()=>{},requestAnimationFrame=f=>f(performance.now()+200)
+const setInterval=()=>{};let requestAnimationFrame=f=>f(performance.now()+200)
 eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
 draw=()=>{};vibrate=false;orient();init()
 const state=()=>JSON.stringify(pieces),initial=state()
@@ -20,5 +20,22 @@ for(lock of [0,1,2]){
  let cam=JSON.stringify(camera);faces=[];swipe(80);assert.equal(cam===JSON.stringify(camera),lock!==0)
  orient();faces=[{n:axes[2],b:{p:[1,0,1]}}];swipe(8);assert.equal(state(),initial);swipe(100);assert.equal(state()===initial,lock===2);restart()
 }
+lock=0;restart()
+let frames=[],now=performance.now(),step=ms=>{now+=ms;frames.splice(0).forEach(f=>f(now))}
+requestAnimationFrame=f=>frames.push(f)
+function finger(y,type='pointermove',id=1){canvas['on'+type]({pointerType:'touch',button:0,pointerId:id,clientX:30,clientY:y,type})}
+finger(40,'pointerdown');finger(55);finger(70);finger(90)
+assert.equal(frames.length,1)
+step(16);assert(active.angle>0&&active.angle<active.target)
+finger(150,'pointerup');assert(busy)
+finger(40,'pointerdown');assert.equal(moves.length,1)
+finger(-70);finger(-70,'pointerup');step(220)
+assert.equal(moves.length,2);assert.equal(state(),initial);assert(done)
+restart();finger(40,'pointerdown');finger(150);finger(150,'pointercancel');step(220)
+assert.equal(moves.length,0);assert.equal(state(),initial)
+finger(40,'pointerdown');finger(100);finger(175,'pointerdown',2)
+finger(195,'pointermove',2);finger(195,'pointerup',2);finger(100,'pointerup');step(220)
+assert(!active&&!busy&&zoom>1);assert.equal(moves.length,0)
+console.log('OK: touch frame batching, consecutive turns, cancellation, pinch')
 console.log('OK: nine layers, 100 scrambles with undo, restart and inverse, lock modes and short swipes')
 `)
