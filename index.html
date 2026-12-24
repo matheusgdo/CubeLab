@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.5 · Treino livre</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.6.0 · F2L</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -41,16 +41,36 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @media(max-height:690px){.executing header{display:none}#player:not([hidden]){gap:4px}}
 @media(orientation:landscape) and (max-height:580px){main.executing{flex-direction:row;padding:6px}.executing #area{height:100%;width:auto}.executing #area{flex:1}#player{width:min(54vw,500px);max-height:96dvh;overflow:auto;padding:7px 10px}}
 
-#note{height:2.85em;overflow:auto;user-select:text}#strip{position:relative}#strip span{flex-shrink:0}#player[hidden]{display:none}</style>
+#note{height:2.85em;overflow:auto;user-select:text}#strip{position:relative}#strip span{flex-shrink:0}#player[hidden]{display:none}#openF{width:auto;padding:0 13px;background:#ffda99;color:#251706;font-weight:700}
+#library{width:min(1040px,97vw);max-height:94dvh;padding:0;background:radial-gradient(ellipse at top left,#31251e,#111116 55%);overscroll-behavior:contain}
+#libTop{position:sticky;top:0;background:#171619fa;padding:16px;z-index:1;border-bottom:1px solid #ffffff17}
+#libTop h2{margin:0;font-size:22px;letter-spacing:-.7px}
+#libTop p{margin:5px 0 10px;font-size:13px}
+#summaryF{color:var(--gold);font-size:13px}
+#library select,#statusF{height:37px;font:inherit;font-size:13px;color:#ffdfad;background:#272325;border:1px solid #ffffff20;border-radius:12px;padding:0 6px;min-width:0;flex:1}
+#gridF{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,44%),1fr));gap:9px;padding:12px}
+#gridF button{background:#ffffff05;border:1px solid #ffffff18;padding:12px 7px;height:auto;flex-direction:column;gap:5px;border-radius:17px;white-space:normal}
+#gridF button:hover,#gridF button:focus-visible{border-color:var(--gold);background:#ffda990a}
+#gridF small,#tipF{font-size:12px;color:#d0ccc8}
+#gridF code{font:13px/1.35 monospace;min-height:2.7em;color:#ffe1ae}
+#gridF span{font-size:12px;margin-top:auto}
+#gridF .level1{color:#ffd883}#gridF .level2{color:#91caff}#gridF .level3{color:#75edb5}
+#tipF{margin:0 0 6px}#studyF[hidden],#origin[hidden]{display:none}
+#player{max-height:64dvh;overflow:auto}
+@media(max-width:460px){#openF{padding:0 9px;font-size:13px}header{width:96%}}
+@media(max-width:370px){.brand svg{display:none}.brand{font-size:18px}header button{width:34px}}
+@media(orientation:landscape) and (max-height:580px){#player{max-height:95dvh}}
+</style>
 <main><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
-<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
+<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
 <section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
 <div id="area"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
 <nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button></nav>
 <footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button></footer>
 <aside id="player" hidden aria-label="Executor de algoritmos">
-<div class="line"><strong>Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
+<div class="line"><strong id="headingF">Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
 <div class="line"><input type="text" id="alg" aria-label="Sequência de movimentos" value="R U R' U'" placeholder="R U R' U'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="800"><button id="invert" title="Inverter sequência">Inverter</button></div>
+<div id="studyF" hidden><p id="tipF"></p><div class="line"><button id="focusF">Foco</button><button id="centerF">Vista inicial</button><select id="statusF" aria-label="Seu progresso"><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div>
 <div id="strip" aria-label="Passos da sequência"></div>
 <div class="line transport">
 <button id="rewind" data-i="reset" title="Reiniciar sequência" aria-label="Reiniciar sequência"></button>
@@ -64,6 +84,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
+<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const icons={
@@ -154,7 +175,8 @@ function quad(o,u,v,w,r){
  path.quadraticCurveTo(x-a+c,y-b+d,x-a+q*c,y-b+q*d)
  path.closePath();return path
 }
-function draw(){
+const liveContext=ctx
+function draw(ctx=liveContext){
  ctx.clearRect(0,0,W,H);faces=[]
  let k=S*zoom,screen=v=>[v[0]*k,-v[1]*k]
  // A mesma rotação vale para todas as peças da camada.
@@ -179,7 +201,9 @@ function draw(){
  if(!s&&(!active||view===3||i!==active.i||(moving===matchesLayer(active,b.p[i]+sign))))continue
  let n=mul(axes[i],sign),center=add(pos,mul(basis[i],sign*.5)),u=basis[(i+1)%3],v=basis[(i+2)%3]
  let color=s?.color
- if(view===1&&!b.pair||view===2&&!b.structure)color=6
+ const f2l=mini||study!==null||training!==null
+ if(f2l&&s)color=[0,1,4,5,3,2][color]
+ if(view===1&&!b.pair&&!(f2l&&b.stick.length===1)||view===2&&!b.structure)color=6
  faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
  }
  if(fixed&&!moving)fixed.set(b,faces.slice(first))
@@ -226,16 +250,16 @@ function sequence(list){return list.map(notation).join(' ')}
 function update(){
  $('recent').textContent=sequence(moves.slice(-5))
  $('count').textContent=moves.length+(moves.length===1?' movimento':' movimentos')
- $('title').textContent=done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
- const mode=[view,lock,done,base.length].join('/')
+ $('title').textContent=training!==null?(done?'PAR RESOLVIDO':'F2L · '+numF(training)):done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
+ const mode=[view,lock,done,base.length,training].join('/')
  if(mode!==lastMode){
  lastMode=mode
  $('view').innerHTML=icon('view')+modes[view]+icon('down')
  $('lock').innerHTML=icon(lock?'lock':'free')+locks[lock]+icon('down')
- $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par amarelo e vermelho':view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
+ $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':training!==null?(done?'Par resolvido! Abra F2L para escolher outro caso.':'Una o canto branco, verde e vermelho à aresta verde e vermelha.'):done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par amarelo e vermelho':view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
  }
  $('undo').disabled=!moves.length||lock===2
- $('openAlg').disabled=lock===2
+ $('openF').disabled=$('openAlg').disabled=lock===2
  $('home').disabled=!!lock
  $('reset').disabled=$('mix').disabled=lock===2
  stamp();draw()
@@ -248,7 +272,8 @@ function finish(m,undo){
  if(undo)moves.pop()
  else moves.push(m)
  if(done){elapsed=0;started=null}
- done=moves.length>0&&solved()
+ done=moves.length>0&&(training===null?solved():bottomSolved())
+ if(done&&training!==null&&statusF(training)===0)recordF(training,1)
  if(done||!moves.length){if(started!==null)elapsed+=performance.now()-started;started=null;if(!moves.length)elapsed=0}
  else if(started===null)started=performance.now()
  if(vibrate)navigator.vibrate?.(9)
@@ -361,13 +386,13 @@ function choose(title,items,descriptions,current,fn){
  panel(title,items.map((name,i)=>'<button class="option '+(current===i?'active':'')+'">'+name+'<span>'+descriptions[i]+'</span></button>').join(''))
  modal.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{fn(i);modal.close();update()})
 }
-$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.','Acompanhe apenas o par amarelo e vermelho da base verde.','Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>view=i)
+$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.',training!==null?'Acompanhe o par verde e vermelho da base branca.':'Acompanhe apenas o par amarelo e vermelho da base verde.',training!==null?'Destaque a cruz branca e os quatro pares.':'Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>view=i)
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
 $('log').onclick=()=>{
  const history=sequence(moves)
  panel('Histórico de giros', '<p>'+ $('count').textContent+' · Tentativa atual</p>'+
  '<div id="record" tabindex="0"></div><button id="copyLog">Copiar sequência</button>'+
- '<p>O registro usa a posição inicial da câmera, mesmo quando você gira a imagem. No início, a frente é amarela, o topo azul e a direita vermelha.</p>'+
+ '<p>O registro usa a posição inicial da câmera, mesmo quando você gira a imagem. No início, a frente é '+(training===null?'amarela, o topo azul':'verde, o topo amarelo')+' e a direita vermelha.</p>'+
  '<p><b>R / L</b> direita e esquerda<br><b>U / D</b> topo e base<br><b>F / B</b> frente e trás</p>'+
  '<p>Uma letra indica 90° no sentido horário olhando de frente para a face. O apóstrofo indica o sentido inverso.</p>'+
  '<p>As fatias centrais <b>M, E, S</b> seguem, respectivamente, os sentidos de <b>L, D, F</b>.</p>'+
@@ -390,11 +415,11 @@ $('settings').onclick=()=>{
    try{localStorage.setItem('cubelab.lite',lite?'1':'0')}catch{}
    resize()
  }
- $('solve').disabled=lock===2;$('solve').onclick=()=>{base=[];restart();modal.close()}
+ $('solve').disabled=lock===2;$('solve').onclick=()=>{training=null;base=[];restart();modal.close()}
 }
 $('home').onclick=()=>{orient();draw()}
 $('mix').onclick=()=>{
- base=[]
+ training=null;base=[]
  while(base.length<22){
  let i=Math.floor(Math.random()*3)
  if(i!==base.at(-1)?.i)base.push({i,l:Math.random()<.5?-1:1,a:Math.random()<.5?-1:1})
@@ -433,8 +458,81 @@ function labelMove(m){
 }
 function matchesLayer(m,x){return m.mask===undefined?x===m.l:!!(m.mask&(1<<(x+1)))}
 let session=null,program=[],cursor=0,playing=false,looping=false,prepared=false,frameId=0,anim=null
+// Ordem própria do CubeLab. Cada entrada guarda grupo e duas soluções.
+const casesF=[[0, "R U R'", "R U2 R' U R U2 R'"], [0, "F' U' F", "F' U F U F' U F"], [0, "U R U' R'", "U2 R U2 R'"], [0, "U' F' U F", "U2 F' U2 F"], [1, "R U' R' U2 F' U' F", "F' U2 F U' R U R' F' U' F"], [1, "F' U F U2 R U R'", "R U R' U2 F' U2 F R U2 R'"], [1, "U F' U F U' F' U' F", "R U' R' U2 F' U F R U2 R'"], [1, "U F' U' F U F' U2 F", "U F' U' F U2 F' U F"], [1, "U F' U2 F U F' U2 F", "U F' U2 F U2 F' U F"], [1, "U F' U2 F U' R U R'", "F' U2 F U' F' U' F R U R'"], [1, "U R U R' U2 F' U' F", "U' R U' R' U F' U' F"], [1, "U' R U R' U2 R U' R'", "U' R U R' U' R U2 R'"], [1, "U' R U' R' U R U R'", "F' U' F R U2 R' U2 R U R'"], [1, "U' R U2 R' U F' U' F", "R U R' U' R U' R' F' U' F"], [1, "U' R U2 R' U2 R U' R'", "U' R U2 R' U' R U2 R'"], [1, "U2 R U' R' U' R U R'", "U' R U R' U R U R'"], [2, "R U' R' U2 R U R'", "U2 F' U' F R U R'"], [2, "R U2 R' U' R U R'", "F' U2 F R U R' U2 R U' R'"], [2, "U2 R U R' F' U' F", "F' U F U2 F' U' F"], [2, "F' U2 F U F' U' F", "R U' R' F' U' F U R U' R'"], [2, "U R U2 R' U R U' R'", "U R U2 R' U2 R U2 R'"], [2, "U' F' U2 F U2 F' U2 F", "U' F' U2 F U' F' U F"], [2, "R U R' F' U F R U R'", "F' U2 F R U2 R' U2 R U' R'"], [2, "F' U' F R U' R' F' U' F", "U' R U R' F' U2 F R U R'"], [3, "F' U F R U2 R'", "R U' R' F' U2 F"], [3, "U R U R' U2 R U R'", "U' R U2 R' U R U R'"], [3, "U' R U' R' U2 R U' R'", "U' R U' R' U' R U2 R'"], [3, "U2 F' U' F U R U' R'", "U2 F' U' F U2 R U2 R'"], [3, "U2 R U' R' U' F' U' F", "U2 R U R' U2 F' U2 F"], [3, "R U2 R' F' U2 F U' R U R'", "R U R' U F' U F R U R'"], [4, "R U2 R' F' U2 F", "R U2 R' U F' U F"], [4, "U F' U F R U R'", "U' R U R' U' R U R'"], [4, "U' F' U2 F R U2 R'", "U' R U' R' U R U' R'"], [4, "U2 R U' R' F' U' F", "F' U' F U F' U' F"], [4, "F' U2 F U2 R U R'", "U2 F' U F U R U' R'"], [4, "U R U R' U' F' U' F", "U R U' R' U2 F' U2 F"], [5, "R U' R' U2 R U R' F' U' F", "R U' R' F' U F U2 F' U' F"], [5, "F' U F R U' R' U2 R U R'", "F' U F U2 F' U' F R U R'"], [5, "R U' R' U R U2 R' U R U' R'", "R U' R' U R U2 R' U2 R U2 R'"], [5, "R U' R' U' R U R' U2 R U' R'", "R U' R' U' R U R' U' R U2 R'"], [5, "F' U F U' R U2 R' U2 R U' R'", "F' U F U' R U2 R' U' R U2 R'"]]
+const groupsF=['Inserções básicas','Branco de lado','Branco para cima','Aresta no encaixe','Canto no encaixe','Ambos no encaixe']
+const tipsF=['Observe por qual lado o par entra entre verde e vermelho.','Veja se as cores voltadas para cima coincidem antes de unir as peças.','Afaste a aresta e observe como o canto vira ao abrir o encaixe.','Traga a aresta para cima sem perder o canto de vista.','Observe a face branca ao retirar o canto para unir as peças.','Retire as peças e observe qual delas precisa mudar de orientação.']
+const levelsF=['Novo','Aprendendo','Revisar','Dominado'],numF=i=>String(i+1).padStart(2,'0')
+let study=null,training=null,mini=false,progressF={},resumeF=false,altF=false
+try{progressF=JSON.parse(localStorage.getItem('cubelab.f2l.v1'))||{}}catch{}
+const statusF=i=>Number(progressF[casesF[i][1]])||0
+function recordF(i,n){
+ progressF[casesF[i][1]]=n
+ try{localStorage.setItem('cubelab.f2l.v1',JSON.stringify(progressF))}catch{}
+}
+function bottomSolved(){
+ const centers=[]
+ for(const b of pieces)if(b.stick.length===1)centers[b.stick[0].color]=b.stick[0].n
+ return pieces.every(b=>!b.structure||b.stick.every(s=>dot(s.n,centers[s.color])===1))
+}
+const setupF=()=>inverse(study===null?program:parseAlg(casesF[study][1]))
+const library=$('library'),pictures=[]
+function picture(i){
+ if(pictures[i])return pictures[i]
+ const saved=[pieces,W,H,C,S,view,faces,camera,zoom]
+ const tile=document.createElement('canvas')
+ try{
+  mini=true;orient();init();inverse(parseAlg(casesF[i][1])).forEach(turn)
+  W=tile.width=224;H=tile.height=192;C=[112,96];S=35;view=1
+  draw(tile.getContext('2d'))
+  return pictures[i]=tile.toDataURL()
+ }finally{mini=false;[pieces,W,H,C,S,view,faces,camera,zoom]=saved}
+}
+function catalog(){
+ const grid=$('gridF'),g=$('groupF').value,h=$('levelF').value
+ grid.replaceChildren()
+ $('summaryF').textContent=casesF.filter((_,i)=>statusF(i)===3).length+' de 41 dominados'
+ casesF.forEach(([group,alg],i)=>{
+  const n=statusF(i)
+  if(g!==''&&group!==+g||h!==''&&n!==+h)return
+  const b=document.createElement('button')
+  b.innerHTML='<b>Par '+numF(i)+'</b><img width="112" height="96" alt=""><small>'+groupsF[group]+'</small><code>'+alg+'</code><span class="level'+n+'">'+levelsF[n]+'</span>'
+  b.querySelector('img').src=picture(i)
+  b.onclick=()=>{closeF();study=i;openPlayer()}
+  grid.append(b)
+ })
+ if(!grid.children.length)grid.textContent='Nenhum caso com esses filtros.'
+}
+function closeF(){
+ if(resumeF)started=performance.now()
+ resumeF=false;library.close()
+}
+function showF(){
+ if(session||lock===2||!idle())return
+ resumeF=started!==null
+ if(resumeF){elapsed+=performance.now()-started;started=null}
+ library.showModal();catalog()
+}
+$('openF').onclick=showF
+$('closeF').onclick=closeF
+library.oncancel=e=>{e.preventDefault();closeF()}
+$('groupF').onchange=$('levelF').onchange=catalog
+$('statusF').onchange=()=>recordF(study,+$('statusF').value)
+$('focusF').onclick=()=>{view=view===1?0:1;$('focusF').textContent=view?'Ver cores':'Foco';draw()}
+$('centerF').onclick=()=>{if(!lock){orient();draw()}}
+function studyUI(on){
+ $('studyF').hidden=!on;$('origin').hidden=on;$('alg').readOnly=on
+ $('headingF').textContent=on?'F2L · '+numF(study):'Algoritmos'
+ $('invert').title=$('invert').textContent=on?'Alternativa':'Inverter'
+ if(!on)return
+ altF=false;view=0
+ $('focusF').textContent='Foco';$('centerF').disabled=!!lock
+ $('statusF').value=statusF(study)
+ $('tipF').textContent=tipsF[casesF[study][0]]
+ $('alg').value=casesF[study][1]
+}
 function restoreStart(){
- if(prepared){init();inverse(program).forEach(turn)}
+ if(prepared){init();setupF().forEach(turn)}
  else pieces=structuredClone(session.pieces)
  cursor=0;active=anim=null
 }
@@ -450,12 +548,12 @@ function refreshPlayer(){
  for(const key of ['play','prev','next','rewind','practice','origin','invert','repeat'])$(key).disabled=!n
  $('prev').disabled=!n||(!anim&&cursor===0)
  $('next').disabled=!n||(!anim&&cursor===n)
- $('openAlg').disabled=lock===2
+ $('openF').disabled=$('openAlg').disabled=lock===2
  const strip=$('strip')
  for(const [i,s] of Array.from(strip.children).entries())s.className=i===idx?'current':i<cursor?'past':''
  const focus=strip.children[Math.min(idx,n-1)]
  if(focus)strip.scrollLeft=focus.offsetLeft-strip.offsetLeft-(strip.clientWidth-focus.offsetWidth)/2
- if(n)$('note').textContent=prepared?'Preparação: '+inverse(program).map(labelMove).join(' '):'Arraste para mudar a vista em repouso. Treinar caso aplica a inversa ao cubo montado.'
+ if(n)$('note').textContent=prepared?'Preparação: '+setupF().map(labelMove).join(' '):'Arraste para mudar a vista em repouso. Treinar caso aplica a inversa ao cubo montado.'
 }
 function stopPlayer(){
  playing=false
@@ -521,9 +619,9 @@ function singleStep(dir){
 }
 function openPlayer(){
  if(lock===2||!idle()||session)return
- session={pieces,camera,zoom,running:started!==null}
+ session={pieces,camera,zoom,view,input:$('alg').value,running:started!==null}
  if(session.running){elapsed+=performance.now()-started;started=null}
- prepared=false;looping=false
+ prepared=study!==null;looping=false;studyUI(prepared)
  $('player').hidden=false
  $('player').parentElement.classList.add('executing')
  orient();loadProgram();resize();refreshPlayer()
@@ -536,13 +634,16 @@ function leavePlayer(practice){
  $('player').hidden=true
  $('player').parentElement.classList.remove('executing')
  if(practice){
-   base=inverse(program);orient();restart()
+   base=setupF();training=study;orient()
  }else{
-   pieces=saved.pieces;camera=saved.camera;zoom=saved.zoom
+   pieces=saved.pieces;camera=saved.camera;zoom=saved.zoom;view=saved.view
    if(saved.running)started=performance.now()
-   update()
  }
+ const fromLibrary=study!==null
+ if(fromLibrary){$('alg').value=saved.input;study=null;studyUI(false)}
+ if(practice)restart();else update()
  resize()
+ if(fromLibrary&&!practice)showF()
 }
 $('openAlg').onclick=openPlayer
 $('leave').onclick=()=>leavePlayer(false)
@@ -552,7 +653,13 @@ $('practice').onclick=()=>{
 }
 $('alg').oninput=loadProgram
 $('alg').onkeydown=e=>{if(e.key==='Enter'){$('alg').blur();playPause()}}
-$('invert').onclick=()=>{$('alg').value=inverse(program).map(labelMove).join(' ');loadProgram()}
+$('invert').onclick=()=>{
+ if(study!==null){
+  altF=!altF;$('alg').value=casesF[study][altF?2:1]
+  $('invert').title=$('invert').textContent=altF?'Principal':'Alternativa'
+  loadProgram();return
+ }
+ $('alg').value=inverse(program).map(labelMove).join(' ');loadProgram()}
 $('origin').onclick=()=>{prepared=!prepared;loadProgram()}
 $('play').onclick=playPause
 $('rewind').onclick=()=>{stopPlayer();restoreStart();refreshPlayer();draw()}

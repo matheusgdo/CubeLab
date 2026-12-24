@@ -122,3 +122,33 @@ $('invert').onclick();leavePlayer(true);assert.equal(snapshot(),preparedStart)
 program.forEach(m=>finish(m,false));assert(done&&solved());restart();assert.equal(snapshot(),preparedStart)
 console.log('OK: executor, inverse, wide turns, rotations, step, pause, loop, session and practice')
 `)
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+vibrate=false
+const seen=new Set()
+assert.equal(casesF.length,41)
+for(const [i,[group,a,b]] of casesF.entries()){
+ study=i;training=i
+ assert.notEqual(a,b)
+ init()
+ const protectedState=()=>JSON.stringify(pieces.filter(p=>p.structure&&!p.pair))
+ const fixed=protectedState()
+ setupF().forEach(turn)
+ assert.equal(protectedState(),fixed)
+ assert(!bottomSolved())
+ const signatures=[]
+ for(let j=0;j<4;j++){
+  signatures.push(JSON.stringify(pieces.filter(p=>p.pair)))
+  parseAlg('U').forEach(turn)
+ }
+ seen.add(signatures.sort()[0])
+ for(const alg of [a,b]){
+  init();setupF().forEach(turn);moves=[]
+  parseAlg(alg).forEach(m=>finish(m,false))
+  assert(done,alg);assert.equal(statusF(i),1)
+  parseAlg('x y').forEach(turn);assert(bottomSolved())
+  parseAlg('D').forEach(turn);assert(!bottomSolved())
+ }
+}
+assert.equal(seen.size,41)
+console.log('OK: 41 distinct F2L cases, protected pieces, 82 solutions, rotations and progress')
+`)
