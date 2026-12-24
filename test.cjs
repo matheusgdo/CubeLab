@@ -269,3 +269,42 @@ closePhysical();assert.equal(JSON.stringify(pieces),old);assert.equal($('alg').v
 console.log('OK: physical mode, 41 setups, different top layer, hold, time, manual results, separate storage, restore')
 `)
 }
+// v0.8.1 · Orientações rígidas e referência física do Par 10.
+{
+let stored=null
+const localStorage={getItem:k=>k==='cubelab.orientation.v1'?stored:null}
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+const seen=new Set()
+assert.deepEqual(palette,[3,2,4,5,0,1])
+assert.equal(faceColors(5,3)[0],1)
+for(let d=0;d<6;d++)for(let f=0;f<6;f++){
+ const plan=faceColors(d,f)
+ if((d>>1)===(f>>1)){assert.equal(plan,null);continue}
+ assert.equal(new Set(plan).size,6)
+ assert.equal(plan[3],d);assert.equal(plan[4],f)
+ assert.equal(dot(cross(vectorsC[plan[0]],vectorsC[plan[2]]),vectorsC[plan[4]]),1)
+ stored=JSON.stringify([d,f]);palette=loadColors();assert.deepEqual(palette,plan)
+ seen.add(plan.join(''));syncColors()
+ assert(groupsF[1].startsWith(namesC[d]))
+ assert($('physicalColors').textContent.includes(namesC[f]))
+}
+assert.equal(seen.size,24)
+for(stored of ['bad','[0,1]','[5,5]','[6,2]','[null,4]'])assert.deepEqual(loadColors(),[3,2,4,5,0,1])
+palette=loadColors();syncColors()
+init();inverse(parseAlg(casesF[9][1])).forEach(turn)
+function sticker(pos,axis){
+ const piece=pieces.find(b=>b.p.every((x,i)=>x===pos[i]))
+ return palette[piece.stick.find(s=>s.n[axis]===1).color]
+}
+const front=[],right=[],top=[]
+for(const row of [1,0,-1])for(const col of [-1,0,1]){
+ front.push(sticker([col,row,1],2))
+ right.push(sticker([1,row,-col],0))
+ top.push(sticker([col,1,-row],1))
+}
+assert.deepEqual(front,[2,3,0,0,0,1,0,0,1])
+assert.deepEqual(right,[5,3,4,4,3,3,4,3,3])
+assert.deepEqual(top,[1,4,3,0,4,4,0,0,3])
+console.log('OK: 24 orientations, invalid pairs, persistence, Par 10 photo (27 stickers)')
+`)
+}

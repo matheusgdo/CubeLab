@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.8.0 · Cubo físico</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.8.1 · Cubo físico</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -99,6 +99,16 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .runningP #timerP #padP{background:#472825;color:#ffc6ba}
 #tipP:empty{display:none}
 @media(max-width:480px){.recTools{display:grid;grid-template-columns:1fr 1fr;gap:5px}.recTools #physicalF{grid-column:1/-1;grid-row:1}.recTools button{height:36px;padding:0 4px}}
+#pickC,#previewC{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pickC label{display:grid;gap:6px;color:#e5d6bd;font-size:14px}
+#pickC select{width:100%;background:#27252a;padding:0 8px}
+#previewC{margin:20px 0 0}
+#previewC>div{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#ffffff08;font-size:15px}
+#previewC i{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff35}
+#previewC small{display:block;color:#c7c3bc;letter-spacing:0;font-size:12px}
+#applyC,#resetC{width:100%;margin-top:6px}
+#applyC{background:var(--gold);color:#211507}
+#modal{max-height:92dvh;overflow:auto}
 </style>
 <main id="stage"><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
 <header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="exitR">Sair</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
@@ -111,7 +121,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="setupP">
 <div class="line"><b>Preparação</b><button id="modeP">Rápida</button></div>
 <div id="sequenceP"></div>
-<p>Comece com as duas primeiras camadas resolvidas. Branco embaixo, verde à frente. As cores do topo podem variar.</p>
+<p>Comece com as duas primeiras camadas resolvidas. <span id="physicalColors"></span>. As cores do topo podem variar.</p>
 </div>
 <div id="timerP">
 <div id="timeP">0,00 s</div>
@@ -139,7 +149,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
-<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="physicalF">Cubo físico</button><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
+<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p><span id="libColors"></span><br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="physicalF">Cubo físico</button><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option id="sideC" value="1">Branco de lado</option><option id="upC" value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
 <dialog id="reportR" aria-label="Estatísticas de reconhecimento">
 <button class="square" id="closeR" aria-label="Fechar estatísticas" data-i="close"></button>
 <h2>Estatísticas</h2><p id="summaryP">Reconhecimento · Neste dispositivo</p>
@@ -170,6 +180,61 @@ function rotate(v,n,a){let c=Math.cos(a);return add(add(mul(v,c),mul(cross(n,v),
 let camera,zoom,W,H,C,S,faces=[],pieces,base=[],moves=[],active=null,busy=false,view=0,lock=0,sensitivity=1,vibrate=true,started=null,elapsed=0,done=false
 function orient(){camera=axes.map(v=>rotate(rotate(v,axes[1],-.72),axes[0],.47));zoom=1}
 const project=v=>camera[0].map((_,i)=>v.reduce((s,n,j)=>s+n*camera[j][i],0))
+// Índices das faces no motor: +X, -X, +Y, -Y, +Z, -Z.
+// Cores de referência na orientação da foto: direita verde, topo amarelo, frente vermelha.
+const namesC=['Vermelho','Laranja','Azul','Verde','Amarelo','Branco']
+const vectorsC=[[0,0,1],[0,0,-1],[-1,0,0],[1,0,0],[0,1,0],[0,-1,0]]
+const keyC='cubelab.orientation.v1'
+function faceColors(bottom,front){
+ if(![bottom,front].every(i=>Number.isInteger(i)&&i>=0&&i<6)||(bottom>>1)===(front>>1))return null
+ const normal=cross(vectorsC[bottom^1],vectorsC[front])
+ const right=vectorsC.findIndex(v=>dot(v,normal)===1)
+ return [right,right^1,bottom^1,bottom,front,front^1]
+}
+function loadColors(){
+ try{
+  const [bottom,front]=JSON.parse(localStorage.getItem(keyC))
+  return faceColors(bottom,front)||faceColors(5,0)
+ }catch{return faceColors(5,0)}
+}
+let palette=loadColors()
+const nameC=i=>namesC[palette[i]],lowerC=i=>nameC(i).toLowerCase()
+const pairC=()=>lowerC(4)+' e '+lowerC(0)
+const guideC=()=>nameC(3)+' embaixo · '+nameC(4)+' à frente · '+nameC(0)+' à direita'
+function syncColors(){
+ pictures.length=0;lastMode=''
+ $('libColors').textContent=$('physicalColors').textContent=guideC()
+ groupsF[1]=nameC(3)+' de lado';groupsF[2]=nameC(3)+' para cima'
+ $('sideC').textContent=groupsF[1];$('upC').textContent=groupsF[2]
+ tipsF[0]='Observe por qual lado o par entra entre '+pairC()+'.'
+ tipsF[4]='Observe o adesivo '+lowerC(3)+' ao retirar o canto para unir as peças.'
+}
+function colorPanel(){
+ panel('Orientação do cubo','<p>Escolha as cores dos centros na posição inicial. A orientação vale para todos os treinos.</p><div id="pickC"><label>Base<select id="bottomC"></select></label><label>Frente<select id="frontC"></select></label></div><div id="previewC" aria-live="polite"></div><p id="noticeC">As outras faces seguem a ordem das cores do cubo físico.</p><button id="applyC">Aplicar orientação</button><button id="resetC">Restaurar padrão</button>')
+ const baseSelect=$('bottomC'),frontSelect=$('frontC')
+ const options=exclude=>namesC.map((name,i)=>exclude!==undefined&&(i>>1)===(exclude>>1)?'':'<option value="'+i+'">'+name+'</option>').join('')
+ function preview(){
+  const plan=faceColors(+baseSelect.value,+frontSelect.value)
+  $('previewC').innerHTML=[3,4,0,2,5,1].map(i=>'<div><i style="background:'+colors[plan[i]][0]+'"></i><div><small>'+['Direita','Esquerda','Topo','Base','Frente','Atrás'][i]+'</small>'+namesC[plan[i]]+'</div></div>').join('')
+ }
+ function fill(bottom,front){
+  baseSelect.value=bottom;frontSelect.innerHTML=options(bottom)
+  frontSelect.value=faceColors(bottom,front)?front:bottom>>1===0?3:0
+  preview()
+ }
+ baseSelect.innerHTML=options()
+ fill(palette[3],palette[4])
+ baseSelect.onchange=()=>fill(+baseSelect.value,+frontSelect.value)
+ frontSelect.onchange=preview
+ $('resetC').onclick=()=>fill(5,0)
+ $('applyC').onclick=()=>{
+  const d=+baseSelect.value,f=+frontSelect.value
+  palette=faceColors(d,f)
+  syncColors();orient();update()
+  try{localStorage.setItem(keyC,JSON.stringify([d,f]));modal.close()}
+  catch{$('noticeC').textContent='Orientação aplicada só nesta sessão. O navegador não permitiu salvar.'}
+ }
+}
 function init(){
  pieces=[]
  for(let x of range)for(let y of range)for(let z of range){
@@ -265,7 +330,7 @@ function draw(ctx=liveContext){
  let n=mul(axes[i],sign),center=add(pos,mul(basis[i],sign*.5)),u=basis[(i+1)%3],v=basis[(i+2)%3]
  let color=s?.color
  const f2l=physical||mini||study!==null||training!==null
- if(f2l&&s)color=[0,1,4,5,3,2][color]
+ if(s)color=palette[color]
  if(view===1&&!b.pair&&!(f2l&&b.stick.length===1)||view===2&&!b.structure)color=6
  faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
  }
@@ -319,7 +384,7 @@ function update(){
  lastMode=mode
  $('view').innerHTML=icon('view')+(view===0?'Normal':modes[view])+icon('down')
  $('lock').innerHTML=icon(lock?'lock':'free')+locks[lock]+icon('down')
- $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':training!==null?(done?'Par resolvido! Abra F2L para escolher outro caso.':'Una o canto branco, verde e vermelho à aresta verde e vermelha.'):done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par amarelo e vermelho':view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
+ $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':training!==null?(done?'Par resolvido! Abra F2L para escolher outro caso.':'Una o canto com o adesivo '+lowerC(3)+' à aresta '+pairC()+'.'):done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par '+pairC():view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
  }
  $('undo').disabled=!moves.length||lock===2
  $('openF').disabled=$('openAlg').disabled=lock===2
@@ -454,13 +519,13 @@ function choose(title,items,descriptions,current,fn){
  panel(title,items.map((name,i)=>'<button class="option '+(current===i?'active':'')+'">'+name+'<span>'+descriptions[i]+'</span></button>').join(''))
  modal.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{fn(i);modal.close();update()})
 }
-$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.',training!==null?'Acompanhe o par verde e vermelho da base branca.':'Acompanhe apenas o par amarelo e vermelho da base verde.',training!==null?'Destaque a cruz branca e os quatro pares.':'Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>{view=i;if(rec&&i&&!rec.ended)rec.highlight=true})
+$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.','Acompanhe o par '+pairC()+' da base de cor '+lowerC(3)+'.','Destaque a cruz e os quatro pares.','Veja também as peças do outro lado.'],view,i=>{view=i;if(rec&&i&&!rec.ended)rec.highlight=true})
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
 $('log').onclick=()=>{
  const history=sequence(moves)
  panel('Histórico de giros', '<p>'+ $('count').textContent+' · Tentativa atual</p>'+
  '<div id="record" tabindex="0"></div><button id="copyLog">Copiar sequência</button>'+
- '<p>O registro usa a posição inicial da câmera, mesmo quando você gira a imagem. No início, a frente é '+(training===null?'amarela, o topo azul':'verde, o topo amarelo')+' e a direita vermelha.</p>'+
+ '<p>O registro usa a posição inicial da câmera, mesmo quando você gira a imagem. Orientação inicial · '+guideC()+' · '+nameC(2)+' no topo.</p>'+
  '<p><b>R / L</b> direita e esquerda<br><b>U / D</b> topo e base<br><b>F / B</b> frente e trás</p>'+
  '<p>Uma letra indica 90° no sentido horário olhando de frente para a face. O apóstrofo indica o sentido inverso.</p>'+
  '<p>As fatias centrais <b>M, E, S</b> seguem, respectivamente, os sentidos de <b>L, D, F</b>.</p>'+
@@ -476,7 +541,8 @@ $('log').onclick=()=>{
 }
 $('help').onclick=()=>panel('Como jogar','<p>Toque em Embaralhar e deixe cada face com uma única cor. O tempo começa no primeiro giro concluído. Toque no contador de movimentos para ver a sequência completa.</p><p>Deslize sobre uma peça na direção de uma fileira ou coluna. Um gesto curto e rápido também completa o giro.</p><p>Arraste o fundo para explorar. Use dois dedos para girar a imagem e ajustar o zoom ou use a roda do mouse. Toque duas vezes no fundo para restaurar a câmera.</p><p>Reiniciar recupera a posição inicial da tentativa. Para voltar ao cubo montado, abra as configurações.</p>')
 $('settings').onclick=()=>{
- panel('Configurações','<label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
+ panel('Configurações','<button class="option" id="colorsC">Orientação do cubo<span>'+guideC()+'</span></button><label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
+ $('colorsC').onclick=()=>{modal.close();colorPanel()}
  let [r,c,l]=modal.querySelectorAll('input');r.oninput=()=>sensitivity=+r.value;c.onchange=()=>vibrate=c.checked
  l.onchange=()=>{
    lite=l.checked
@@ -821,7 +887,7 @@ function refreshRec(){
  $('title').textContent=ended?(done?'RESOLVIDO':'PULADO')+' · PAR '+numF(training):'RECONHECIMENTO · '+rec.round
  $('answerR').hidden=!ended&&(!rec.help||rec.hide)
  $('answerR').textContent=ended||rec.help===2?'Solução inicial · '+rec.solution:rec.help?tipsF[casesF[training][0]]:''
- $('hint').textContent=ended?(storageOK?'Primeiro giro · '+seconds(rec.first)+'   /   '+(rec.help||rec.highlight?'Com dica':'Sem dica'):'Histórico disponível apenas nesta sessão.'):'Complete o par verde e vermelho e preserve a cruz branca.'
+ $('hint').textContent=ended?(storageOK?'Primeiro giro · '+seconds(rec.first)+'   /   '+(rec.help||rec.highlight?'Com dica':'Sem dica'):'Histórico disponível apenas nesta sessão.'):'Complete o par '+pairC()+' e preserve a cruz.'
  $('undo').disabled=ended||!moves.length||lock===2
  $('helpR').textContent=ended?'Repetir':rec.help===0?'Dica':rec.help===1?'Ver solução':rec.hide?'Ver solução':'Ocultar'
  $('nextR').textContent=ended?'Próximo':'Pular'
@@ -841,7 +907,7 @@ $('exitR').onclick=()=>{
 }
 $('startR').onclick=()=>{
  const hard=difficult()
- panel('Reconhecimento','<p>Encaixe o par verde e vermelho. O tempo começa quando o cubo aparece e inclui a leitura do caso. Dicas e modos de destaque contam como ajuda.</p>'+
+ panel('Reconhecimento','<p>Encaixe o par '+pairC()+'. O tempo começa quando o cubo aparece e inclui a leitura do caso. Dicas e modos de destaque contam como ajuda.</p>'+
  '<button class="option active" id="allR">Sortear entre os 41 casos<span>Sem repetir o último caso</span></button>'+
  '<button class="option" id="hardR">Revisar dificuldades<span>'+(hard.length?'Até cinco casos com mais pulos, dicas ou tempos altos':'Treine um caso para liberar a revisão')+'</span></button>')
  $('allR').onclick=()=>{modal.close();startRec(nCases)}
@@ -885,7 +951,7 @@ try{
  physicalRows=JSON.parse(localStorage.getItem(physicalKey)||'[]').filter(a=>a&&nCases.includes(a.i)&&Number.isFinite(a.ms)&&a.ms>=0&&Number.isFinite(a.date))
 }catch{physicalRows=[]}
 $('physicalF').onclick=()=>{
- panel('Cubo físico','<p>Comece com as duas primeiras camadas resolvidas. Mantenha o branco embaixo e o verde à frente.</p>'+
+ panel('Cubo físico','<p>Comece com as duas primeiras camadas resolvidas. '+guideC()+'.</p>'+
  '<select id="selectP" aria-label="Caso físico"><option value="">Sortear entre os 41 casos</option>'+nCases.map(i=>'<option value="'+i+'">Par '+numF(i)+' · '+groupsF[casesF[i][0]]+'</option>').join('')+'</select>'+
  '<button class="option active" id="guidedP">Assistida<span>Veja a preparação giro por giro.</span></button><button class="option" id="fastP">Rápida<span>Leia a sequência e confira o resultado.</span></button><button class="option" id="pastP">Histórico físico<span>'+physicalRows.length+' tentativas neste dispositivo</span></button>')
  $('pastP').onclick=()=>{modal.close();reportP(true)}
@@ -1032,5 +1098,6 @@ function reportP(isPhysical){
  openReport()
 }
 
+syncColors()
 orient();init();resize();update();window.onresize=resize
 </script></html>
