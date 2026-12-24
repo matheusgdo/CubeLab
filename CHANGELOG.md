@@ -4,6 +4,36 @@
 
 Cada entrada registra o problema que motivou a mudança, a solução adotada e como ela foi verificada. As datas seguem o horário de Fortaleza (UTC−3). As quatro primeiras versões foram reconstruídas para o GitHub a partir do código e dos testes de cada etapa. Os identificadores dos commits do repositório podem diferir dos usados na hospedagem.
 
+## v0.10.0 · 24/12/2026 — OLL em duas etapas e revisão espaçada
+
+A versão reúne as quatro etapas de desenvolvimento abaixo. A biblioteca permite ir da formação da cruz à orientação dos cantos sem perder a posição do cubo.
+
+- Três padrões de arestas e sete casos de cantos com diagramas, preparação inversa, reprodução e treino.
+- Reconhecimento da orientação, verificação do F2L e ajuste do giro inicial de U para a segunda etapa.
+- Testes de memória e agenda local em intervalos de 1, 3, 7, 15 e 30 dias.
+- Regras de agendamento isoladas em `reviewPolicy`, no próprio HTML. O uso offline continua sem dependências externas.
+- Verificação com Node.js e Chromium em três tamanhos de tela. As betas também foram experimentadas pelo autor no celular.
+
+**Atualização.** Preserve o arquivo anterior. Os dados ficam no armazenamento local do navegador e podem ficar separados quando o endereço do arquivo muda.
+
+### v0.10.0-beta.4 · 24/12/2026 — Da cruz aos cantos
+
+Linha, L e Ponto entram na biblioteca com diagramas, dicas, progresso e revisão espaçada. A cruz exige quatro arestas orientadas e F2L intacto. A segunda etapa preserva a posição do cubo e ajusta o algoritmo à posição dos cantos.
+
+### v0.10.0-beta.3 · 24/12/2026 — Revisão espaçada de OLL
+
+A biblioteca oferece testes de memória individuais e uma fila com os casos que já podem ser revisados. Nome e algoritmo ficam ocultos no início da tentativa. As revisões usam datas locais, mantêm o histórico de F2L separado e restauram a sessão anterior ao sair.
+
+### v0.10.0-beta.2 · 24/12/2026 — Biblioteca visual de OLL
+
+Aos casos Sune e Anti-Sune somam-se H, Pi, U, T e L. Os diagramas usam as cores configuradas e as posições calculadas pelo motor. Cada caso tem dica, preparação, identificação após giros de U e progresso local com filtro. A suíte de testes cobre os sete casos. Consulte o [roteiro](testes.md) para a validação no navegador.
+
+### v0.10.0-beta.1 · 24/12/2026 — Primeiros casos de OLL
+
+O treino livre exigia o cubo inteiro resolvido. Para praticar a orientação antes da permutação, a tela Cosmos agora oferece Sune e Anti-Sune com preparação inversa, reprodução e treino virtual. A validação acompanha a cor do centro superior mesmo após uma rotação do cubo e verifica o F2L.
+
+A suíte passou no Node.js 24. O fluxo foi exercitado no Chromium em três tamanhos de janela. O [roteiro](testes.md) detalha a cobertura e as verificações pendentes no telefone.
+
 ## [v0.9.0](https://github.com/matheusgdo/CubeLab/releases/tag/v0.9.0) · 23/12/2026 — Tela inicial Cosmos
 
 **Pergunta.** Como retomar o último caso e decidir o que revisar sem percorrer a biblioteca inteira?

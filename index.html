@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.9.0 · Cosmos</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.10.0 · Cosmos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -212,6 +212,37 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){#brandD{font-size:18px;gap:4px}#brandD svg{width:21px}}
 @media(max-width:365px){#dash #freeD svg,#dash #resumeD i,#brandD svg{display:none}#dash .actionsD button{font-size:13px;padding:0 4px}}
+#dash #ollD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
+#ollD small{font-weight:400;color:#c9b9ee}
+
+#ollLibrary{width:min(790px,97vw);max-height:94dvh;overscroll-behavior:contain;padding:0;background:radial-gradient(ellipse at top left,#292038,#101016 60%)}
+#ollLibrary header{position:sticky;top:0;z-index:2;background:#1b1825;display:flex;align-items:center;gap:10px;padding:12px;width:100%}
+#ollLibrary h2{font-size:18px;margin:0;flex:1}
+#ollLibrary p{margin:12px 16px;font-size:13px}
+#ollLibrary select{background:#252432;color:#e6dafd;border:1px solid #ffffff1f;border-radius:11px;font:13px system-ui;height:39px;padding:0 7px}
+#ollGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,46%),1fr));gap:10px;padding:0 12px 15px}
+#ollGrid article{background:#ffffff06;border:1px solid #ffffff1c;padding:8px;border-radius:18px}
+#ollGrid button{background:transparent;border:none;width:100%;height:auto;display:flex;flex-direction:column;gap:6px;padding:5px 0 10px}
+#ollGrid article:hover{border-color:#ac92da}
+#ollGrid small{font:600 11px system-ui;letter-spacing:1.5px;color:#c8b4f0}
+#ollGrid svg{width:88px;height:88px;stroke:none}
+#ollGrid select{width:100%}
+#ollGrid [data-level="3"]{color:#75edb5}
+#ollGrid [data-level="2"]{color:#91caff}
+#ollGrid [data-level="1"]{color:var(--gold)}
+#resumeOLL{width:calc(100% - 24px);margin:0 12px 12px;background:#453366}
+#resumeOLL[hidden],#invert[hidden],#origin[hidden]{display:none}
+#reviewBox{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 12px;padding:12px;border-radius:16px;background:#b699ff14;font-size:14px}
+#reviewBox small{letter-spacing:normal;font-weight:400;font-size:12px;display:block;color:#cbc5da;margin-top:4px}
+#dueButton{flex-shrink:0;white-space:nowrap;background:#dcc8ff;color:#21172e;font-size:13px;padding:0 12px}
+#dueButton[hidden],.recallOLL #view{display:none}
+#rulesOLL{margin:10px 16px 16px;color:#cdc5db;font-size:13px;line-height:1.5}
+#rulesOLL summary{color:#dbc4ff;cursor:pointer}
+#ollGrid .testOLL{color:#decaff;font-size:12px;padding:0;height:40px;margin-top:5px;background:#b699ff12;border-radius:11px;justify-content:center}
+#stage.recallOLL #hint{display:block;font-size:13px}
+#ollGrid h3{grid-column:1/-1;font-size:14px;letter-spacing:.3px;color:#f3dcaf;margin:10px 0 2px}
+#hint #toCorners{pointer-events:auto;height:34px;padding:0 16px;background:#ffda97;color:#211809;border-radius:22px;font-size:13px;margin:auto}
+#stage:not(.executing) #hint:has(#toCorners){display:flex;height:38px;align-items:center}
 </style>
 <div id="dash" hidden>
 <div class="topD"><div class="wrapD">
@@ -239,6 +270,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <button id="recognizeD" style="--ink:#91bfff"><div><i data-i="scan"></i>Reconhecimento<span data-i="chev"></span></div><p></p><div class="trackD"><i></i></div></button>
 <button id="physicalD" style="--ink:#79d9bb"><div><i data-i="box"></i>Cubo físico<span data-i="chev"></span></div><p></p><div class="trackD"><i></i></div></button>
 </div>
+<button id="ollD"><span>Orientação · OLL</span><small id="ollLabel">10 lições ›</small></button>
 <div class="headD lowerD"><h2 id="reviewTitle"></h2><button id="allD">Ver todos <i data-i="arrow"></i></button></div>
 <div id="casesD"></div>
 </div>
@@ -282,6 +314,12 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
+<dialog id="ollLibrary" aria-label="Biblioteca OLL">
+<header><button id="closeOLL" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca OLL</h2><select id="ollFilter" aria-label="Filtrar por progresso"><option value="">Todos</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></header>
+<p><b id="ollSummary"></b> · OLL em duas etapas<br>Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.</p>
+<div id="reviewBox"><div><b>Revisão de memória</b><small id="reviewText"></small></div><button id="dueButton" hidden></button></div>
+<details id="rulesOLL"><summary>Como funcionam os prazos?</summary>Resolva um caso novo ou marque Aprendendo para revisar amanhã. Revisar coloca o caso na fila de hoje. Novo remove o agendamento. Os prazos são 1, 3, 7, 15 e 30 dias. Acertar no prazo avança uma etapa. Usar ajuda e concluir ou tocar em Esqueci reinicia em 1 dia. Acertos antecipados e repetições mantêm a data. Sair descarta a tentativa aberta.</details>
+<button id="resumeOLL" hidden></button><div id="ollGrid"></div></dialog>
 <dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p><span id="libColors"></span><br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="physicalF">Cubo físico</button><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option id="sideC" value="1">Branco de lado</option><option id="upC" value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
 <dialog id="reportR" aria-label="Estatísticas de reconhecimento">
 <button class="square" id="closeR" aria-label="Fechar estatísticas" data-i="close"></button>
@@ -523,13 +561,19 @@ function update(){
  $('recent').textContent=sequence(moves.slice(-5))
  $('count').textContent=moves.length+(moves.length===1?' movimento':' movimentos')
  $('title').textContent=training!==null?(done?'PAR RESOLVIDO':'F2L · '+numF(training)):done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
- const mode=[view,lock,done,base.length,training].join('/')
+ if(ollTraining){
+  const current=done?null:identifyOLL()
+  $('title').textContent=done?'TOPO ORIENTADO':current?'OLL '+current.id+' · '+current.name:'Treino · '+ollTraining.name
+ }
+ const mode=[view,lock,done,base.length,training,ollTraining?.name].join('/')
  if(mode!==lastMode){
  lastMode=mode
  $('view').innerHTML=icon('view')+(view===0?'Normal':modes[view])+icon('down')
  $('lock').innerHTML=icon(lock?'lock':'free')+locks[lock]+icon('down')
  $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':training!==null?(done?'Par resolvido! Abra F2L para escolher outro caso.':'Una o canto com o adesivo '+lowerC(3)+' à aresta '+pairC()+'.'):done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par '+pairC():view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
  }
+ if(ollTraining&&lock!==2)$('hint').textContent=done?'Topo orientado e F2L preservado!':topCount()+' de 9 no topo · '+(bottomSolved()?'F2L intacto':'Restaure o F2L')
+ if(ollTraining?.edge)crossUI()
  $('undo').disabled=!moves.length||lock===2
  $('openF').disabled=$('openAlg').disabled=lock===2
  $('home').disabled=!!lock
@@ -545,8 +589,9 @@ function finish(m,undo){
  if(undo)moves.pop()
  else moves.push(m)
  if(done){elapsed=0;started=null}
- done=moves.length>0&&(training===null?solved():bottomSolved())
+ done=moves.length>0&&(ollTraining?.edge?bottomSolved()&&edgeCount()===4:ollTraining?ollSolved():training===null?solved():bottomSolved())
  if(done&&!rec&&(base.length||training!==null||moves.length>=4))logDay()
+ if(done&&ollTraining&&!rec&&!ollLevel(ollTraining)){setOLL(ollTraining,1);enrollOLL(ollTraining,1)}
  if(done&&training!==null&&statusF(training)===0)recordF(training,1)
  if(rec){
   rec.count++;if(rec.first===null)rec.first=Math.round(performance.now()-started)
@@ -694,11 +739,11 @@ $('settings').onclick=()=>{
    try{localStorage.setItem('cubelab.lite',lite?'1':'0')}catch{}
    resize()
  }
- $('solve').hidden=atHome;$('solve').disabled=lock===2;$('solve').onclick=()=>{training=null;base=[];restart();modal.close()}
+ $('solve').hidden=atHome;$('solve').disabled=lock===2;$('solve').onclick=()=>{ollTraining=null;training=null;base=[];restart();modal.close()}
 }
 $('home').onclick=()=>{orient();draw()}
 $('mix').onclick=()=>{
- training=null;base=[]
+ ollTraining=null;training=null;base=[]
  while(base.length<22){
  let i=Math.floor(Math.random()*3)
  if(i!==base.at(-1)?.i)base.push({i,l:Math.random()<.5?-1:1,a:Math.random()<.5?-1:1})
@@ -733,6 +778,7 @@ function parseAlg(input){
 function reverseMove(m){return {...m,a:-m.a}}
 function inverse(list){return list.slice().reverse().map(reverseMove)}
 function labelMove(m){
+ if(!m.name)return notation(m)
  return m.name+(Math.abs(m.a)===2?'2':('LMDEB'.includes(m.name[0])?1:-1)===m.a?'':"'")
 }
 function matchesLayer(m,x){return m.mask===undefined?x===m.l:!!(m.mask&(1<<(x+1)))}
@@ -749,12 +795,266 @@ function recordF(i,n){
  progressF[casesF[i][1]]=n
  try{localStorage.setItem('cubelab.f2l.v1',JSON.stringify(progressF))}catch{}
 }
+const ollCases=[
+ {id:21,name:'H',alg:"R U R' U R U' R' U R U2 R'",tip:'Dois pares de adesivos em lados opostos.'},
+ {id:22,name:'Pi',alg:"R U2 R2 U' R2 U' R2 U2 R",tip:'Só um lado tem dois adesivos da cor do topo.'},
+ {id:23,name:'U',alg:"R2 D R' U2 R D' R' U2 R'",tip:'Os dois cantos pendentes apontam para a mesma face.'},
+ {id:24,name:'T',alg:"r U R' U' r' F R F'",tip:'Os dois cantos pendentes apontam para lados opostos. r gira as duas camadas da direita.'},
+ {id:25,name:'L',alg:"R U2 R D R' U2 R D' R2",tip:'Os dois cantos orientados estão na diagonal.'},
+ {id:26,name:'Anti-Sune',alg:"R U2 R' U' R U' R'",tip:'Um canto orientado. Compare a posição dos três adesivos laterais com Sune.'},
+ {id:27,name:'Sune',alg:"R U R' U R U2 R'",tip:'Um canto orientado. Compare a posição dos três adesivos laterais com Anti-Sune.'}
+]
+const edgeCases=[
+ {id:'line',name:'Linha',edge:true,next:27,alg:"F R U R' U' F'",tip:'Deixe a linha na horizontal. Ignore os cantos.'},
+ {id:'elbow',name:'L',edge:true,next:26,alg:"F U R U' R' F'",tip:'Visto de cima, o L aponta para trás e para a esquerda.'},
+ {id:'dot',name:'Ponto',edge:true,next:22,alg:"F R U R' U' F' U2 F U R U' R' F'",tip:'Faça o primeiro bloco, alinhe o L com U2 e complete a cruz.'}
+]
+const allOLL=[...edgeCases,...ollCases]
+const caseTitle=c=>(c.edge?'Cruz':'OLL '+c.id)+' · '+c.name
+function prepareOLL(c){
+ if(c.startMoves)return c.startMoves.slice()
+ const tail=c.edge?' '+ollCases.find(k=>k.id===c.next).alg:''
+ return inverse(parseAlg(c.alg+tail))
+}
+function edgeCount(){
+ const top=pieces.find(b=>b.stick.length===1&&b.stick[0].color===2).stick[0].n
+ return pieces.filter(b=>b.stick.length===2&&b.stick.some(s=>s.color===2&&dot(s.n,top)===1)).length
+}
+function edgePattern(){
+ if(!bottomSolved())return null
+ const n=edgeCount()
+ if(n===0)return edgeCases[2]
+ if(n!==2)return null
+ const mask=ollMask()
+ return edgeCases[(mask.has(7)&&mask.has(17))||(mask.has(11)&&mask.has(13))?0:1]
+}
+function cornerLesson(){
+ const c=identifyOLL()
+ if(!c)return null
+ const old=pieces
+ try{
+  pieces=structuredClone(old)
+  for(const prefix of ['', 'U ', 'U2 ', "U' "]){
+   const mask=ollMask()
+   if([...ollPattern(c)].every(n=>mask.has(n))){
+    return {...c,startMoves:base.concat(moves),alg:prefix+c.alg}
+   }
+   turn(parseAlg('U')[0])
+  }
+ }finally{pieces=old}
+ return null
+}
+function crossUI(){
+ $('title').textContent=done?(ollSolved()?'TOPO ORIENTADO':'CRUZ PRONTA'):caseTitle(edgePattern()||ollTraining)
+ if(lock===2)return
+ const h=$('hint')
+ h.textContent=edgeCount()+' de 4 arestas · '+(bottomSolved()?'F2L intacto':'Restaure o F2L')
+ if(done&&!rec&&!session&&!ollSolved()&&identifyOLL()){
+  const button=document.createElement('button')
+  button.id='toCorners';button.textContent='Continuar para os cantos →'
+  button.onclick=()=>{if(idle()){const c=cornerLesson();if(c)openPlayer(c)}}
+  h.replaceChildren(button)
+ }
+}
+
+const ollKey='cubelab.oll.v1'
+let ollProgress={}
+try{
+ const data=JSON.parse(localStorage.getItem(ollKey))
+ for(const c of allOLL)if(Number.isInteger(data?.[c.id])&&levelsF[data[c.id]])ollProgress[c.id]=data[c.id]
+}catch{}
+const ollLevel=c=>ollProgress[c.id]||0
+const ollTotal=()=>allOLL.filter(c=>ollLevel(c)===3).length
+function setOLL(c,n){
+ ollProgress[c.id]=n
+ try{localStorage.setItem(ollKey,JSON.stringify(ollProgress))}catch{}
+}
+// Project top-colour stickers onto a 3 x 3 face with four side strips.
+function ollMask(){
+ const mask=new Set()
+ for(const b of pieces){
+  const sticker=b.stick.find(s=>s.color===2)
+  if(sticker)mask.add((2+b.p[0]+sticker.n[0])+5*(2+b.p[2]+sticker.n[2]))
+ }
+ return mask
+}
+function ollPattern(c){
+ if(!c.mask){
+  const saved=pieces
+  try{init();prepareOLL(c).forEach(turn);c.mask=ollMask()}
+  finally{pieces=saved}
+ }
+ return c.mask
+}
+function identifyOLL(){
+ if(!bottomSolved()||!pieces.every(b=>b.stick.length!==1||b.stick[0].color!==2||b.p[1]===1))return null
+ let mask=ollMask()
+ for(let i=0;i<4;i++){
+  const c=ollCases.find(c=>[...ollPattern(c)].every(n=>mask.has(n)))
+  if(c)return c
+  mask=new Set([...mask].map(n=>4-Math.floor(n/5)+5*(n%5)))
+ }
+ return null
+}
+function diagramOLL(c){
+ const mask=ollPattern(c),pos=[1,12,38,64,91],size=[8,24,24,24,8]
+ let svg='<svg viewBox="0 0 100 100" aria-hidden="true">'
+ for(let y=0;y<5;y++)for(let x=0;x<5;x++){
+  if(size[x]===8&&size[y]===8)continue
+  const fill=mask.has(x+5*y)&&(!c.edge||x===2||y===2)?colors[palette[2]][0]:'#343441'
+  svg+='<rect x="'+pos[x]+'" y="'+pos[y]+'" width="'+size[x]+'" height="'+size[y]+'" rx="3" fill="'+fill+'"/>'
+ }
+ return svg+'</svg>'
+}
+let ollTraining=null
+function topCount(){
+ const top=pieces.find(b=>b.stick.length===1&&b.stick[0].color===2).stick[0].n
+ return pieces.filter(b=>b.stick.some(s=>s.color===2&&dot(s.n,top)===1)).length
+}
+function ollSolved(){return bottomSolved()&&topCount()===9}
+// Módulo de revisão. As regras usam dias inteiros e independem da interface e do armazenamento.
+const reviewPolicy=(()=>{
+ const intervals=[1,3,7,15,30]
+ function valid(row){
+  return Number.isSafeInteger(row?.due)&&Math.abs(row.due)<1000000&&
+   Number.isInteger(row.step)&&row.step>=0&&row.step<intervals.length
+ }
+ function enroll(previous,level,day){
+  if(!level)return null
+  if(level===2)return {step:0,due:day}
+  return previous||{step:0,due:day+intervals[0]}
+ }
+ function grade(previous,correct,day){
+  if(correct&&previous?.due>day)return previous
+  const step=correct&&previous?Math.min(previous.step+1,intervals.length-1):0
+  return {step,due:day+intervals[step]}
+ }
+ function queue(cases,dates,day){
+  return cases.filter(c=>dates[c.id]?.due<=day).sort((a,b)=>dates[a.id].due-dates[b.id].due)
+ }
+ return Object.freeze({valid,enroll,grade,queue})
+})()
+const scheduleKey='cubelab.oll.review.v1'
+const todayOLL=()=>dayKeyD(new Date())
+let scheduleOLL={},savedOLL=true
+try{
+ const raw=JSON.parse(localStorage.getItem(scheduleKey))
+ for(const c of allOLL){
+  const r=raw?.[c.id]
+  if(reviewPolicy.valid(r))
+   scheduleOLL[c.id]={due:r.due,step:r.step}
+ }
+}catch{}
+function storeOLL(){
+ try{localStorage.setItem(scheduleKey,JSON.stringify(scheduleOLL));savedOLL=true}catch{savedOLL=false}
+}
+function enrollOLL(c,n){
+ const row=reviewPolicy.enroll(scheduleOLL[c.id],n,todayOLL())
+ if(row)scheduleOLL[c.id]=row
+ else delete scheduleOLL[c.id]
+ storeOLL()
+}
+function dueOLL(day=todayOLL()){
+ return reviewPolicy.queue(allOLL,scheduleOLL,day)
+}
+function gradeOLL(c,ok,day=todayOLL()){
+ scheduleOLL[c.id]=reviewPolicy.grade(scheduleOLL[c.id],ok,day)
+ storeOLL()
+}
+function whenOLL(c){
+ const due=scheduleOLL[c.id]?.due
+ if(due===undefined)return 'Sem data'
+ const d=due-todayOLL()
+ if(d<=0)return d===0?'Hoje':'Em atraso'
+ return d===1?'Amanhã':new Date(due*86400000).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'UTC'})
+}
+function beginReview(list){
+ if(!list.length||!idle()||rec||session)return
+ $('ollLibrary').close();hideDash()
+ rec={oll:true,list,index:0,previous:{ollTraining,pieces,base,moves,done,training,elapsed,view,lock,camera,zoom,running:started!==null}}
+ $('stage').classList.add('recognizing','recallOLL')
+ reviewRound()
+}
+function reviewRound(repeat=false){
+ ollTraining=rec.list[rec.index];training=null
+ base=prepareOLL(ollTraining)
+ Object.assign(rec,{ended:false,help:0,hide:false,first:null,count:0,repeat})
+ lock=view=0;orient();lastMode='';restart();resize();started=performance.now()
+}
+function finishReview(skip){
+ if(!rec.repeat){
+  const c=ollTraining
+  if(!ollLevel(c))setOLL(c,1)
+  gradeOLL(c,!skip&&!rec.help)
+  logDay()
+ }
+ rec.result=skip?'Esqueci':rec.help?'Com ajuda':'De memória'
+ update()
+}
+function refreshReview(){
+ const c=ollTraining,end=rec.ended,last=rec.index===rec.list.length-1
+ $('title').textContent=end?caseTitle(c):'REVISÃO OLL · '+(rec.index+1)+' / '+rec.list.length
+ $('answerR').hidden=!end&&(!rec.help||rec.hide)
+ $('answerR').textContent=end||rec.help===2?c.alg:rec.help?c.tip:''
+ $('hint').textContent=end?(!savedOLL?'Revisão salva só nesta sessão':(rec.repeat?'Prática':rec.result)+' · Próxima revisão · '+whenOLL(c)):c.edge?'Forme a cruz e preserve o F2L.':'Oriente o topo e preserve o F2L.'
+ $('undo').disabled=end||!moves.length||lock===2
+ $('lock').disabled=end
+ $('helpR').textContent=end?'Repetir':!rec.help?'Dica':rec.help===1?'Solução':rec.hide?'Mostrar':'Ocultar'
+ $('nextR').textContent=end?(last?'Concluir':'Próximo'):'Esqueci'
+}
+function leaveReview(){
+ $('stage').classList.remove('recallOLL')
+ exitRec();chooseOLL()
+}
+
+function chooseOLL(){
+ for(const c of allOLL)if(ollLevel(c)&&!scheduleOLL[c.id])enrollOLL(c,ollLevel(c))
+ const box=$('ollLibrary'),resume=ollTraining&&!done
+ $('resumeOLL').hidden=!resume
+ if(resume)$('resumeOLL').textContent='Continuar · '+ollTraining.name
+ $('resumeOLL').onclick=()=>{box.close();hideDash();fromDash=false}
+ function paint(){
+  const queue=dueOLL()
+  $('dueButton').hidden=!queue.length
+  $('dueButton').textContent='Revisar agora · '+queue.length
+  $('dueButton').onclick=()=>beginReview(queue)
+  $('reviewText').textContent=!savedOLL?'Datas disponíveis apenas nesta sessão.':queue.length?'Tente sem olhar a solução.':'Teste de memória livre em cada cartão.'
+  $('ollSummary').textContent=ollTotal()+' de 10 dominados'
+  const grid=$('ollGrid')
+  grid.replaceChildren()
+  let section=''
+  for(const c of allOLL){
+   const level=ollLevel(c)
+   if($('ollFilter').value&&Number($('ollFilter').value)!==level)continue
+   const group=c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
+   if(section!==group){
+    const heading=document.createElement('h3')
+    heading.textContent=section=group;grid.append(heading)
+   }
+   const tile=document.createElement('article')
+   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(c.edge?'CRUZ':'OLL '+c.id)+'</small>'+diagramOLL(c)+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+c.name+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
+   const select=tile.querySelector('select')
+   select.value=level;select.dataset.level=level
+   select.onchange=()=>{setOLL(c,Number(select.value));enrollOLL(c,Number(select.value));paint();paintDash()}
+   tile.querySelector('button').onclick=()=>{box.close();openPlayer(c)}
+   const test=document.createElement('button')
+   test.className='testOLL';test.textContent='Testar · '+whenOLL(c)
+   test.setAttribute('aria-label','Testar '+c.name+' de memória. Revisão · '+whenOLL(c))
+   test.onclick=()=>beginReview([c]);tile.append(test)
+   grid.append(tile)
+  }
+  if(!grid.children.length)grid.textContent='Nenhum caso neste filtro.'
+ }
+ $('ollFilter').onchange=paint
+ $('closeOLL').onclick=()=>box.close()
+ paint();box.showModal()
+}
 function bottomSolved(){
  const centers=[]
  for(const b of pieces)if(b.stick.length===1)centers[b.stick[0].color]=b.stick[0].n
  return pieces.every(b=>!b.structure||b.stick.every(s=>dot(s.n,centers[s.color])===1))
 }
-const setupF=()=>inverse(study===null?program:parseAlg(casesF[study][1]))
+const setupF=(ctx=session)=>ctx?.oll?prepareOLL(ctx.oll):inverse(study===null?program:parseAlg(casesF[study][1]))
 const library=$('library'),pictures=[]
 function picture(i){
  if(pictures[i])return pictures[i]
@@ -824,8 +1124,8 @@ function refreshPlayer(stepOnly=false){
  $('play').innerHTML=icon(glyph)
  $('play').setAttribute('aria-label',playing?'Pausar':'Reproduzir')
  $('repeat').setAttribute('aria-pressed',String(looping))
- $('origin').setAttribute('aria-pressed',String(prepared))
- $('origin').textContent=prepared?'Caso inverso ✓':'Usar caso inverso'
+ $('origin').setAttribute('aria-pressed',String(session?.oll?!!session.showSetup:prepared))
+ $('origin').textContent=session?.oll?(session.showSetup?'Dica':'Preparação'):prepared?'Caso inverso ✓':'Usar caso inverso'
  for(const key of ['play','prev','next','rewind','practice','origin','invert','repeat'])$(key).disabled=!n
  $('prev').disabled=!n||(!anim&&cursor===0)
  $('next').disabled=!n||(!anim&&cursor===n)
@@ -835,7 +1135,7 @@ function refreshPlayer(stepOnly=false){
  for(const [i,s] of Array.from(strip.children).entries())s.className=i===idx?'current':i<cursor?'past':''
  const focus=strip.children[Math.min(idx,n-1)]
  if(focus)strip.scrollLeft=focus.offsetLeft-strip.offsetLeft-(strip.clientWidth-focus.offsetWidth)/2
- if(!stepOnly&&n)$('note').textContent=prepared?'Preparação: '+setupF().map(labelMove).join(' '):'Arraste para mudar a vista em repouso. Treinar caso aplica a inversa ao cubo montado.'
+ if(!stepOnly&&n)$('note').textContent=session?.oll&&!session.showSetup?session.oll.tip:prepared?'Preparação: '+setupF().map(labelMove).join(' '):'Arraste para mudar a vista em repouso. Treinar caso aplica a inversa ao cubo montado.'
 }
 function stopPlayer(){
  playing=false
@@ -901,13 +1201,19 @@ function singleStep(dir){
  if(anim||beginStep(dir)){anim.last=performance.now();frameId=requestAnimationFrame(animateStep)}
  refreshPlayer()
 }
-function openPlayer(){
+function openPlayer(oll=null){
  if(lock===2&&atHome)lock=0
  if(lock===2||!idle()||session)return
  hideDash();if(study!==null)rememberCase(study)
- session={pieces,camera,zoom,view,input:$('alg').value,running:started!==null}
+ session={oll,pieces,camera,zoom,view,input:$('alg').value,running:started!==null}
  if(session.running){elapsed+=performance.now()-started;started=null}
  prepared=study!==null;looping=false;studyUI(prepared)
+ if(oll){
+  prepared=true;view=0
+  $('headingF').textContent=caseTitle(oll)
+  $('alg').value=oll.alg;$('alg').readOnly=true
+  $('invert').hidden=true;$('origin').hidden=false
+ }
  $('player').hidden=false
  $('player').parentElement.classList.add('executing')
  orient();loadProgram();resize();refreshPlayer()
@@ -920,18 +1226,22 @@ function leavePlayer(practice){
  $('player').hidden=true
  $('player').parentElement.classList.remove('executing')
  if(practice){
-   base=setupF();training=study;orient()
+   base=setupF(saved);ollTraining=saved.oll;training=study;orient()
  }else{
    pieces=saved.pieces;camera=saved.camera;zoom=saved.zoom;view=saved.view
    if(saved.running)started=performance.now()
  }
  const fromLibrary=study!==null
+ if(saved.oll){
+  $('alg').value=saved.input;$('invert').hidden=false;studyUI(false)
+ }
  if(fromLibrary){$('alg').value=saved.input;study=null;studyUI(false)}
  if(practice){fromDash=false;restart()}else update()
  resize()
+ if(saved.oll&&!practice&&fromDash){showDash();chooseOLL()}
  if(fromLibrary&&!practice){if(fromDash)showDash();else showF()}
 }
-$('openAlg').onclick=openPlayer
+$('openAlg').onclick=()=>openPlayer()
 $('leave').onclick=()=>physical?closePhysical():leavePlayer(false)
 $('practice').onclick=()=>{
  if(!session||!program.length)return
@@ -951,7 +1261,7 @@ $('invert').onclick=()=>{
   loadProgram();return
  }
  $('alg').value=inverse(program).map(labelMove).join(' ');loadProgram()}
-$('origin').onclick=()=>{prepared=!prepared;loadProgram()}
+$('origin').onclick=()=>{if(session?.oll){session.showSetup=!session.showSetup;refreshPlayer();return}prepared=!prepared;loadProgram()}
 $('play').onclick=playPause
 $('rewind').onclick=()=>{stopPlayer();restoreStart();refreshPlayer();draw()}
 $('prev').onclick=()=>singleStep(-1)
@@ -989,7 +1299,7 @@ function chooseRec(pool,prev){
 }
 function startRec(pool){
  closeF();hideDash()
- rec={pool,previous:{pieces,base,moves,done,training,elapsed,view,lock,camera,zoom,running:started!==null},round:0}
+ rec={pool,previous:{ollTraining,pieces,base,moves,done,training,elapsed,view,lock,camera,zoom,running:started!==null},round:0}
  $('stage').classList.add('recognizing')
  newRound()
 }
@@ -1007,7 +1317,7 @@ function newRound(repeat=false){
   }
   rec.solution=alg.map(labelMove).join(' ')
  }
- training=i
+ ollTraining=null;training=i
  base=inverse(parseAlg(rec.solution))
  Object.assign(rec,{ended:false,highlight:false,hide:false,help:0,first:null,count:0,round:rec.round+1})
  lock=0;view=0;orient();lastMode=''
@@ -1017,6 +1327,7 @@ function endRec(skip){
  if(rec.ended)return
  if(started!==null)elapsed+=performance.now()-started
  started=null;rec.ended=true
+ if(rec.oll)return finishReview(skip)
  rememberCase(training);logDay()
  attempts.push({i:training,date:Date.now(),ms:Math.round(elapsed),first:rec.first,count:rec.count,help:rec.help||Number(rec.highlight),skip})
  try{localStorage.setItem(recKey,JSON.stringify(attempts));storageOK=true}catch{storageOK=false}
@@ -1025,12 +1336,13 @@ function endRec(skip){
 function exitRec(){
  const p=rec.previous
  rec=null
- ;({pieces,base,moves,done,training,elapsed,view,lock,camera,zoom}=p)
+ ;({ollTraining,pieces,base,moves,done,training,elapsed,view,lock,camera,zoom}=p)
  started=p.running?performance.now():null
  $('lock').disabled=false;$('stage').classList.remove('recognizing')
  lastMode='';resize();update();if(fromDash)showDash();else showF()
 }
 function refreshRec(){
+ if(rec.oll)return refreshReview()
  const ended=rec.ended
  $('title').textContent=ended?(done?'RESOLVIDO':'PULADO')+' · PAR '+numF(training):'RECONHECIMENTO · '+rec.round
  $('answerR').hidden=!ended&&(!rec.help||rec.hide)
@@ -1042,12 +1354,19 @@ function refreshRec(){
  $('lock').disabled=ended
 }
 $('helpR').onclick=()=>{
- if(rec.ended)return newRound(true)
+ if(rec.ended)return rec.oll?reviewRound(true):newRound(true)
  if(rec.help===2){rec.hide=!rec.hide;refreshRec();return}
  rec.help++;refreshRec()
 }
-$('nextR').onclick=()=>rec.ended?newRound():endRec(true)
+$('nextR').onclick=()=>{
+ if(!rec.oll)return rec.ended?newRound():endRec(true)
+ if(!idle())return
+ if(!rec.ended)return endRec(true)
+ if(++rec.index===rec.list.length)return leaveReview()
+ reviewRound()
+}
 $('exitR').onclick=()=>{
+ if(rec.oll){if(idle())leaveReview();return}
  if(rec.ended)return exitRec()
  panel('Sair do reconhecimento?', '<p>A tentativa atual será descartada. Os resultados anteriores ficam salvos.</p><button class="option" id="discardR">Sair do treino</button><button class="option active" id="continueR">Continuar</button>')
  $('discardR').onclick=()=>{modal.close();exitRec()}
@@ -1361,6 +1680,7 @@ function pickReviews(){
  return [...new Set([...marked,...ranked,...missed,...nCases.filter(i=>statusF(i)===1)])].filter(i=>statusF(i)!==3).slice(0,3)
 }
 function paintDash(){
+ $('ollLabel').textContent=ollTraining&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
  const history=attempts.concat(physicalRows).sort((a,b)=>b.date-a.date)
  const streak=streakCount([...daily,...history.map(a=>dayKeyD(new Date(a.date)))],dayKeyD(new Date()))
  $('streakD').textContent=streak+(streak===1?' dia':' dias')
@@ -1437,11 +1757,12 @@ function initDash(){
   if(training!==null&&!done){hideDash();fromDash=false}
   else studyDash(targetD)
  }
+ $('ollD').onclick=chooseOLL
  $('freeD').onclick=()=>{
   const enter=()=>{hideDash();fromDash=false
-   if(training!==null){training=null;base=[];view=lock=0;orient();restart()}}
-  if(training!==null&&moves.length&&!done){
-   panel('Abrir treino livre?','<p>Isso encerra a tentativa de F2L em andamento.</p><button id="confirmFreeD" class="option">Encerrar e abrir treino livre</button>')
+   if(training!==null||ollTraining){ollTraining=null;training=null;base=[];view=lock=0;orient();restart()}}
+  if((training!==null||ollTraining)&&moves.length&&!done){
+   panel('Abrir treino livre?','<p>Isso encerra a tentativa em andamento.</p><button id="confirmFreeD" class="option">Encerrar e abrir treino livre</button>')
    $('confirmFreeD').onclick=()=>{modal.close();enter()}
   }else enter()
  }
@@ -1462,3 +1783,4 @@ syncColors()
 orient();init();resize();update();initDash()
 window.onresize=()=>{if(atHome)sizeDash();else resize()}
 </script></html>
+

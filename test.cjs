@@ -120,6 +120,51 @@ leavePlayer(false);assert.equal(snapshot(),prior);assert.equal(moves.length,1);a
 restart();openPlayer();$('invert').onclick();assert.equal($('alg').value,"U R U' R'")
 $('invert').onclick();leavePlayer(true);assert.equal(snapshot(),preparedStart)
 program.forEach(m=>finish(m,false));assert(done&&solved());restart();assert.equal(snapshot(),preparedStart)
+base=[];restart()
+for(const c of ollCases){
+ const priorState=snapshot(), priorInput=$('alg').value
+ openPlayer(c)
+ assert.equal(topCount(),[5,5,7,7,7,6,6][c.id-21]);assert.equal(identifyOLL(),c);assert(bottomSolved());assert(!ollSolved())
+ for(let i=0;i<4;i++){
+  turn(parseAlg('U')[0]);assert.equal(identifyOLL(),c)
+ }
+ $('origin').onclick();assert.match($('note').textContent,/Preparação/);$('origin').onclick()
+ playPause();drain();assert(ollSolved())
+ leavePlayer(false);assert.equal(snapshot(),priorState);assert.equal($('alg').value,priorInput)
+ openPlayer(c);$('practice').onclick()
+ assert.equal(ollTraining,c)
+ parseAlg(c.alg+' U').forEach(m=>finish(m,false))
+ assert(done&&!solved()&&ollSolved());assert.equal(ollLevel(c),1);setOLL(c,3)
+ restart();assert(!done&&identifyOLL()===c)
+ parseAlg(c.alg+' D').forEach(m=>finish(m,false))
+ assert.equal(topCount(),9);assert(!done&&!bottomSolved())
+ restart();parseAlg(c.alg+' x y').forEach(m=>finish(m,false));assert(done)
+}
+assert.equal(ollTotal(),7);ollTraining=null;base=[];restart()
+console.log('OK: OLL 21-27, recognition, progress, playback, restore, U, D and cube rotations')
+$('hint').replaceChildren=()=>{}
+for(const c of edgeCases){
+ openPlayer(c)
+ assert.equal(edgePattern(),c)
+ assert.equal(edgeCount(),c.id==='dot'?0:2)
+ assert(bottomSolved())
+ playPause();drain();assert.equal(edgeCount(),4);assert(!ollSolved())
+ leavePlayer(true)
+ parseAlg(c.alg).forEach(m=>finish({i:m.i,l:m.l,a:m.a},false))
+ assert(done&&bottomSolved());assert.equal(identifyOLL().id,c.next)
+ for(let u=0;u<4;u++){
+  const before=snapshot(),lesson=cornerLesson()
+  assert.equal(lesson.id,c.next)
+  openPlayer(lesson);assert.equal(snapshot(),before)
+  $('origin').onclick();assert(!$('note').textContent.includes('undefined'))
+  playPause();drain();assert(ollSolved())
+  leavePlayer(false);assert.equal(snapshot(),before)
+  finish(parseAlg('U')[0],false)
+ }
+ finish(parseAlg('D')[0],false);assert(!done)
+}
+ollTraining=null;base=[];restart()
+console.log('OK: 2-look OLL, edge patterns, continuation, all four U alignments and F2L guard')
 // Repetir, trocar o caso e alternar cores sem depender de window.confirm.
 base=[];restart()
 const openCase=i=>{study=i;openPlayer()}
@@ -189,6 +234,42 @@ assert.equal(metrics([1,3]).sd,1)
 assert.equal(metrics([]).mean,undefined)
 assert.deepEqual(difficult(),[])
 const oldPieces=pieces
+// Regras de revisão testadas sem relógio nem navegador.
+assert(reviewPolicy.valid({due:0,step:4}))
+for(const bad of [null,{}, {due:1,step:-1},{due:2,step:5},{due:1.5,step:1}])assert(!reviewPolicy.valid(bad))
+const scheduled=Object.freeze({step:3,due:200})
+assert.deepEqual(reviewPolicy.enroll(undefined,1,100),{step:0,due:101})
+assert.deepEqual(reviewPolicy.enroll(scheduled,2,100),{step:0,due:100})
+assert.equal(reviewPolicy.enroll(scheduled,0,100),null)
+assert.equal(reviewPolicy.grade(scheduled,true,150),scheduled)
+assert.deepEqual(reviewPolicy.grade(scheduled,false,150),{step:0,due:151})
+assert.deepEqual(reviewPolicy.queue(allOLL,{27:{due:8},line:{due:9},dot:{due:2}},8).map(c=>c.id),['dot',27])
+const piCase=ollCases[1]
+let day=100
+for(const interval of [1,3,7,15,30,30]){
+ gradeOLL(piCase,true,day)
+ assert.equal(scheduleOLL[22].due,day+interval)
+ gradeOLL(piCase,true,day)
+ assert.equal(scheduleOLL[22].due,day+interval)
+ assert(!dueOLL(day).includes(piCase))
+ day+=interval
+ assert(dueOLL(day).includes(piCase))
+}
+gradeOLL(piCase,false,day)
+assert.deepEqual(scheduleOLL[22],{step:0,due:day+1})
+enrollOLL(piCase,0)
+assert.equal(scheduleOLL[22],undefined)
+$('ollLibrary').close=()=>{}
+const oldBase=base, oldMoves=moves
+beginReview([piCase])
+assert($('answerR').hidden)
+parseAlg(piCase.alg).forEach(m=>finish(m,false))
+assert(rec.ended&&done)
+assert.equal(scheduleOLL[22].due,todayOLL()+1)
+assert.equal(attempts.length,0)
+exitRec()
+assert(pieces===oldPieces&&base===oldBase&&moves===oldMoves)
+console.log('OK: OLL review schedule, early practice, reset, isolation and restore')
 startRec(nCases)
 assert.equal(started,0)
 assert(!$('title').textContent.includes('PAR'))
@@ -328,3 +409,4 @@ assert.equal(original,pieces)
 assert.equal(originalCam,camera)
 console.log('Cosmos OK')
 `)
+

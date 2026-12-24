@@ -1,6 +1,6 @@
 # Do gesto à rotação no CubeLab
 
-[Projeto](README.md) · [Código da v0.9.0](https://github.com/matheusgdo/CubeLab/blob/v0.9.0/index.html) · [Testes](testes.md)
+[Projeto](README.md) · [Código do aplicativo](index.html) · [Testes](testes.md)
 
 Como um arraste vira um giro `R`? E como o simulador reconhece um par resolvido mesmo quando você improvisa uma solução? Acompanhe o caminho de um canto desde o toque até a verificação do encaixe.
 
@@ -173,7 +173,21 @@ Há seis escolhas para a base. Excluindo essa cor e sua oposta, sobram quatro fr
 
 **O que a fotografia revelou.** Uma sequência seguida da inversa pode restaurar um cubo com as cores espelhadas. Esse teste sozinho não verifica a ordem física das cores. Por isso, [test.cjs](test.cjs) também compara os 27 adesivos visíveis do Caso 10 com a referência obtida no cubo físico.
 
-## 10. Roteiro de estudo
+## 10. Da cruz aos cantos
+
+O centro da face superior fornece a normal de referência. Um adesivo da mesma cor está orientado quando sua normal coincide com a do centro. Para vetores unitários da grade, isso equivale a um produto escalar igual a 1.
+
+| Objetivo | Condição usada pelo motor |
+| --- | --- |
+| Cruz superior | `bottomSolved()` e `edgeCount() === 4` |
+| Última camada orientada | `bottomSolved()` e `topCount() === 9` |
+| Cubo resolvido | `solved()` verifica a orientação dos adesivos de cada cor |
+
+Em `cornerLesson()`, o motor testa até quatro posições de U numa cópia das peças. Quando encontra o diagrama do caso, acrescenta o ajuste necessário à sequência. O bloco `finally` restaura a referência original. A preparação da lição seguinte inclui os movimentos já executados.
+
+**Experimento.** Forme a cruz do Ponto. Gire U antes de continuar para os cantos. O caso permanece Pi e a sequência passa a incluir o ajuste inicial.
+
+## 11. Roteiro de estudo
 
 1. Calcule à mão a posição do canto (1, 1, 1) depois de dois giros `R`. Use a regra da seção 3 duas vezes.
 2. Explique por que executar `R` quatro vezes restaura também as normais dos adesivos.
@@ -187,3 +201,4 @@ Há seis escolhas para a base. Excluindo essa cor e sua oposta, sobram quatro fr
 3. O produto do vetor do amarelo pelo vetor do verde, nessa ordem, é $(0,1,0)\times(1,0,0)=(0,0,-1)$. A direita é laranja.
 
 </details>
+

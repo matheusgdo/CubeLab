@@ -1,35 +1,22 @@
-# Como continuar o histórico
+# Como preparar uma versão do CubeLab
 
-Use um commit para cada mudança que possa ser explicada e testada separadamente. Uma tag marca uma versão pronta para voltar a testar. Só crie a tag quando a mudança já estiver na branch principal e os testes tiverem passado.
+[Projeto](README.md) · [Verificações](testes.md) · [Histórico](CHANGELOG.md)
 
-## Próxima entrega sugerida
+## Conteúdo da distribuição
 
-Para a v0.5, separe interpretação de texto, animação e controles. Comece pelos testes que comparam uma sequência digitada com a mesma sequência manual. Verifique se uma entrada inválida deixa o cubo inalterado e se uma sequência seguida da inversa retorna ao estado de partida.
+O arquivo `index.html` reúne o aplicativo, os estilos e o motor. Basta abri-lo no navegador. O ZIP completo também inclui `test.cjs`, `cubelab-f2l.svg`, `README.md`, `CHANGELOG.md`, `motor.md`, `testes.md` e `versoes.md`.
 
-## Checklist por versão
+## Antes de publicar
 
-- [ ] Registrar o problema e os passos para reproduzi-lo.
-- [ ] Adicionar um teste e implementar a mudança.
-- [ ] Executar `node test.cjs` e o [roteiro manual](testes.md) no PC e no celular.
-- [ ] Atualizar o título no HTML, o README e o CHANGELOG com o que foi realmente validado.
-- [ ] Conferir o conteúdo do commit, sem dados pessoais, gravações ou arquivos de hospedagem.
-- [ ] Publicar o commit e marcar a versão concluída.
+1. Compare a pasta de trabalho com a branch principal. Preserve mudanças locais e revise o que entrará no commit.
+2. Execute `node test.cjs` na raiz. Siga o [roteiro de testes](testes.md) e registre os resultados com a versão que foi testada.
+3. Confira a versão no título do HTML, a seção de download do README e o histórico. Atualize a documentação técnica se a lógica mudou.
+4. Extraia o ZIP final em uma pasta vazia, execute a suíte novamente e abra o HTML. Confira se o pacote contém apenas os oito arquivos indicados.
 
-Exemplo para quando o interpretador estiver pronto, na raiz do repositório.
+## Commit e release
 
-```sh
-git status
-git add index.html test.cjs README.md CHANGELOG.md
-git diff --cached
-git commit -m "feat: interpretar sequências digitadas no treino"
-git push origin main
-```
+Registre a mudança na branch de trabalho. Depois de integrar as alterações à branch principal, confira se o commit escolhido contém a versão testada. Crie uma tag inédita nesse commit. Para uma correção posterior, use uma nova versão e preserve as tags publicadas.
 
-Depois de concluir e testar toda a v0.5, marque a entrega uma única vez.
+Para a v0.10.0, use a tag `v0.10.0` e anexe `CubeLab-v0.10.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
 
-```sh
-git tag -a v0.5 -m "Reprodução de algoritmos"
-git push origin v0.5
-```
-
-Uma publicação no GitHub registra o código. A versão privada hospedada do aplicativo tem um processo de atualização separado.
+Confira o download pelo README e abra a cópia distribuída. A hospedagem do aplicativo tem um processo de atualização separado.

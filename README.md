@@ -1,8 +1,10 @@
-# CubeLab
+# CubeLab · v0.10.0
 
-Treinador de cubo mágico 3×3 para celular e computador. Escolha um caso de **F2L** (*First Two Layers*), observe como um canto e uma aresta se encaixam e pratique no simulador ou com seu próprio cubo.
+Treinador de cubo mágico 3×3 para celular e computador. Pratique os 41 casos de F2L, oriente a última camada em duas etapas e revise os casos de OLL de memória. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a v0.9.0 · Cosmos](https://github.com/matheusgdo/CubeLab/releases/download/v0.9.0/CubeLab-v0.9.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar a v0.10.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.10.0/CubeLab-v0.10.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+
+## Exemplo de F2L
 
 ![Caso 01 de F2L no CubeLab. O modo Foco destaca o canto branco, vermelho e verde e a aresta vermelha e verde. A sequência R U R' encaixa o par.](cubelab-f2l.svg)
 
@@ -19,6 +21,42 @@ Quando comecei a estudar F2L, queria repetir um encaixe difícil no cubo físico
 
 O CubeLab aceita soluções alternativas. Para concluir o caso, a cruz e os quatro pares das duas primeiras camadas devem ficar resolvidos. A camada superior pode variar.
 
+## OLL em duas etapas
+
+Em **Orientação · OLL**, escolha uma das três lições da cruz. Compare apenas o centro e as quatro arestas. Os cantos ficam escuros no diagrama porque não interferem na escolha do primeiro algoritmo.
+
+| Forma inicial | Posição da face superior | Sequência | Cantos na preparação padrão |
+| --- | --- | --- | --- |
+| Linha | Horizontal | `F R U R' U' F'` | Sune |
+| L | Arestas de trás e da esquerda | `F U R U' R' F'` | Anti-Sune |
+| Ponto | Nenhuma aresta orientada | `F R U R' U' F' U2 F U R U' R' F'` | Pi |
+
+Escolha **Treinar caso** e forme a cruz sem desfazer o F2L. Toque em **Continuar para os cantos**. O aplicativo identifica o padrão atual e inclui um giro inicial de U quando necessário. Toque em **Treinar caso** outra vez para praticar a segunda etapa a partir da posição que você deixou.
+
+Em **Testar**, cada etapa é avaliada separadamente. As dez lições cobrem o método em duas etapas. Os três padrões de arestas agrupam várias orientações de cantos, por isso a contagem de lições não corresponde à contagem de casos do OLL completo.
+
+### Revisão espaçada
+
+Em **Orientação · OLL**, use **Testar** abaixo de um cartão para começar sem ver a sequência. Para revisar Pi e Anti-Sune juntos, selecione **Revisar** nos dois cartões e toque em **Revisar agora**. A fila reúne todos os casos vencidos, dos mais antigos aos mais recentes.
+
+A primeira solução de um caso novo agenda o dia seguinte. Os intervalos avançam por 1, 3, 7, 15 e 30 dias e permanecem em 30 dias. Um acerto antecipado mantém o prazo. Concluir com ajuda ou tocar em **Esqueci** volta a um dia. Escolha **Repetir** para praticar sem mudar o resultado. **Sair** descarta a tentativa aberta e restaura o treino anterior.
+
+O nível do cartão é separado da data. Selecionar **Novo** limpa o agendamento e **Revisar** antecipa a data para hoje. As datas usam o calendário local e aparecem no aplicativo, sem notificações externas. Abra sempre o mesmo arquivo no mesmo navegador. Ao trocar de versão, os dados locais podem ficar separados. Se necessário, marque os casos conhecidos como **Aprendendo** para começar amanhã.
+
+### Como distinguir os sete casos de cantos
+
+Abra `index.html` e escolha **Orientação · OLL**. A biblioteca cobre os sete casos com a cruz pronta, do OLL 21 ao 27. A numeração segue a [SpeedCubeDB](https://speedcubedb.com/a/3x3/OLL). Os diagramas mostram a face superior com a frente embaixo. As faixas indicam onde estão os adesivos da cor do topo nas laterais.
+
+- H e Pi começam com 5 adesivos no topo. Compare os pares laterais.
+- U, T e L começam com 7. Veja se os dois cantos orientados são vizinhos ou diagonais.
+- Anti-Sune e Sune começam com 6. Observe para onde apontam os três cantos restantes.
+
+Toque no diagrama para ver o algoritmo. Use **Preparação** para consultar a sequência inversa ou **Dica** para voltar à explicação. No treino, a identificação acompanha giros de U com a cruz pronta e o centro superior na posição inicial.
+
+A primeira solução de um caso novo muda o estado para **Aprendendo**. Para registrar **Revisar** ou **Dominado**, use o seletor abaixo do diagrama. Filtre os cartões pelo menu superior. O progresso depende do armazenamento local do navegador. Mudar o caminho do arquivo ou o navegador pode criar um histórico separado.
+
+Avance passo a passo ou escolha **Treinar caso**. O contador inclui o centro, as quatro arestas e os cantos da cor do topo. Para concluir, deixe os nove adesivos voltados para cima e preserve as duas primeiras camadas. A permutação final das peças pertence à PLL. O treino de OLL é virtual e ainda não tem histórico próprio.
+
 ## Escolha como praticar
 
 | Objetivo | Onde começar | O que fazer |
@@ -27,9 +65,11 @@ O CubeLab aceita soluções alternativas. Para concluir o caso, a cruz e os quat
 | Estudar uma sequência | Treino livre → Algoritmos | Digite os movimentos, controle a velocidade ou avance passo a passo. |
 | Aprender um encaixe | Biblioteca F2L | Explore 41 casos em seis categorias, com duas soluções por caso. |
 | Reconhecer as peças sem consultar o algoritmo | Reconhecimento | Resolva um caso sorteado, peça dicas ou revise dificuldades. |
+| Orientar a última camada | Orientação · OLL | Forme a cruz e continue para os cantos na mesma posição. |
+| Revisar OLL sem ver a sequência | Orientação · OLL → Testar | Resolva de memória ou peça uma dica. |
 | Repetir o caso na mão | Cubo físico | Escolha a preparação assistida ou rápida, cronometre e confirme o resultado. |
 
-### Com o cubo físico
+### F2L com o cubo físico
 
 Comece com as duas primeiras camadas resolvidas. Na orientação padrão, o centro **branco fica embaixo**, o **vermelho à frente** e o **verde à direita**. Se preferir outra posição, escolha a base e a frente em **Configurações → Orientação do cubo**. O aplicativo calcula as demais faces.
 
@@ -52,7 +92,7 @@ Na tela **Cosmos**, use **Continuar treino** para voltar ao caso estudado. A bib
 
 Em **Estatísticas**, consulte os históricos físico e virtual separadamente. A média resume os tempos, a mediana ajuda a avaliar uma sessão com uma tentativa muito longa e o desvio padrão indica quanto os tempos variaram.
 
-O progresso e as preferências ficam no navegador. Use o mesmo navegador e endereço para manter o histórico. Limpar os dados locais pode apagar os registros. A v0.9.0 não sincroniza dispositivos.
+O progresso e as preferências ficam no navegador. Use o mesmo navegador e endereço para manter o histórico. Limpar os dados locais pode apagar os registros. A sincronização entre dispositivos ainda não está disponível.
 
 ## Como funciona por dentro
 
@@ -75,7 +115,7 @@ Com Node.js instalado, abra o terminal na pasta que contém `index.html` e `test
 node test.cjs
 ```
 
-A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação e tela inicial. A fluidez dos gestos precisa ser avaliada no aparelho real.
+A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação, tela inicial, transição da cruz para os cantos e revisão espaçada. A fluidez dos gestos precisa ser avaliada no aparelho real.
 
 **Experimento de 24 giros.** No treino livre, comece com o cubo montado. Repita `R U R' U'` seis vezes. A cada repetição, acompanhe a posição do mesmo canto. No final, o cubo deve voltar à configuração inicial.
 
@@ -83,6 +123,6 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
-Entre as ideias para as próximas versões estão o estudo de OLL, etapa de orientação da última camada, e a sincronização opcional de progresso entre dispositivos.
+O próximo módulo planejado é a permutação da última camada em duas etapas (2-Look PLL).
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.
