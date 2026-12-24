@@ -1,4 +1,8 @@
-# Do gesto à rotação
+# Do gesto à rotação no CubeLab
+
+[Projeto](README.md) · [Código da v0.9.0](https://github.com/matheusgdo/CubeLab/blob/v0.9.0/index.html) · [Testes](testes.md)
+
+Como um arraste vira um giro `R`? E como o simulador reconhece um par resolvido mesmo quando você improvisa uma solução? Acompanhe o caminho de um canto desde o toque até a verificação do encaixe.
 
 O ponto de partida para estudar o código é o bloco JavaScript de [index.html](index.html). Busque os nomes das funções nesta página para acompanhar a execução.
 
@@ -38,6 +42,37 @@ $$
 
 Durante o arraste, o ângulo pode variar continuamente. Ao confirmar o giro, `turn()` aplica 90° ou −90° à posição e às normais dos adesivos. Arredondar os resultados para a grade inteira evita acumular resíduos numéricos.
 
+### Posição e orientação mudam juntas
+
+A posição diz **onde** o canto está. As normais dizem **para onde** cada adesivo aponta. A mesma matriz $A=R_x(-90^\circ)$ atua nos quatro vetores. Para qualquer vetor da camada direita, a regra é $(x,y,z)\mapsto(x,z,-y)$.
+
+| Vetor do canto | Antes de `R` | Depois de `R` | Leitura |
+| --- | --- | --- | --- |
+| Posição | (1, 1, 1) | (1, 1, −1) | O canto vai para trás |
+| Normal da direita | (1, 0, 0) | (1, 0, 0) | Continua à direita |
+| Normal do topo | (0, 1, 0) | (0, 0, −1) | Aponta para trás |
+| Normal da frente | (0, 0, 1) | (0, 1, 0) | Aponta para cima |
+
+Em `turn(m)`, o filtro `matchesLayer` seleciona as peças. Só então a função local `spin` atualiza `b.p` e cada `s.n`. Aplicar a matriz a todas as peças giraria o cubo inteiro.
+
+### Um autovetor que dá para ver
+
+O vetor $e_x=(1,0,0)^T$ satisfaz $Ae_x=e_x$. Ele é um autovetor de autovalor 1. Isso explica por que o adesivo da direita continua apontando para a direita enquanto o canto muda de lugar.
+
+Para conferir com a convenção $A-\lambda I$, expanda o determinante pela primeira linha.
+
+$
+\det(A-\lambda I)=
+\begin{vmatrix}
+1-\lambda&0&0\\
+0&-\lambda&1\\
+0&-1&-\lambda
+\end{vmatrix}
+=(1-\lambda)(\lambda^2+1).
+$
+
+O único autovalor real é 1. No plano YZ, a rotação de 90° não mantém nenhum vetor não nulo paralelo à direção inicial. Por isso, essa matriz não é diagonalizável sobre os reais. Outra propriedade útil é $A^{-1}=A^T$, pois as colunas formam uma base ortonormal. O movimento `R'` desfaz `R`.
+
 ## 4. Quando confirmar o giro
 
 `follow()` suaviza o ângulo desenhado segundo o tempo decorrido desde o quadro anterior. `release()` considera o ângulo pretendido pelo dedo. A partir de 45° o movimento é confirmado. Um gesto com menos de 190 ms também pode confirmar o giro se ultrapassar 0,28 radiano, cerca de 16°. Um cancelamento devolve a camada à origem.
@@ -52,4 +87,92 @@ Durante o arraste, o ângulo pode variar continuamente. Ao confirmar o giro, `tu
 | Y | D • base | E • como D | U • topo |
 | Z | B • trás | S • como F | F • frente |
 
-Um giro simples é horário para quem olha diretamente para a face. O apóstrofo inverte o sentido. Dois quartos de volta aparecem como duas entradas. O registro usa o referencial inicial mesmo ao mudar a câmera.
+Um giro simples é horário para quem olha diretamente para a face. O apóstrofo inverte o sentido. Dois giros manuais consecutivos aparecem como duas entradas. No executor, `R2` representa meia volta em um único comando. O registro usa o referencial inicial mesmo ao mudar a câmera.
+
+## 6. Do texto ao movimento
+
+`parseAlg()` converte cada comando em dados que `turn()` sabe executar. No caso de `R`, o objeto contém `i = 0` (eixo X), `l = 1` (camada direita), `a = −1` (um quarto de volta negativo) e `mask = 4`.
+
+A máscara indica quais camadas participam. Da direita para a esquerda, os três bits representam as coordenadas −1, 0 e +1. Cada bit ligado inclui uma camada.
+
+| Comando | Máscara em binário | Camadas do eixo X |
+| --- | --- | --- |
+| `R` | `100` | Direita |
+| `Rw` ou `r` | `110` | Direita e central |
+| `x` | `111` | Todas |
+
+O comando `x` altera o estado das peças. Arrastar o fundo muda somente a câmera. Os dois gestos podem produzir imagens parecidas, mas têm efeitos diferentes sobre os próximos movimentos.
+
+## 7. Como preparar o Caso 01
+
+![Caso 01, destaque do par e resultado de R U R'](cubelab-f2l.svg)
+
+A primeira solução do Caso 01 é `R U R'`. Para preparar o exercício, `setupF()` parte da solução e calcula a sequência inversa.
+
+| Etapa | Sequência |
+| --- | --- |
+| Solução na ordem de execução | `R U R'` |
+| Ler do último giro ao primeiro | `R' U R` |
+| Inverter o sentido de cada giro | `R U' R'` |
+
+O código separa a inversão da ordem e a mudança de sentido.
+
+```js
+function reverseMove(m){return {...m,a:-m.a}}
+function inverse(list){return list.slice().reverse().map(reverseMove)}
+```
+
+`slice()` cria uma cópia antes de `reverse()`. Assim, o aplicativo conserva a solução original para reproduzi-la depois. A ideia é a mesma da identidade $(AB)^{-1}=B^{-1}A^{-1}$. O último movimento executado é o primeiro que precisa ser desfeito.
+
+**Experimento.** Em **Treino livre → Algoritmos**, comece com o cubo montado, deixe **Usar caso inverso** desligado e execute `R U' R' R U R'`. Os dois giros centrais se cancelam, depois os dois giros do topo e, por fim, os giros das extremidades. O cubo volta ao início.
+
+## 8. Por que uma solução alternativa funciona?
+
+Na criação das peças, `init()` registra dois atributos que acompanham cada peça durante os giros.
+
+- `pair` identifica a aresta (1, 0, 1) e o canto (1, −1, 1) na posição resolvida. O modo Foco consegue segui-los mesmo quando saem do encaixe.
+- `structure` identifica as peças da base e as quatro arestas da camada intermediária na posição resolvida. São as peças verificadas no treino das duas primeiras camadas.
+
+`bottomSolved()` encontra a normal atual do centro de cada cor. Em seguida, compara cada adesivo da estrutura com o centro correspondente por meio do produto escalar. Para vetores unitários da grade, o resultado é 1 quando apontam no mesmo sentido, 0 quando são perpendiculares e −1 quando são opostos.
+
+| Estado a partir do cubo montado | `bottomSolved()` | `solved()` |
+| --- | --- | --- |
+| Preparar o Caso 01 com `R U' R'` | Falso | Falso |
+| Em seguida, resolver com `R U R'` | Verdadeiro | Verdadeiro |
+| Depois, girar apenas `U` | Verdadeiro | Falso |
+
+A última linha mostra a diferença entre os objetivos. O giro superior deixa as duas primeiras camadas intactas. Por isso, o treino de F2L pode aceitar uma solução mesmo quando a última camada ainda exige trabalho.
+
+## 9. Como o motor determina as cores
+
+Em `faceColors(bottom, front)`, a escolha da base determina o topo pela cor oposta. O motor usa os vetores de referência das cores para calcular a direita.
+
+$$
+\mathbf{d}=\mathbf{t}\times\mathbf{f}
+$$
+
+Na configuração padrão, o topo amarelo tem vetor (0, 1, 0) e a frente vermelha tem vetor (0, 0, 1). O produto nessa ordem resulta em (1, 0, 0), a direita verde. Inverter a ordem daria (−1, 0, 0), a esquerda azul.
+
+| Base | Frente | Direita | Topo | Esquerda | Trás |
+| --- | --- | --- | --- | --- | --- |
+| Branca | Vermelha | Verde | Amarelo | Azul | Laranja |
+| Branca | Verde | Laranja | Amarelo | Vermelha | Azul |
+
+Há seis escolhas para a base. Excluindo essa cor e sua oposta, sobram quatro frentes possíveis. Isso produz $6\times4=24$ orientações. Os índices de cores opostas são consecutivos em pares, então `bottom ^ 1` troca o último bit para encontrar a cor oposta. Em JavaScript, `^` é o operador XOR.
+
+**O que a fotografia revelou.** Uma sequência seguida da inversa pode restaurar um cubo com as cores espelhadas. Esse teste sozinho não verifica a ordem física das cores. Por isso, [test.cjs](test.cjs) também compara os 27 adesivos visíveis do Caso 10 com a referência obtida no cubo físico.
+
+## 10. Roteiro de estudo
+
+1. Calcule à mão a posição do canto (1, 1, 1) depois de dois giros `R`. Use a regra da seção 3 duas vezes.
+2. Explique por que executar `R` quatro vezes restaura também as normais dos adesivos.
+3. Com branco na base e verde à frente, calcule a direita antes de consultar a tabela da seção 9.
+
+<details>
+<summary>Conferir respostas</summary>
+
+1. O primeiro giro produz (1, 1, −1) e o segundo, (1, −1, −1).
+2. Temos $A^2(x,y,z)=(x,-y,-z)$ e $A^4=I$. A identidade restaura tanto as posições quanto as normais.
+3. O produto do vetor do amarelo pelo vetor do verde, nessa ordem, é $(0,1,0)\times(1,0,0)=(0,0,-1)$. A direita é laranja.
+
+</details>
