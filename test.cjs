@@ -120,6 +120,29 @@ leavePlayer(false);assert.equal(snapshot(),prior);assert.equal(moves.length,1);a
 restart();openPlayer();$('invert').onclick();assert.equal($('alg').value,"U R U' R'")
 $('invert').onclick();leavePlayer(true);assert.equal(snapshot(),preparedStart)
 program.forEach(m=>finish(m,false));assert(done&&solved());restart();assert.equal(snapshot(),preparedStart)
+// Repetir, trocar o caso e alternar cores sem depender de window.confirm.
+base=[];restart()
+const openCase=i=>{study=i;openPlayer()}
+openCase(0);$('focusF').onclick();$('practice').onclick()
+assert.equal(training,0);assert.equal(view,1)
+const firstCase=snapshot()
+parseAlg(casesF[0][1]).forEach(m=>finish(m,false));assert(done)
+openCase(0);$('practice').onclick()
+assert.equal(view,0);assert.equal(snapshot(),firstCase);assert(!done)
+openCase(1);playPause();tick();$('practice').onclick()
+assert.equal(queue.size,0);assert.equal(training,1);assert.notEqual(snapshot(),firstCase)
+finish(parseAlg('U')[0],false);const pending=snapshot()
+modal.close=()=>modal.open=false
+modal.showModal=()=>modal.open=true
+modal.querySelector=()=>({})
+openCase(2);$('practice').onclick();assert(modal.open)
+$('cancelAttempt').onclick();assert(!modal.open);assert(session)
+$('practice').onclick();$('replaceAttempt').onclick()
+assert.equal(training,2);assert(!session);assert.equal(moves.length,0);assert.equal(elapsed,0)
+assert.notEqual(snapshot(),pending)
+openCase(3);$('focusF').onclick();$('focusF').onclick();playPause();drain();$('practice').onclick()
+assert.equal(training,3);assert.equal(view,0);assert(!bottomSolved())
+console.log('OK: F2L repeat, full colors, switch during playback, cancel and replace')
 console.log('OK: executor, inverse, wide turns, rotations, step, pause, loop, session and practice')
 `)
 eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
