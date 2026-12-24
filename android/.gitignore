@@ -1,0 +1,18 @@
+.gradle/
+.idea/
+**/build/
+local.properties
+
+# Assinaturas
+*.jks
+*.keystore
+*.p12
+
+# Distribuições
+*.apk
+*.aab
+
+# Configurações privadas
+.env
+.env.*
+secrets.properties
