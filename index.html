@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.6.1 · F2L</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.7.0 · Reconhecimento</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -60,13 +60,37 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @media(max-width:460px){#openF{padding:0 9px;font-size:13px}header{width:96%}}
 @media(max-width:370px){.brand svg{display:none}.brand{font-size:18px}header button{width:34px}}
 @media(orientation:landscape) and (max-height:580px){#player{max-height:95dvh}}
+#stage:not(.recognizing) :is(#helpR,#nextR,#exitR,#answerR),.recognizing header button:not(#exitR),.recognizing :is(#mix,#reset),#moreR[hidden]{display:none}
+#exitR{width:auto;padding:0 18px;border-radius:25px}
+.recTools{margin:0 0 10px}.recTools button{flex:auto;padding:0 8px;height:42px;font-size:14px}
+#startR,#nextR{background:#ffda99;color:#241708;border-color:transparent}
+#stage footer :is(#nextR,#helpR){font-size:14px;padding:0 14px}
+#answerR{max-width:min(94vw,500px);padding:8px 12px;text-align:center;color:var(--gold);background:#191613eb;border:1px solid #ffda9936;border-radius:12px;position:absolute;bottom:calc(4vh + 2vh + 130px + 2.5vh + 18px);font-size:14px;pointer-events:none}
+#reportR{width:min(96vw,540px);max-height:92dvh;background:linear-gradient(145deg,#231e19,#111116 36%);overscroll-behavior:contain}
+#reportR h2{margin:0}#reportR select{flex:1;min-width:0;padding:0 7px;background:#242328}
+#metricsR{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+#metricsR div{background:#ffffff07;padding:10px 6px;border-radius:10px;text-align:center}
+#reportR small{display:block;color:#cac5be;font-size:12px;margin:3px 0}
+#metricsR b{font-size:clamp(14px,4vw,18px);color:var(--gold)}
+.barsR{height:70px;display:flex;align-items:end;gap:5px;border-bottom:1px solid #ffffff36;background:linear-gradient(transparent 49%,#ffffff0d 50%,transparent 51%)}
+.barsR i{flex:1;max-width:42px;background:linear-gradient(#ffdb94,#987042);border-radius:5px 5px 0 0}
+#historyR>div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #ffffff17}
+#historyR>div>div+div{text-align:right}
+@media(max-width:420px){#libTop{padding:12px}#reportR{padding:15px}.recTools button{font-size:13px}}
+@media(orientation:landscape) and (max-height:580px){#answerR{bottom:68px;width:47vw;font-size:12px;padding:4px}#libTop{position:static}}
+@media(orientation:portrait),(min-height:581px){
+.recognizing #answerR{position:static;margin:0 auto 6px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.recognizing #answerR[hidden]{visibility:hidden}
+.recognizing #hint{height:36px;margin:0 0 4px}
+}
+@media(max-height:680px) and (orientation:portrait){.recognizing #hint{display:none}.recognizing section{margin-top:0}}
 </style>
-<main><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
-<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
+<main id="stage"><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
+<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="exitR">Sair</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
 <section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
-<div id="area"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
+<div id="area"></div><div hidden id="answerR" aria-live="polite"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
 <nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button></nav>
-<footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button></footer>
+<footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button><button id="helpR">Dica</button><button id="nextR">Pular</button></footer>
 <aside id="player" hidden aria-label="Executor de algoritmos">
 <div class="line"><strong id="headingF">Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
 <div class="line"><input type="text" id="alg" aria-label="Sequência de movimentos" value="R U R' U'" placeholder="R U R' U'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="800"><button id="invert" title="Inverter sequência">Inverter</button></div>
@@ -84,7 +108,15 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
-<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
+<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
+<dialog id="reportR" aria-label="Estatísticas de reconhecimento">
+<button class="square" id="closeR" aria-label="Fechar estatísticas" data-i="close"></button>
+<h2>Estatísticas</h2><p>Reconhecimento · Neste dispositivo</p>
+<div class="line"><select id="caseR" aria-label="Caso"></select><select id="kindR" aria-label="Ajuda"><option value="">Todas as tentativas</option><option value="0">Sem dica</option><option value="1">Com dica</option></select></div>
+<div id="metricsR"></div><div id="trendR"></div>
+<p>¹ Tempo médio até concluir o primeiro giro. Os tempos consideram apenas casos resolvidos. O desvio padrão usa todas as resoluções do filtro.</p>
+<h3>Histórico</h3><div id="historyR"></div><button id="moreR">Mostrar mais</button>
+</dialog>
 <script>
 const $=id=>document.getElementById(id)
 const icons={
@@ -262,6 +294,7 @@ function update(){
  $('openF').disabled=$('openAlg').disabled=lock===2
  $('home').disabled=!!lock
  $('reset').disabled=$('mix').disabled=lock===2
+ if(rec)refreshRec()
  stamp();draw()
 }
 function restart(){
@@ -274,7 +307,11 @@ function finish(m,undo){
  if(done){elapsed=0;started=null}
  done=moves.length>0&&(training===null?solved():bottomSolved())
  if(done&&training!==null&&statusF(training)===0)recordF(training,1)
- if(done||!moves.length){if(started!==null)elapsed+=performance.now()-started;started=null;if(!moves.length)elapsed=0}
+ if(rec){
+  rec.count++;if(rec.first===null)rec.first=Math.round(performance.now()-started)
+  if(done)endRec(false)
+ }
+ else if(done||!moves.length){if(started!==null)elapsed+=performance.now()-started;started=null;if(!moves.length)elapsed=0}
  else if(started===null)started=performance.now()
  if(vibrate)navigator.vibrate?.(9)
 }
@@ -329,7 +366,7 @@ canvas.onpointerdown=e=>{
  if(points.size===2){
  active=null;draw();gesture=lock?null:{pair:pair(),camera,zoom};lastTap=null;return
  }
- let hit=!session&&faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
+ let hit=!rec?.ended&&!session&&faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
  gesture={p,hit,camera,touch:e.pointerType==="touch",start:performance.now()}
 }
 canvas.onpointermove=e=>{
@@ -386,7 +423,7 @@ function choose(title,items,descriptions,current,fn){
  panel(title,items.map((name,i)=>'<button class="option '+(current===i?'active':'')+'">'+name+'<span>'+descriptions[i]+'</span></button>').join(''))
  modal.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{fn(i);modal.close();update()})
 }
-$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.',training!==null?'Acompanhe o par verde e vermelho da base branca.':'Acompanhe apenas o par amarelo e vermelho da base verde.',training!==null?'Destaque a cruz branca e os quatro pares.':'Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>view=i)
+$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.',training!==null?'Acompanhe o par verde e vermelho da base branca.':'Acompanhe apenas o par amarelo e vermelho da base verde.',training!==null?'Destaque a cruz branca e os quatro pares.':'Destaque a cruz verde e os quatro pares.','Veja também as peças do outro lado.'],view,i=>{view=i;if(rec&&i&&!rec.ended)rec.highlight=true})
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
 $('log').onclick=()=>{
  const history=sequence(moves)
@@ -677,6 +714,137 @@ $('next').onclick=()=>singleStep(1)
 $('repeat').onclick=()=>{looping=!looping;refreshPlayer()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)playPause()})
 document.addEventListener('keydown',e=>{if(session&&!modal.open&&e.key==='Escape'&&idle())leavePlayer(false)})
+
+// Reconhecimento. A sessão de treino anterior fica suspensa até a saída.
+let rec=null,attempts=[],storageOK=true
+const recKey='cubelab.recognition.1',nCases=casesF.map((_,i)=>i)
+try{
+ const rows=JSON.parse(localStorage.getItem(recKey)||'[]')
+ attempts=rows.filter(a=>a&&nCases.includes(a.i)&&Number.isFinite(a.ms)&&Number.isFinite(a.date)&&Number.isInteger(a.count))
+}catch{storageOK=false}
+const seconds=t=>t==null?'—':(t/1000).toFixed(2).replace('.',',')+' s'
+function metrics(values){
+ const n=values.length
+ if(!n)return {}
+ const sorted=values.slice().sort((a,b)=>a-b),mean=values.reduce((x,y)=>x+y,0)/n
+ return {mean,median:(sorted[Math.floor((n-1)/2)]+sorted[Math.floor(n/2)])/2,
+  sd:Math.sqrt(values.reduce((sum,x)=>sum+(x-mean)**2,0)/n),best:sorted[0]}
+}
+function difficult(){
+ // Os cinco resultados mais recentes de cada caso pesam igualmente.
+ return nCases.map(i=>{
+  const recent=attempts.filter(a=>a.i===i).slice(-5)
+  const score=recent.reduce((s,a)=>s+(a.skip?4:(a.help?2:0)+Math.min(1.9,a.ms/30000)),0)/recent.length
+  return {i,score}
+ }).filter(a=>Number.isFinite(a.score)).sort((a,b)=>b.score-a.score).slice(0,5).map(a=>a.i)
+}
+function chooseRec(pool,prev){
+ const choices=pool.length===1?pool:pool.filter(i=>i!==prev)
+ return choices[Math.floor(Math.random()*choices.length)]
+}
+function startRec(pool){
+ closeF()
+ rec={pool,previous:{pieces,base,moves,done,training,elapsed,view,lock,camera,zoom,running:started!==null},round:0}
+ $('stage').classList.add('recognizing')
+ newRound()
+}
+function newRound(repeat=false){
+ const i=repeat?training:chooseRec(rec.pool,training)
+ if(!repeat){
+  const adjust=['','U',"U'",'U2'][Math.floor(Math.random()*4)]
+  const alg=parseAlg(casesF[i][1])
+  if(adjust){
+   const u=parseAlg(adjust)[0]
+   if(alg[0].name==='U')u.a+=alg.shift().a
+   u.a=((u.a%4)+4)%4
+   if(u.a===3)u.a=-1
+   if(u.a)alg.unshift(u)
+  }
+  rec.solution=alg.map(labelMove).join(' ')
+ }
+ training=i
+ base=inverse(parseAlg(rec.solution))
+ Object.assign(rec,{ended:false,highlight:false,hide:false,help:0,first:null,count:0,round:rec.round+1})
+ lock=0;view=0;orient();lastMode=''
+ restart();if(rec.round===1)resize();started=performance.now()
+}
+function endRec(skip){
+ if(rec.ended)return
+ if(started!==null)elapsed+=performance.now()-started
+ started=null;rec.ended=true
+ attempts.push({i:training,date:Date.now(),ms:Math.round(elapsed),first:rec.first,count:rec.count,help:rec.help||Number(rec.highlight),skip})
+ try{localStorage.setItem(recKey,JSON.stringify(attempts));storageOK=true}catch{storageOK=false}
+ if(skip)update()
+}
+function exitRec(){
+ const p=rec.previous
+ rec=null
+ ;({pieces,base,moves,done,training,elapsed,view,lock,camera,zoom}=p)
+ started=p.running?performance.now():null
+ $('lock').disabled=false;$('stage').classList.remove('recognizing')
+ lastMode='';resize();update();showF()
+}
+function refreshRec(){
+ const ended=rec.ended
+ $('title').textContent=ended?(done?'RESOLVIDO':'PULADO')+' · PAR '+numF(training):'RECONHECIMENTO · '+rec.round
+ $('answerR').hidden=!ended&&(!rec.help||rec.hide)
+ $('answerR').textContent=ended||rec.help===2?'Solução inicial · '+rec.solution:rec.help?tipsF[casesF[training][0]]:''
+ $('hint').textContent=ended?(storageOK?'Primeiro giro · '+seconds(rec.first)+'   /   '+(rec.help||rec.highlight?'Com dica':'Sem dica'):'Histórico disponível apenas nesta sessão.'):'Complete o par verde e vermelho e preserve a cruz branca.'
+ $('undo').disabled=ended||!moves.length||lock===2
+ $('helpR').textContent=ended?'Repetir':rec.help===0?'Dica':rec.help===1?'Ver solução':rec.hide?'Ver solução':'Ocultar'
+ $('nextR').textContent=ended?'Próximo':'Pular'
+ $('lock').disabled=ended
+}
+$('helpR').onclick=()=>{
+ if(rec.ended)return newRound(true)
+ if(rec.help===2){rec.hide=!rec.hide;refreshRec();return}
+ rec.help++;refreshRec()
+}
+$('nextR').onclick=()=>rec.ended?newRound():endRec(true)
+$('exitR').onclick=()=>{
+ if(rec.ended)return exitRec()
+ panel('Sair do reconhecimento?', '<p>A tentativa atual será descartada. Os resultados anteriores ficam salvos.</p><button class="option" id="discardR">Sair do treino</button><button class="option active" id="continueR">Continuar</button>')
+ $('discardR').onclick=()=>{modal.close();exitRec()}
+ $('continueR').onclick=()=>modal.close()
+}
+$('startR').onclick=()=>{
+ const hard=difficult()
+ panel('Reconhecimento','<p>Encaixe o par verde e vermelho. O tempo começa quando o cubo aparece e inclui a leitura do caso. Dicas e modos de destaque contam como ajuda.</p>'+
+ '<button class="option active" id="allR">Sortear entre os 41 casos<span>Sem repetir o último caso</span></button>'+
+ '<button class="option" id="hardR">Revisar dificuldades<span>'+(hard.length?'Até cinco casos com mais pulos, dicas ou tempos altos':'Treine um caso para liberar a revisão')+'</span></button>')
+ $('allR').onclick=()=>{modal.close();startRec(nCases)}
+ $('hardR').disabled=!hard.length
+ $('hardR').onclick=()=>{modal.close();startRec(hard)}
+}
+function showStats(){
+ const selected=$('caseR').value,kind=$('kindR').value
+ const rows=attempts.filter(a=>(selected===''||a.i===+selected)&&(kind===''||Boolean(a.help)===Boolean(+kind)))
+ const ok=rows.filter(a=>!a.skip),times=ok.map(a=>a.ms),m=metrics(times)
+ const first=metrics(ok.filter(a=>a.first!=null).map(a=>a.first))
+ const cell=(caption,value)=>'<div><small>'+caption+'</small><b>'+value+'</b></div>'
+ $('metricsR').innerHTML=cell('Resolvidos',ok.length+' / '+rows.length)+cell('Com ajuda',ok.filter(a=>a.help).length)+cell('Primeiro giro¹',seconds(first.mean))+cell('Média',seconds(m.mean))+cell('Mediana',seconds(m.median))+cell('Desvio padrão',seconds(m.sd))
+ const last=times.slice(-12),peak=Math.max(1,...last)
+ $('trendR').innerHTML=last.length?'<p>Últimas resoluções · da mais antiga à mais recente</p><div class="barsR">'+last.map(t=>'<i title="'+seconds(t)+'" style="height:'+Math.max(3,100*t/peak)+'%"></i>').join('')+'</div><p>'+seconds(last[0])+' → '+seconds(last.at(-1))+' · Melhor tempo '+seconds(m.best)+'</p>':'<p>Nenhuma resolução neste filtro.</p>'
+ const history=$('historyR')
+ history.replaceChildren()
+ let offset=0
+ function more(){
+  const recent=rows.slice(Math.max(0,rows.length-offset-30),rows.length-offset).reverse()
+  for(const a of recent){
+   const row=document.createElement('div')
+   row.innerHTML='<div>Par '+numF(a.i)+'<small>'+new Date(a.date).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})+'</small></div><div>'+(a.skip?'Pulado':seconds(a.ms))+'<small>'+(a.help?'Com dica':'Sem dica')+' · '+a.count+' giros</small></div>'
+   history.append(row)
+  }
+  offset+=recent.length;$('moreR').hidden=offset>=rows.length
+ }
+ more();$('moreR').onclick=more
+}
+$('statsR').onclick=()=>{
+ $('caseR').innerHTML='<option value="">Todos os casos</option>'+nCases.map(i=>'<option value="'+i+'">Par '+numF(i)+'</option>').join('')
+ $('kindR').value='';showStats();$('reportR').showModal()
+}
+$('kindR').onchange=$('caseR').onchange=showStats
+$('closeR').onclick=()=>$('reportR').close()
 
 orient();init();resize();update();window.onresize=resize
 </script></html>

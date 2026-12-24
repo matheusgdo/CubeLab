@@ -175,3 +175,59 @@ for(const [i,[group,a,b]] of casesF.entries()){
 assert.equal(seen.size,41)
 console.log('OK: 41 distinct F2L cases, protected pieces, 82 solutions, rotations and progress')
 `)
+// v0.7 · Relógio e armazenamento isolados do navegador.
+{
+let clock=0,saved={}
+const performance={now:()=>clock}
+const localStorage={getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v}
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+draw=resize=()=>{};vibrate=false;orient();init()
+library.close=()=>{};showF=()=>{}
+$('stage').classList={add(){},remove(){}}
+assert.equal(metrics([2,1,3,4]).median,2.5)
+assert.equal(metrics([1,3]).sd,1)
+assert.equal(metrics([]).mean,undefined)
+assert.deepEqual(difficult(),[])
+const oldPieces=pieces
+startRec(nCases)
+assert.equal(started,0)
+assert(!$('title').textContent.includes('PAR'))
+assert($('answerR').hidden)
+clock=2500;finish(parseAlg('D')[0],false)
+if(!done){
+ finish(parseAlg("D'")[0],true)
+ assert.equal(started,0)
+ assert.equal(rec.first,2500)
+}
+clock=3000
+if(!done)$('nextR').onclick()
+assert.equal(attempts.length,1)
+endRec(true);assert.equal(attempts.length,1)
+const prev=training
+$('nextR').onclick()
+assert.notEqual(training,prev)
+$('helpR').onclick();assert.equal(rec.help,1)
+$('helpR').onclick();assert($('answerR').textContent.includes(rec.solution))
+const retry=rec.solution
+endRec(true);$('helpR').onclick()
+assert.equal(retry,rec.solution)
+assert.equal(rec.help,0)
+for(const i of nCases){
+ rec.pool=[i];newRound()
+ assert.equal(training,i);assert(!bottomSolved())
+ const alg=rec.solution
+ clock+=1500
+ for(const m of parseAlg(alg)){
+  if(done)break
+  finish(m,false)
+ }
+ assert(done&&rec.ended,alg)
+ assert.equal(attempts.at(-1).ms,1500)
+ assert.equal(attempts.at(-1).first,1500)
+}
+assert.equal(JSON.parse(saved[recKey]).length,43)
+assert(difficult().includes(attempts[1].i))
+exitRec();assert.equal(pieces,oldPieces);assert.equal(rec,null)
+console.log('OK: recognition, 41 cases, clock, hints, skip, repeat, review, stats, local history, restore')
+`)
+}
