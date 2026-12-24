@@ -17,6 +17,6 @@ O arquivo `index.html` reúne o aplicativo, os estilos e o motor. Basta abri-lo 
 
 Registre a mudança na branch de trabalho. Depois de integrar as alterações à branch principal, confira se o commit escolhido contém a versão testada. Crie uma tag inédita nesse commit. Para uma correção posterior, use uma nova versão e preserve as tags publicadas.
 
-Para a v0.10.0, use a tag `v0.10.0` e anexe `CubeLab-v0.10.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
+Para a v0.11.0, use a tag `v0.11.0` e anexe `CubeLab-v0.11.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
 
 Confira o download pelo README e abra a cópia distribuída. A hospedagem do aplicativo tem um processo de atualização separado.

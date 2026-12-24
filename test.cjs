@@ -165,6 +165,112 @@ for(const c of edgeCases){
 }
 ollTraining=null;base=[];restart()
 console.log('OK: 2-look OLL, edge patterns, continuation, all four U alignments and F2L guard')
+for(const c of pllCases){
+ const before=snapshot()
+ assert.equal((diagramPLL(c).match(/<rect/g)||[]).length,21)
+ assert.equal(snapshot(),before)
+ openPlayer(c);assert(ollSolved()&&!solved())
+ assert.equal(cornersAligned(),!c.corners)
+ playPause();drain();assert(cornersAligned());assert.equal(solved(),!c.corners)
+ leavePlayer(true)
+ parseAlg(c.alg).forEach(m=>finish(m,false))
+ assert(done&&ollLevel(c)===1)
+ if(c.corners){
+  for(let i=0;i<4;i++){
+   const originalState=snapshot(),next=followPLL()
+   assert.equal(next.name,c.next)
+   openPlayer(next);assert.equal(snapshot(),originalState)
+   playPause();drain();assert(solved())
+   leavePlayer(false);assert.equal(snapshot(),originalState)
+   finish(parseAlg('U')[0],false)
+  }
+ }else{
+  finish(parseAlg('U')[0],false);assert(!done)
+  finish(parseAlg("U'")[0],false);assert(done)
+ }
+ finish(parseAlg('D')[0],false);assert(!done)
+}
+ollTraining=null;base=[];restart()
+for(const c of [null,...pllEdges])for(const a of ['', 'U','U2',"U'"])for(const b of ['', 'U','U2',"U'"]){
+ init();base=[];moves=[]
+ const seq=[a,c?.alg,b].filter(Boolean).join(' ')
+ if(!seq)continue
+ base=inverse(parseAlg(seq));base.forEach(turn)
+ if(!solved()){
+  const next=followPLL();assert(next,seq)
+  parseAlg(next.alg).forEach(turn);assert(solved(),seq)
+ }
+}
+base=[];restart()
+console.log('OK: 2-look PLL, 6 cases, corner handoff, pre/post U adjustments and final alignment')
+for(const c of pllCases){
+ const trace=[]
+ const blocks=guideBlocks(c)
+ assert.equal(blocks.flat().join(' '),c.alg)
+ for(const [i,row] of blocks.entries())for(const token of row){
+  assert.equal(guideStep(c,trace).block,i)
+  assert.equal(guideStep(c,trace).token,token)
+  trace.push(parseAlg('B')[0])
+  assert.equal(guideStep(c,trace).errors,1)
+  trace.pop()
+  if(token.endsWith('2')){
+   const m=parseAlg(token[0]+"'")[0]
+   trace.push(m)
+   assert(guideStep(c,trace).half)
+   trace.push({...m,a:-m.a})
+   assert.equal(guideStep(c,trace).errors,1)
+   trace.pop();trace.push(m)
+  }else trace.push(parseAlg(token)[0])
+ }
+ assert.equal(guideStep(c,trace),null)
+ const adjusted={...c,alg:"U' "+c.alg+" U2"}
+ assert.equal(guideBlocks(adjusted).flat().join(' '),adjusted.alg)
+}
+console.log('OK: PLL blocks, wrong turns, undo, half turns and U adjustments')
+function verifyGuide(lesson){
+ const tokens=guideBlocks(lesson)
+ assert.equal(tokens.flat().join(' '),lesson.alg)
+ assert(tokens.every(row=>row.length>0&&row.length<=5))
+ const trace=[]
+ for(const token of tokens.flat()){
+  assert.equal(guideStep(lesson,trace).token,token)
+  const touch=token==='r'?"R M'":token==="r'"?"M R'":token
+  for(const m of parseAlg(touch)){
+   const step=guideStep(lesson,trace)
+   assert(!step.errors)
+   if(Math.abs(m.a)===2){
+    trace.push({...m,a:1})
+    assert(guideStep(lesson,trace).half)
+    trace.push({...m,a:1})
+   }else trace.push(m)
+  }
+ }
+ assert.equal(guideStep(lesson,trace),null)
+ trace.forEach(turn)
+}
+for(let i=0;i<casesF.length;i++)for(const variant of [1,2]){
+ study=i;openPlayer()
+ if(variant===2)$('invert').onclick()
+ leavePlayer(true)
+ const lesson=f2lGuides.get(base)
+ assert.equal(lesson.alg,casesF[i][variant])
+ assert.equal($('pllGuide').hidden,false)
+ verifyGuide(lesson);assert(bottomSolved())
+}
+for(const c of allOLL){
+ openPlayer(c);leavePlayer(true)
+ assert.equal($('pllGuide').hidden,false)
+ verifyGuide(c)
+ assert(c.edge?bottomSolved()&&edgeCount()===4:ollSolved())
+}
+const wideT=ollCases.find(c=>c.id===24)
+assert.equal(guideStep(wideT,parseAlg("M'")).next,'R')
+assert.equal(guideStep(wideT,parseAlg("R")).next,"M'")
+assert.equal(guideStep(wideT,parseAlg("r")).token,'U')
+assert.equal(guideStep(wideT,parseAlg("R F")).errors,1)
+ollTraining=null;training=null;base=[];restart()
+assert($('pllGuide').hidden&&$('guideDock').hidden)
+console.log('OK: guides for 82 F2L solutions and 10 OLL lessons, wide turns and free mode')
 // Repetir, trocar o caso e alternar cores sem depender de window.confirm.
 base=[];restart()
 const openCase=i=>{study=i;openPlayer()}

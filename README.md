@@ -1,8 +1,8 @@
-# CubeLab · v0.10.0
+# CubeLab · v0.11.0
 
-Treinador de cubo mágico 3×3 para celular e computador. Pratique os 41 casos de F2L, oriente a última camada em duas etapas e revise os casos de OLL de memória. O simulador funciona offline em um único arquivo HTML.
+Treinador de cubo mágico 3×3 para celular e computador. Pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 98 sequências, com 82 soluções de F2L, dez lições de OLL e seis de PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a v0.10.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.10.0/CubeLab-v0.10.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar a versão estável v0.11.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.11.0/CubeLab-v0.11.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
 
 ## Exemplo de F2L
 
@@ -20,6 +20,44 @@ Quando comecei a estudar F2L, queria repetir um encaixe difícil no cubo físico
 4. Selecione **Treinar caso** e tente encaixar o par. Repita com todas as cores visíveis.
 
 O CubeLab aceita soluções alternativas. Para concluir o caso, a cruz e os quatro pares das duas primeiras camadas devem ficar resolvidos. A camada superior pode variar.
+
+## Guia recolhível e modo Só o cubo
+
+Nos treinos de F2L, OLL e PLL, toque em **Ocultar** para recolher a barra de ajuda. O ícone de livro aparece ao lado do botão de restaurar a câmera. Toque no livro para consultar o mesmo bloco. O guia continua acompanhando os movimentos enquanto está recolhido.
+
+Em **Configurações → Só o cubo**, ficam visíveis apenas o cubo e os botões **Desfazer**, **Embaralhar** e **Reiniciar**. Mantenha o dedo parado na área do cubo por um segundo ou pressione **Esc** para voltar. A câmera fica livre durante esse modo temporário. A tentativa e o cronômetro continuam ativos. Embaralhar inicia uma nova tentativa.
+
+## Guia de F2L e OLL
+
+Em **Biblioteca F2L**, abra um par. Se quiser a segunda solução, toque em **Alternativa** antes de escolher **Treinar caso**. Reiniciar conserva a sequência selecionada. O treino livre, o reconhecimento e os testes de memória mantêm o guia escondido.
+
+Em **Orientação · OLL**, experimente Pi. A sequência está organizada em três blocos. No caso T (OLL 24), o giro largo `r` pode ser executado com `R` e `M'`, em qualquer ordem. Para `r'`, faça `R'` e `M`. O guia informa qual giro falta.
+
+## Treino guiado de PLL
+
+Em **Permutação · PLL**, escolha um cartão e toque em **Treinar caso**. O guia mostra um bloco por vez. O dourado indica o próximo giro e o verde marca os giros concluídos. Em um giro duplo, faça dois quartos de volta no mesmo sentido. Se sair da sequência, use **Desfazer** até retornar ao bloco. A indicação segue o algoritmo do cartão. O motor continua aceitando soluções alternativas que atingem o objetivo.
+
+Comece pelo H. Faça `M2 U M2`, depois `U2` e repita `M2 U M2`. Toque em **Ocultar** para tentar de memória ou toque no ícone de livro para consultar o bloco novamente. A revisão por **Testar** inicia sem o guia.
+
+## PLL em duas etapas
+
+Abra o `index.html` deste pacote e toque em **Permutação · PLL**. O topo já está orientado. Observe as cores laterais e compare os cantos de cada face. O objetivo é colocar as peças nas posições finais preservando a orientação.
+
+| Etapa | Caso | Como reconhecer na preparação padrão |
+| --- | --- | --- |
+| Cantos | T | Uma lateral com dois cantos iguais, à esquerda. |
+| Cantos | Y | Nenhuma lateral com dois cantos iguais. |
+| Arestas | Ua | Face pronta atrás. A aresta frontal tem a cor do centro da direita. |
+| Arestas | Ub | Face pronta atrás. A aresta frontal tem a cor do centro da esquerda. |
+| Arestas | H | Duas trocas entre lados opostos. |
+| Arestas | Z | Duas trocas entre lados vizinhos. |
+
+Estude a sequência e escolha **Treinar caso**. Após resolver T ou Y, toque em **Continuar para as arestas**. A preparação padrão de T leva a Ua e a de Y leva a H. O aplicativo conserva a posição das peças e inclui os ajustes de U necessários na solução. Toque novamente em **Treinar caso** para praticar a segunda etapa. A validação final exige todas as faces resolvidas.
+
+Em H e Z, M gira a camada central vertical no mesmo sentido de L. M2 equivale a duas voltas de 90 graus. Use o avanço passo a passo para observar o sentido.
+
+Cada lição possui progresso e revisão de memória. As filas de OLL e PLL são separadas. Ao atualizar, preserve o arquivo anterior. O navegador pode separar os dados de arquivos abertos em caminhos diferentes.
+
 
 ## OLL em duas etapas
 
@@ -66,7 +104,8 @@ Avance passo a passo ou escolha **Treinar caso**. O contador inclui o centro, as
 | Aprender um encaixe | Biblioteca F2L | Explore 41 casos em seis categorias, com duas soluções por caso. |
 | Reconhecer as peças sem consultar o algoritmo | Reconhecimento | Resolva um caso sorteado, peça dicas ou revise dificuldades. |
 | Orientar a última camada | Orientação · OLL | Forme a cruz e continue para os cantos na mesma posição. |
-| Revisar OLL sem ver a sequência | Orientação · OLL → Testar | Resolva de memória ou peça uma dica. |
+| Permutar a última camada | Permutação · PLL | Posicione os cantos e continue para as arestas. |
+| Revisar OLL ou PLL de memória | Testar no cartão da lição | Resolva de memória ou peça uma dica. |
 | Repetir o caso na mão | Cubo físico | Escolha a preparação assistida ou rápida, cronometre e confirme o resultado. |
 
 ### F2L com o cubo físico
@@ -115,7 +154,7 @@ Com Node.js instalado, abra o terminal na pasta que contém `index.html` e `test
 node test.cjs
 ```
 
-A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação, tela inicial, transição da cruz para os cantos e revisão espaçada. A fluidez dos gestos precisa ser avaliada no aparelho real.
+A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação, tela inicial, transições de OLL e PLL, guia por blocos e revisão espaçada. A fluidez dos gestos precisa ser avaliada no aparelho real.
 
 **Experimento de 24 giros.** No treino livre, comece com o cubo montado. Repita `R U R' U'` seis vezes. A cada repetição, acompanhe a posição do mesmo canto. No final, o cubo deve voltar à configuração inicial.
 
@@ -123,6 +162,6 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
-O próximo módulo planejado é a permutação da última camada em duas etapas (2-Look PLL).
+O próximo módulo planejado é o treino da cruz inicial, primeira etapa do método CFOP.
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.

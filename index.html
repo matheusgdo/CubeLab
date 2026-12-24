@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.10.0 · Cosmos</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.11.0 · Cosmos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -212,8 +212,8 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){#brandD{font-size:18px;gap:4px}#brandD svg{width:21px}}
 @media(max-width:365px){#dash #freeD svg,#dash #resumeD i,#brandD svg{display:none}#dash .actionsD button{font-size:13px;padding:0 4px}}
-#dash #ollD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
-#ollD small{font-weight:400;color:#c9b9ee}
+#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
+#ollD small,#pllD small{font-weight:400;color:#c9b9ee}
 
 #ollLibrary{width:min(790px,97vw);max-height:94dvh;overscroll-behavior:contain;padding:0;background:radial-gradient(ellipse at top left,#292038,#101016 60%)}
 #ollLibrary header{position:sticky;top:0;z-index:2;background:#1b1825;display:flex;align-items:center;gap:10px;padding:12px;width:100%}
@@ -241,8 +241,45 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #ollGrid .testOLL{color:#decaff;font-size:12px;padding:0;height:40px;margin-top:5px;background:#b699ff12;border-radius:11px;justify-content:center}
 #stage.recallOLL #hint{display:block;font-size:13px}
 #ollGrid h3{grid-column:1/-1;font-size:14px;letter-spacing:.3px;color:#f3dcaf;margin:10px 0 2px}
-#hint #toCorners{pointer-events:auto;height:34px;padding:0 16px;background:#ffda97;color:#211809;border-radius:22px;font-size:13px;margin:auto}
-#stage:not(.executing) #hint:has(#toCorners){display:flex;height:38px;align-items:center}
+#hint :is(#toCorners,#toEdges){pointer-events:auto;height:34px;padding:0 16px;background:#ffda97;color:#211809;border-radius:22px;font-size:13px;margin:auto}
+#stage:not(.executing) #hint:has(#toCorners,#toEdges){display:flex;height:38px;align-items:center}
+#dash #pllD{background:#102426;border-color:#77d4c13b;color:#a4ebdc;margin-top:8px}
+#pllD small{color:#a4d9cf}
+#pllGuide{display:flex;width:min(94%,390px);align-items:center;justify-content:space-between;gap:5px;padding:9px 12px 10px 14px;background:#122326;border:1px solid #88e8cd42;border-radius:18px;margin-bottom:12px}
+#pllGuide[hidden],.executing #pllGuide,#pllGuide:not([hidden])+#hint{display:none}
+#guideInfo{font-size:12px;line-height:18px;color:#9fe3d4;font-weight:600}
+#guideMoves{display:flex;gap:4px;margin-top:4px;font:600 16px/30px monospace;height:30px}
+#guideMoves b{display:inline-block;text-align:center;min-width:30px;color:#d2d9df;background:#ffffff0d;border-radius:8px}
+#guideMoves .passed{color:#8ddbc8;background:#2b4543}
+#guideMoves .now{color:#201603;background:#ffd48b}
+#guideMoves .miss{color:#2a1312;background:#ffaca3}
+#guideToggle{font-size:13px;border-radius:12px;padding:0 11px;height:41px;background:#ffffff0d;color:#eafafa}
+@media(orientation:landscape) and (max-height:520px){#pllGuide{position:absolute;right:1%;top:28%;width:26%;flex-direction:column;padding:5px}#guideMoves b{min-width:22px;font-size:13px}}
+#guideDock[hidden],#stage.cubeOnly>:is(header,section,#hint,nav,#pllGuide,#answerR){display:none}
+#guideDock,.guideFlight{box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:#9fe3d4;background:#122326;border:1px solid #88e8cd66}
+#guideDock{padding:0;flex:none;aspect-ratio:1;width:auto;border-radius:50%}
+#guideDock svg,.guideFlight svg{width:21px;height:21px;color:inherit}
+.guideFlight{position:fixed;pointer-events:none;z-index:200;overflow:hidden}
+#stage:has(#guideDock:not([hidden])):not(.executing) #hint{display:none}
+#cube:focus{outline:none}
+#stage.cubeOnly #area{flex:1;width:100%;height:auto}
+#stage.cubeOnly footer{margin-top:0}
+#minimalMode{border:1px solid #8cdec739;background:#142727;color:#a9e7d7}
+#minimalMode span{color:#c4d7d4}
+#modal{max-height:92dvh;overflow-y:auto}
+@media(max-width:415px){nav:has(#guideDock:not([hidden])){gap:5px}nav:has(#guideDock:not([hidden])) button:not(.square){padding:0 8px;font-size:13px;gap:4px}}
+@media(max-width:375px){nav:has(#guideDock:not([hidden])) button:not(.square) svg{display:none}nav:has(#guideDock:not([hidden])) button:not(.square){padding:0 6px;font-size:12px}}
+@media(orientation:landscape) and (max-height:520px){
+ #stage:not(.executing):has(#pllGuide:not([hidden])) section{top:17%;left:1%;width:27%;margin:0}
+ #stage:not(.executing):has(#pllGuide:not([hidden])) #timer{font-size:28px}
+ #stage:not(.executing):has(#pllGuide:not([hidden])) #log{font-size:11px;gap:0}
+ #pllGuide{left:1%;right:auto;top:auto;bottom:16%;width:27%;gap:3px}
+ #guideInfo{font-size:11px;line-height:14px}
+ #guideMoves{justify-content:center;height:25px;margin-top:1px}
+ #guideMoves b{line-height:25px}
+ #guideToggle{height:32px;width:100%}
+ #stage nav:has(#guideDock:not([hidden])){top:19%;gap:6px}
+}
 </style>
 <div id="dash" hidden>
 <div class="topD"><div class="wrapD">
@@ -271,15 +308,16 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <button id="physicalD" style="--ink:#79d9bb"><div><i data-i="box"></i>Cubo físico<span data-i="chev"></span></div><p></p><div class="trackD"><i></i></div></button>
 </div>
 <button id="ollD"><span>Orientação · OLL</span><small id="ollLabel">10 lições ›</small></button>
+<button id="pllD"><span>Permutação · PLL</span><small id="pllLabel">6 lições ›</small></button>
 <div class="headD lowerD"><h2 id="reviewTitle"></h2><button id="allD">Ver todos <i data-i="arrow"></i></button></div>
 <div id="casesD"></div>
 </div>
 </div>
-<main id="stage"><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
+<main id="stage"><canvas id="sky"></canvas><canvas id="cube" tabindex="-1" aria-label="Cubo 3D interativo"></canvas>
 <header><button class="brand" id="brandD" aria-label="Voltar ao início"><i data-i="logo"></i>CubeLab</button><button id="exitR">Sair</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
 <section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
-<div id="area"></div><div hidden id="answerR" aria-live="polite"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
-<nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button></nav>
+<div id="area"></div><div hidden id="answerR" aria-live="polite"></div><div id="pllGuide" hidden><div aria-live="polite"><div id="guideInfo"></div><div id="guideMoves"></div></div><button id="guideToggle" aria-pressed="true">Ocultar</button></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
+<nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button><button class="square" id="guideDock" hidden aria-label="Mostrar guia de movimentos" aria-controls="pllGuide" title="Mostrar guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5a10 10 0 0 1 9 1v14a10 10 0 0 0-9-1zM21 5a10 10 0 0 0-9 1v14a10 10 0 0 1 9-1z"/></svg></button></nav>
 <footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button><button id="helpR">Dica</button><button id="nextR">Pular</button></footer>
 <aside id="player" hidden aria-label="Executor de algoritmos">
 <div class="line"><strong id="headingF">Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
@@ -314,9 +352,9 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
-<dialog id="ollLibrary" aria-label="Biblioteca OLL">
-<header><button id="closeOLL" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca OLL</h2><select id="ollFilter" aria-label="Filtrar por progresso"><option value="">Todos</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></header>
-<p><b id="ollSummary"></b> · OLL em duas etapas<br>Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.</p>
+<dialog id="ollLibrary" aria-labelledby="lastTitle">
+<header><button id="closeOLL" class="square" data-i="close" aria-label="Fechar"></button><h2 id="lastTitle">Biblioteca OLL</h2><select id="ollFilter" aria-label="Filtrar por progresso"><option value="">Todos</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></header>
+<p><b id="ollSummary"></b> · Duas etapas<br><span id="lastIntro"></span></p>
 <div id="reviewBox"><div><b>Revisão de memória</b><small id="reviewText"></small></div><button id="dueButton" hidden></button></div>
 <details id="rulesOLL"><summary>Como funcionam os prazos?</summary>Resolva um caso novo ou marque Aprendendo para revisar amanhã. Revisar coloca o caso na fila de hoje. Novo remove o agendamento. Os prazos são 1, 3, 7, 15 e 30 dias. Acertar no prazo avança uma etapa. Usar ajuda e concluir ou tocar em Esqueci reinicia em 1 dia. Acertos antecipados e repetições mantêm a data. Sair descarta a tentativa aberta.</details>
 <button id="resumeOLL" hidden></button><div id="ollGrid"></div></dialog>
@@ -561,7 +599,7 @@ function update(){
  $('recent').textContent=sequence(moves.slice(-5))
  $('count').textContent=moves.length+(moves.length===1?' movimento':' movimentos')
  $('title').textContent=training!==null?(done?'PAR RESOLVIDO':'F2L · '+numF(training)):done?'CUBO RESOLVIDO':base.length?'DESAFIO 3 × 3':'TREINO LIVRE'
- if(ollTraining){
+ if(ollTraining&&!ollTraining.pll){
   const current=done?null:identifyOLL()
   $('title').textContent=done?'TOPO ORIENTADO':current?'OLL '+current.id+' · '+current.name:'Treino · '+ollTraining.name
  }
@@ -574,11 +612,13 @@ function update(){
  }
  if(ollTraining&&lock!==2)$('hint').textContent=done?'Topo orientado e F2L preservado!':topCount()+' de 9 no topo · '+(bottomSolved()?'F2L intacto':'Restaure o F2L')
  if(ollTraining?.edge)crossUI()
+ if(ollTraining?.pll)pllUI(ollTraining)
  $('undo').disabled=!moves.length||lock===2
  $('openF').disabled=$('openAlg').disabled=lock===2
  $('home').disabled=!!lock
  $('reset').disabled=$('mix').disabled=lock===2
  if(rec)refreshRec()
+ paintGuide()
  stamp();draw()
 }
 function restart(){
@@ -589,9 +629,9 @@ function finish(m,undo){
  if(undo)moves.pop()
  else moves.push(m)
  if(done){elapsed=0;started=null}
- done=moves.length>0&&(ollTraining?.edge?bottomSolved()&&edgeCount()===4:ollTraining?ollSolved():training===null?solved():bottomSolved())
+ done=moves.length>0&&(ollTraining?.pll?(ollTraining.corners?cornersAligned():solved()):ollTraining?.edge?bottomSolved()&&edgeCount()===4:ollTraining?ollSolved():training===null?solved():bottomSolved())
  if(done&&!rec&&(base.length||training!==null||moves.length>=4))logDay()
- if(done&&ollTraining&&!rec&&!ollLevel(ollTraining)){setOLL(ollTraining,1);enrollOLL(ollTraining,1)}
+ if(done&&ollTraining&&!ollTraining.adjustOnly&&!rec&&!ollLevel(ollTraining)){setOLL(ollTraining,1);enrollOLL(ollTraining,1)}
  if(done&&training!==null&&statusF(training)===0)recordF(training,1)
  if(rec){
   rec.count++;if(rec.first===null)rec.first=Math.round(performance.now()-started)
@@ -650,10 +690,12 @@ canvas.onpointerdown=e=>{
  let p=[e.clientX,e.clientY]
  canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,p)
  if(points.size===2){
+ clearHold()
  active=null;draw();gesture=lock?null:{pair:pair(),camera,zoom};lastTap=null;return
  }
  let hit=!rec?.ended&&!session&&faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
  gesture={p,hit,camera,touch:e.pointerType==="touch",start:performance.now()}
+ if(cubeOnly)armExit(gesture)
 }
 canvas.onpointermove=e=>{
  if(!points.has(e.pointerId))return
@@ -665,7 +707,7 @@ canvas.onpointermove=e=>{
  }
  let delta=add(p,mul(g.p,-1)),d=Math.hypot(...delta)
  if(!g.moved&&d<(g.touch&&g.hit?4:6))return
- g.moved=true
+ clearHold();g.moved=true
  if(!g.hit){
  if(lock)return
  camera=g.camera.map(v=>rotate(v,norm([delta[1],delta[0],0]),d*sensitivity/(S*1.9)));draw();return
@@ -684,6 +726,7 @@ canvas.onpointermove=e=>{
  else{active.angle=active.target;draw()}
 }
 function release(e){
+ clearHold()
  if(e.type==="pointerup"&&gesture?.touch&&gesture.hit&&points.has(e.pointerId))canvas.onpointermove(e)
  if(!points.delete(e.pointerId))return
  let g=gesture;gesture=null
@@ -730,8 +773,46 @@ $('log').onclick=()=>{
  }
 }
 $('help').onclick=()=>panel('Como jogar','<p>Toque em Embaralhar e deixe cada face com uma única cor. O tempo começa no primeiro giro concluído. Toque no contador de movimentos para ver a sequência completa.</p><p>Deslize sobre uma peça na direção de uma fileira ou coluna. Um gesto curto e rápido também completa o giro.</p><p>Arraste o fundo para explorar. Use dois dedos para girar a imagem e ajustar o zoom ou use a roda do mouse. Toque duas vezes no fundo para restaurar a câmera.</p><p>Reiniciar recupera a posição inicial da tentativa. Para voltar ao cubo montado, abra as configurações.</p>')
+// Modo temporário. A posição do cubo e o relógio continuam na mesma sessão.
+let cubeOnly=null,holdExit=null
+function clearHold(){
+ if(holdExit!==null){clearTimeout(holdExit);holdExit=null}
+}
+function setCubeOnly(on){
+ if(on===!!cubeOnly||session||rec)return
+ clearHold();guideFlight?.()
+ if(on){
+  const home=atHome
+  hideDash()
+  cubeOnly={view,lock,home}
+  view=lock=0
+  $('stage').classList.add('cubeOnly')
+  $('cube').focus({preventScroll:true})
+ }else{
+  const prev=cubeOnly
+  cubeOnly=null;view=prev.view;lock=prev.lock
+  $('stage').classList.remove('cubeOnly')
+  if(prev.home&&idle())showDash()
+ }
+ lastTap=null;lastMode='';update();resize()
+ if(!on)$(atHome?'gearD':'settings').focus({preventScroll:true})
+}
+function armExit(g){
+ clearHold()
+ holdExit=setTimeout(()=>{
+  holdExit=null
+  if(!cubeOnly||gesture!==g||g.moved||points.size!==1||active)return
+  gesture=null;points.clear();setCubeOnly(false)
+ },700)
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&cubeOnly&&idle()){e.preventDefault();setCubeOnly(false)}
+})
+canvas.oncontextmenu=e=>{if(cubeOnly)e.preventDefault()}
+
 $('settings').onclick=()=>{
- panel('Configurações','<button class="option" id="colorsC">Orientação do cubo<span>'+guideC()+'</span></button><label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
+ panel('Configurações','<button class="option" id="minimalMode">Só o cubo<span>Manter apenas Desfazer, Embaralhar e Reiniciar. Para voltar, segure a tela do cubo por um segundo ou pressione Esc.</span></button><button class="option" id="colorsC">Orientação do cubo<span>'+guideC()+'</span></button><label>Sensibilidade<input type="range" min=".5" max="2" step=".1" value="'+sensitivity+'"></label><label>Vibrar ao encaixar<input type="checkbox" '+(vibrate?'checked':'')+'></label><label>Modo leve<input type="checkbox" '+(lite?'checked':'')+'></label><p>O modo leve reduz a resolução e usa cores sólidas para facilitar os giros. A vibração depende do navegador.</p><button class="option" id="solve">Voltar ao cubo montado<span>Encerra a tentativa atual.</span></button>')
+ $('minimalMode').onclick=()=>{modal.close();setCubeOnly(true)}
  $('colorsC').onclick=()=>{modal.close();colorPanel()}
  let [r,c,l]=modal.querySelectorAll('input');r.oninput=()=>sensitivity=+r.value;c.onchange=()=>vibrate=c.checked
  l.onchange=()=>{
@@ -810,10 +891,190 @@ const edgeCases=[
  {id:'dot',name:'Ponto',edge:true,next:22,alg:"F R U R' U' F' U2 F U R U' R' F'",tip:'Faça o primeiro bloco, alinhe o L com U2 e complete a cruz.'}
 ]
 const allOLL=[...edgeCases,...ollCases]
-const caseTitle=c=>(c.edge?'Cruz':'OLL '+c.id)+' · '+c.name
+const pllCases=[
+ {id:'T',corners:true,next:'Ua',alg:"R U R' U' R' F R2 U' R' U' R U R' F'",tip:'Troca adjacente. Deixe o par de cantos de cor igual à esquerda.'},
+ {id:'Y',corners:true,next:'H',alg:"F R U' R' U' R U R' F' R U R' U' R' F R F'",tip:'Troca diagonal. Nenhum lado tem os dois cantos da mesma cor.'},
+ {id:'Ua',alg:"R U' R U R U R U' R' U' R2",tip:'Deixe a face pronta atrás. Compare a aresta da frente com os centros laterais.'},
+ {id:'Ub',alg:"R2 U R U R' U' R' U' R' U R'",tip:'Deixe a face pronta atrás. O ciclo das três arestas é inverso ao de Ua.'},
+ {id:'H',alg:"M2 U M2 U2 M2 U M2",tip:'Troque as arestas opostas. M gira a camada central no sentido de L.'},
+ {id:'Z',alg:"M2 U M2 U M' U2 M2 U2 M' U2",tip:'Dois pares de arestas vizinhas trocam de lugar. M gira no sentido de L.'}
+].map(c=>({...c,name:c.id,id:'pll'+c.id,pll:true}))
+const lastLayerCases=[...allOLL,...pllCases]
+const pllEdges=pllCases.filter(c=>!c.corners)
+function cornersAligned(){
+ if(!ollSolved())return false
+ const rows=new Map()
+ for(const b of pieces)if(b.stick.length===3&&b.stick.some(s=>s.color===2)){
+  for(const s of b.stick)if(s.color!==2){
+   const side=s.n.join(',')
+   if(rows.has(side)&&rows.get(side)!==s.color)return false
+   rows.set(side,s.color)
+  }
+ }
+ return rows.size===4
+}
+function diagramPLL(c){
+ const previous=pieces
+ try{
+  init();prepareOLL(c).forEach(turn)
+  const size=[8,24,24,24,8],pos=[1,12,38,64,91]
+  let svg='<svg viewBox="0 0 100 100" aria-hidden="true">'
+  for(const b of pieces)if(b.p[1]===1)for(const s of b.stick){
+   const x=b.p[0]+s.n[0]+2,y=b.p[2]+s.n[2]+2
+   svg+='<rect x="'+pos[x]+'" y="'+pos[y]+'" width="'+size[x]+'" height="'+size[y]+'" rx="3" fill="'+colors[palette[s.color]][0]+'"/>'
+  }
+  return svg+'</svg>'
+ }finally{pieces=previous}
+}
+// Procura a orientação de entrada e o ajuste final sem alterar a tentativa.
+function followPLL(){
+ if(!cornersAligned()||solved())return null
+ const original=pieces,adjust=['','U','U2',"U'"]
+ try{
+  for(const c of [null,...pllEdges])for(const pre of (c?adjust:[''])){
+   pieces=structuredClone(original)
+   const prefix=c?[pre,c.alg].filter(Boolean).join(' '):''
+   if(prefix)parseAlg(prefix).forEach(turn)
+   for(const post of adjust){
+    if(solved())return {...(c||{pll:true,name:'Ajuste final',adjustOnly:true,tip:'Alinhe a camada superior com os centros.'}),alg:[prefix,post].filter(Boolean).join(' '),startMoves:base.concat(moves)}
+    turn(parseAlg('U')[0])
+   }
+  }
+ }finally{pieces=original}
+ return null
+}
+// Guia de treino. O F2L conserva a variante escolhida na preparação da tentativa.
+const f2lGuides=new WeakMap()
+const blockSizes={pllT:[4,3,4,3],pllY:[5,4,4,4],pllUa:[4,3,4],pllUb:[4,3,4],pllH:[3,1,3],pllZ:[4,3,3],
+ line:[3,3],elbow:[3,3],dot:[3,3,1,3,3],
+ 21:[4,4,3],22:[2,4,3],23:[2,3,4],24:[4,4],25:[3,3,3],26:[3,4],27:[3,4]}
+const blockCache=new WeakMap()
+function f2lChunks(seq){
+ // Preserve os gatilhos de três giros, priorizando o encaixe final.
+ const parts=[]
+ while(seq.length>4){
+  const n=seq.length
+  const trigger=seq[n-3][0]===seq[n-1][0]&&seq[n-2][0]==='U'&&seq[n-1][0]!=='U'
+  const take=trigger||n===6||n===9?3:4
+  parts.unshift(seq.splice(-take).length)
+ }
+ return [seq.length,...parts]
+}
+function guideBlocks(c){
+ if(blockCache.has(c))return blockCache.get(c)
+ const text=c.alg.trim().split(/\s+/),main=lastLayerCases.find(k=>k.id===c.id)
+ const sizes=main?blockSizes[c.id].slice():f2lChunks([...text])
+ if(main){
+  const prefix=c.alg.startsWith(main.alg)?0:1
+  if(prefix)sizes.unshift(1)
+  if(text.length>main.alg.split(' ').length+prefix)sizes.push(1)
+ }
+ let i=0
+ const blocks=sizes.map(n=>text.slice(i,i+=n))
+ blockCache.set(c,blocks)
+ return blocks
+}
+function guideStep(c,history){
+ const blocks=guideBlocks(c)
+ let index=0
+ for(const [block,row] of blocks.entries())for(const [pos,token] of row.entries()){
+  const first=history[index],double=token.endsWith('2')
+  const step={block,pos,token,row,total:blocks.length}
+  if(token[0]==='r'){
+   // Um giro largo também pode ser executado como duas camadas em qualquer ordem.
+   const pair=token==='r'?['R',"M'"]:["R'",'M']
+   if(!first)return {...step,next:pair[0],wide:true}
+   if(first.mask===6&&first.i===0&&Math.abs(first.a)===1&&notation(first)===pair[0]){index++;continue}
+   const side=pair.indexOf(notation(first))
+   if(side<0||Math.abs(first.a)!==1)return {...step,errors:history.length-index}
+   const other=pair[1-side],second=history[++index]
+   if(!second)return {...step,next:other,half:true}
+   if(Math.abs(second.a)!==1||notation(second)!==other)return {...step,errors:history.length-index}
+   index++;continue
+  }
+  if(!first)return step
+  const move=notation(first)
+  if(double&&move[0]===token[0]){
+   index++
+   if(Math.abs(first.a)===2)continue
+   const second=history[index]
+   if(!second)return {...step,half:true,next:move}
+   if(notation(second)===move&&Math.abs(second.a)===1){index++;continue}
+  }else if(!double&&Math.abs(first.a)===1&&move===token){index++;continue}
+  return {...step,errors:history.length-index}
+ }
+ return null
+}
+let showSteps=true
+function paintGuide(){
+ const lesson=ollTraining||(training!==null?f2lGuides.get(base):null)
+ const bar=$('pllGuide'),on=!!lesson&&!rec&&!session&&!done&&lock!==2
+ bar.hidden=!on||!showSteps
+ $('guideDock').hidden=!on||showSteps
+ if(!on||!showSteps)return
+ const toggle=$('guideToggle'),tokens=$('guideMoves'),info=$('guideInfo')
+ toggle.textContent='Ocultar'
+ toggle.setAttribute?.('aria-pressed',String(showSteps))
+
+ const s=guideStep(lesson,moves)
+ if(!s){info.textContent='Sequência completa';tokens.textContent='Confira o cubo';return}
+ info.textContent='Bloco '+(s.block+1)+' de '+s.total
+ if(s.errors)info.textContent+=' · Desfaça '+s.errors+' giro'+(s.errors>1?'s':'')
+ else if(s.half)info.textContent+=' · Falta '+s.next
+ else info.textContent+=' · Agora '+(s.next||s.token)
+ tokens.innerHTML=s.row.map((t,i)=>'<b class="'+(i<s.pos?'passed':i===s.pos?(s.errors?'miss':'now'):'')+'">'+t+'</b>').join('')
+}
+let guideFlight=null
+function toggleGuide(expand){
+ if(guideFlight||showSteps===expand||!idle())return
+ const bar=$('pllGuide'),dock=$('guideDock')
+ const source=expand?dock:bar,target=expand?bar:dock
+ if(source.hidden)return
+ const old=source.getBoundingClientRect()
+ const siblings=['view','lock','home'].map(id=>[$(id),$(id).getBoundingClientRect()])
+ showSteps=expand;paintGuide();resize()
+ const dest=target.getBoundingClientRect()
+ const focus=expand?$('guideToggle'):dock
+ focus.focus({preventScroll:true})
+ if(!target.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||!dest.width)return
+ const duration=310,easing='cubic-bezier(.25,.78,.28,1)'
+ const shell=document.createElement('div')
+ shell.className='guideFlight'
+ shell.setAttribute('aria-hidden','true')
+ shell.append(dock.querySelector('svg').cloneNode(true))
+ document.body.append(shell)
+ const frame=(r,round)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:round?'50px':'18px'})
+ const flight=shell.animate([frame(old,expand),frame(dest,!expand)],{duration,easing,fill:'both'})
+ shell.firstChild.animate([{opacity:expand?1:0,transform:expand?'scale(1)':'scale(.55)'},{opacity:expand?0:1,transform:expand?'scale(.55)':'scale(1)'}],{duration,fill:'both'})
+ const fade=target.animate([{opacity:0},{opacity:0,offset:.74},{opacity:1}],{duration})
+ for(const [el,r] of siblings){
+  const to=el.getBoundingClientRect()
+  el.animate([{transform:'translate('+(r.left-to.left)+'px,'+(r.top-to.top)+'px)'},{transform:'none'}],{duration,easing})
+ }
+ guideFlight=()=>{shell.remove();fade.cancel();flight.oncancel=null;flight.cancel();guideFlight=null}
+ flight.onfinish=flight.oncancel=guideFlight
+}
+$('guideToggle').onclick=()=>toggleGuide(false)
+$('guideDock').onclick=()=>toggleGuide(true)
+
+
+function pllUI(c){
+ $('title').textContent=done?(solved()?'CUBO RESOLVIDO':'CANTOS PRONTOS'):caseTitle(c)
+ if(lock===2)return
+ const hint=$('hint')
+ hint.textContent=solved()?'Todas as faces estão completas!':!ollSolved()?'Recupere a orientação e as duas primeiras camadas.':c.corners?'Combine os dois cantos de cada lateral.':'Alinhe todas as faces com os centros.'
+ if(done&&!solved()&&!rec&&!session){
+  const button=document.createElement('button')
+  button.id='toEdges';button.textContent='Continuar para as arestas →'
+  button.onclick=()=>{if(idle()){const next=followPLL();if(next)openPlayer(next)}}
+  hint.replaceChildren(button)
+ }
+}
+
+const caseTitle=c=>c.pll?'PLL · '+c.name:(c.edge?'Cruz':'OLL '+c.id)+' · '+c.name
 function prepareOLL(c){
  if(c.startMoves)return c.startMoves.slice()
- const tail=c.edge?' '+ollCases.find(k=>k.id===c.next).alg:''
+ const tail=c.corners?' '+pllEdges.find(k=>k.name===c.next).alg:c.edge?' '+ollCases.find(k=>k.id===c.next).alg:''
  return inverse(parseAlg(c.alg+tail))
 }
 function edgeCount(){
@@ -861,7 +1122,7 @@ const ollKey='cubelab.oll.v1'
 let ollProgress={}
 try{
  const data=JSON.parse(localStorage.getItem(ollKey))
- for(const c of allOLL)if(Number.isInteger(data?.[c.id])&&levelsF[data[c.id]])ollProgress[c.id]=data[c.id]
+ for(const c of lastLayerCases)if(Number.isInteger(data?.[c.id])&&levelsF[data[c.id]])ollProgress[c.id]=data[c.id]
 }catch{}
 const ollLevel=c=>ollProgress[c.id]||0
 const ollTotal=()=>allOLL.filter(c=>ollLevel(c)===3).length
@@ -939,7 +1200,7 @@ const todayOLL=()=>dayKeyD(new Date())
 let scheduleOLL={},savedOLL=true
 try{
  const raw=JSON.parse(localStorage.getItem(scheduleKey))
- for(const c of allOLL){
+ for(const c of lastLayerCases){
   const r=raw?.[c.id]
   if(reviewPolicy.valid(r))
    scheduleOLL[c.id]={due:r.due,step:r.step}
@@ -954,8 +1215,8 @@ function enrollOLL(c,n){
  else delete scheduleOLL[c.id]
  storeOLL()
 }
-function dueOLL(day=todayOLL()){
- return reviewPolicy.queue(allOLL,scheduleOLL,day)
+function dueOLL(day=todayOLL(),cases=allOLL){
+ return reviewPolicy.queue(cases,scheduleOLL,day)
 }
 function gradeOLL(c,ok,day=todayOLL()){
  scheduleOLL[c.id]=reviewPolicy.grade(scheduleOLL[c.id],ok,day)
@@ -993,10 +1254,10 @@ function finishReview(skip){
 }
 function refreshReview(){
  const c=ollTraining,end=rec.ended,last=rec.index===rec.list.length-1
- $('title').textContent=end?caseTitle(c):'REVISÃO OLL · '+(rec.index+1)+' / '+rec.list.length
+ $('title').textContent=end?caseTitle(c):('REVISÃO '+(c.pll?'PLL':'OLL')+' · ')+(rec.index+1)+' / '+rec.list.length
  $('answerR').hidden=!end&&(!rec.help||rec.hide)
  $('answerR').textContent=end||rec.help===2?c.alg:rec.help?c.tip:''
- $('hint').textContent=end?(!savedOLL?'Revisão salva só nesta sessão':(rec.repeat?'Prática':rec.result)+' · Próxima revisão · '+whenOLL(c)):c.edge?'Forme a cruz e preserve o F2L.':'Oriente o topo e preserve o F2L.'
+ $('hint').textContent=end?(!savedOLL?'Revisão salva só nesta sessão':(rec.repeat?'Prática':rec.result)+' · Próxima revisão · '+whenOLL(c)):c.pll?(c.corners?'Permute os cantos do topo.':'Resolva o cubo.'):c.edge?'Forme a cruz e preserve o F2L.':'Oriente o topo e preserve o F2L.'
  $('undo').disabled=end||!moves.length||lock===2
  $('lock').disabled=end
  $('helpR').textContent=end?'Repetir':!rec.help?'Dica':rec.help===1?'Solução':rec.hide?'Mostrar':'Ocultar'
@@ -1004,35 +1265,41 @@ function refreshReview(){
 }
 function leaveReview(){
  $('stage').classList.remove('recallOLL')
- exitRec();chooseOLL()
+ const pll=!!ollTraining.pll;exitRec();chooseOLL(pll)
 }
 
-function chooseOLL(){
- for(const c of allOLL)if(ollLevel(c)&&!scheduleOLL[c.id])enrollOLL(c,ollLevel(c))
- const box=$('ollLibrary'),resume=ollTraining&&!done
+let showingPLL=false
+function chooseOLL(pll=false){
+ const catalog=pll?pllCases:allOLL
+ if(showingPLL!==pll)$('ollFilter').value=''
+ showingPLL=pll
+ $('lastTitle').textContent=pll?'Biblioteca PLL':'Biblioteca OLL'
+ $('lastIntro').textContent=pll?'Compare as faixas laterais com os centros. A frente fica embaixo. M gira a camada do meio como L.':'Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.'
+ for(const c of catalog)if(ollLevel(c)&&!scheduleOLL[c.id])enrollOLL(c,ollLevel(c))
+ const box=$('ollLibrary'),resume=ollTraining&&!!ollTraining.pll===pll&&(!done||ollTraining.corners&&!solved())
  $('resumeOLL').hidden=!resume
  if(resume)$('resumeOLL').textContent='Continuar · '+ollTraining.name
  $('resumeOLL').onclick=()=>{box.close();hideDash();fromDash=false}
  function paint(){
-  const queue=dueOLL()
+  const queue=dueOLL(todayOLL(),catalog)
   $('dueButton').hidden=!queue.length
   $('dueButton').textContent='Revisar agora · '+queue.length
   $('dueButton').onclick=()=>beginReview(queue)
   $('reviewText').textContent=!savedOLL?'Datas disponíveis apenas nesta sessão.':queue.length?'Tente sem olhar a solução.':'Teste de memória livre em cada cartão.'
-  $('ollSummary').textContent=ollTotal()+' de 10 dominados'
+  $('ollSummary').textContent=catalog.filter(c=>ollLevel(c)===3).length+' de '+catalog.length+' dominados'
   const grid=$('ollGrid')
   grid.replaceChildren()
   let section=''
-  for(const c of allOLL){
+  for(const c of catalog){
    const level=ollLevel(c)
    if($('ollFilter').value&&Number($('ollFilter').value)!==level)continue
-   const group=c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
+   const group=pll?(c.corners?'01 · Permutar os cantos':'02 · Permutar as arestas'):c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
    if(section!==group){
     const heading=document.createElement('h3')
     heading.textContent=section=group;grid.append(heading)
    }
    const tile=document.createElement('article')
-   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(c.edge?'CRUZ':'OLL '+c.id)+'</small>'+diagramOLL(c)+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+c.name+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
+   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(pll?(c.corners?'CANTOS':'ARESTAS'):c.edge?'CRUZ':'OLL '+c.id)+'</small>'+(pll?diagramPLL(c):diagramOLL(c))+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+c.name+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
    const select=tile.querySelector('select')
    select.value=level;select.dataset.level=level
    select.onchange=()=>{setOLL(c,Number(select.value));enrollOLL(c,Number(select.value));paint();paintDash()}
@@ -1226,7 +1493,9 @@ function leavePlayer(practice){
  $('player').hidden=true
  $('player').parentElement.classList.remove('executing')
  if(practice){
-   base=setupF(saved);ollTraining=saved.oll;training=study;orient()
+   base=setupF(saved);ollTraining=saved.oll;training=study
+   if(training!==null)f2lGuides.set(base,{alg:casesF[training][altF?2:1]})
+   orient()
  }else{
    pieces=saved.pieces;camera=saved.camera;zoom=saved.zoom;view=saved.view
    if(saved.running)started=performance.now()
@@ -1238,7 +1507,7 @@ function leavePlayer(practice){
  if(fromLibrary){$('alg').value=saved.input;study=null;studyUI(false)}
  if(practice){fromDash=false;restart()}else update()
  resize()
- if(saved.oll&&!practice&&fromDash){showDash();chooseOLL()}
+ if(saved.oll&&!practice&&fromDash){showDash();chooseOLL(!!saved.oll.pll)}
  if(fromLibrary&&!practice){if(fromDash)showDash();else showF()}
 }
 $('openAlg').onclick=()=>openPlayer()
@@ -1680,7 +1949,9 @@ function pickReviews(){
  return [...new Set([...marked,...ranked,...missed,...nCases.filter(i=>statusF(i)===1)])].filter(i=>statusF(i)!==3).slice(0,3)
 }
 function paintDash(){
- $('ollLabel').textContent=ollTraining&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
+ const pendingPLL=dueOLL(todayOLL(),pllCases).length
+ $('pllLabel').textContent=ollTraining?.pll&&!done?'Continuar '+ollTraining.name+' ›':pendingPLL?pendingPLL+' para revisar ›':pllCases.filter(c=>ollLevel(c)===3).length+'/6 dominados ›'
+ $('ollLabel').textContent=ollTraining&&!ollTraining.pll&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
  const history=attempts.concat(physicalRows).sort((a,b)=>b.date-a.date)
  const streak=streakCount([...daily,...history.map(a=>dayKeyD(new Date(a.date)))],dayKeyD(new Date()))
  $('streakD').textContent=streak+(streak===1?' dia':' dias')
@@ -1757,7 +2028,8 @@ function initDash(){
   if(training!==null&&!done){hideDash();fromDash=false}
   else studyDash(targetD)
  }
- $('ollD').onclick=chooseOLL
+ $('ollD').onclick=()=>chooseOLL()
+ $('pllD').onclick=()=>chooseOLL(true)
  $('freeD').onclick=()=>{
   const enter=()=>{hideDash();fromDash=false
    if(training!==null||ollTraining){ollTraining=null;training=null;base=[];view=lock=0;orient();restart()}}
@@ -1781,6 +2053,9 @@ function initDash(){
 }
 syncColors()
 orient();init();resize();update();initDash()
-window.onresize=()=>{if(atHome)sizeDash();else resize()}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{
+ if(!atHome&&!session&&idle())resize()
+}).observe($('area'))
+window.onresize=()=>{guideFlight?.();if(atHome)sizeDash();else resize()}
 </script></html>
 

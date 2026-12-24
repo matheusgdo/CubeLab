@@ -4,6 +4,33 @@
 
 Cada entrada registra o problema que motivou a mudança, a solução adotada e como ela foi verificada. As datas seguem o horário de Fortaleza (UTC−3). As quatro primeiras versões foram reconstruídas para o GitHub a partir do código e dos testes de cada etapa. Os identificadores dos commits do repositório podem diferir dos usados na hospedagem.
 
+## v0.11.0 · 24/12/2026 — PLL em duas etapas e treino guiado
+
+A sequência completa de PLL era difícil de lembrar durante os primeiros treinos. O guia agora mostra um bloco por vez, indica o próximo movimento e acompanha o histórico ao desfazer giros.
+
+- Permutação dos cantos com T e Y, seguida das arestas com Ua, Ub, H e Z. A segunda etapa mantém a posição do cubo.
+- Guia para 98 sequências de F2L, OLL e PLL, incluindo as alternativas de F2L e os giros largos do OLL 24.
+- Guia recolhível e modo Só o cubo, com saída por toque longo ou Esc.
+- Filas independentes de revisão para OLL e PLL.
+
+A suíte do motor e os testes de navegador passaram. O autor também testou as betas no Samsung Galaxy A16 5G. Consulte o [roteiro de verificação](testes.md).
+
+### v0.11.0-beta.4 · 24/12/2026 — Guia de F2L e OLL
+
+O guia acompanha a solução principal ou alternativa dos 41 pares de F2L e as dez lições de OLL. A dica de giro largo aceita os gestos das duas fatias em qualquer ordem. O botão de livro e o modo Só o cubo continuam disponíveis.
+
+### v0.11.0-beta.3 · 24/12/2026 — Controles recolhíveis
+
+O guia de PLL se recolhe em um botão circular junto aos controles de câmera. A transição respeita a preferência de movimento reduzido. O modo temporário Só o cubo oculta as ferramentas durante a prática. A saída por toque longo ou Esc recupera a visualização anterior.
+
+### v0.11.0-beta.2 · 24/12/2026 — Guia por blocos
+
+As seis lições de PLL agora mostram a sequência em blocos durante a prática. O guia acompanha o histórico, reconhece giros duplos e sugere quantos movimentos desfazer após um desvio. É possível ocultá-lo sem interromper a tentativa. A revisão de memória permanece separada.
+
+### v0.11.0-beta.1 · 24/12/2026 — PLL em duas etapas
+
+Seis lições cobrem a permutação dos cantos e das arestas. Diagramas coloridos, reprodução guiada e revisão espaçada acompanham o treino. A etapa de arestas recebe a posição da etapa de cantos e ajusta U no início ou no fim da sequência. A versão estável anterior permanece disponível no GitHub.
+
 ## v0.10.0 · 24/12/2026 — OLL em duas etapas e revisão espaçada
 
 A versão reúne as quatro etapas de desenvolvimento abaixo. A biblioteca permite ir da formação da cruz à orientação dos cantos sem perder a posição do cubo.

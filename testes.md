@@ -8,6 +8,32 @@ cd ../CubeLab-v03
 node test.cjs
 ```
 
+## Verificação da v0.11.0
+
+A suíte de Node.js passou no pacote extraído. Os testes complementares em Chromium verificaram o treino de PLL, a transição de OLL, os cartões de cantos, a fila de revisão e o guia com solução alternativa de F2L. A simulação aplicou giros pelo motor. Os testes abaixo detalham a cobertura das prévias.
+
+O autor relatou aprovação da Beta 4 no Samsung Galaxy A16 5G, incluindo a verificação solicitada de F2L e OLL 24. A versão estável mantém o código executável dessa beta. O título identifica a v0.11.0.
+
+### Guia de F2L e OLL · Beta 4
+
+A suíte percorreu as 82 soluções de F2L e dez lições de OLL, verificando os blocos e o objetivo final. Foram testados giros duplos, giros largos e ajustes de U. No Chromium em 320 × 650, 360 × 740, 385 × 830, 800 × 390 e 1366 × 768, o teste abriu a alternativa do primeiro par, recolheu e restaurou o guia, entrou e saiu de Só o cubo, simulou R no OLL 24, verificou a indicação de M' e usou Desfazer. A revisão permaneceu sem o guia.
+
+### Controles de treino · Beta 3
+
+Em Chromium com simulação de toque, o guia foi recolhido e reaberto no meio de M2. A pista do segundo giro foi preservada. No modo Só o cubo, foram verificados os três botões visíveis, os gestos de câmera e pinça, a saída por toque longo e Esc, a preferência de movimento reduzido e o retorno à tela inicial. Tamanhos verificados em retrato e paisagem, de 320 × 650 a 1366 × 768, incluindo 568 × 320.
+
+No aparelho real, avalie o encaixe da animação e a duração do toque para sair. Gire uma camada com o guia recolhido e abra o livro para conferir o próximo passo.
+
+### Guia de PLL · Beta 2
+
+Node.js verificou os blocos dos seis casos, ajustes de U, desvios e giros duplos nos dois sentidos. Em Chromium a 360 × 740, 385 × 830 e 1366 × 768, o teste abriu H, ocultou e exibiu o guia, simulou M e um desvio de U pelo motor, acionou Desfazer e confirmou a retomada. Verificou também que o guia fica oculto na revisão.
+
+### PLL · v0.11.0-beta.1
+
+A suíte Node.js verifica seis preparações, orientação preservada, passagem dos cantos às arestas, ajustes iniciais e finais de U, resolução completa e invalidação por giro D. No Chromium em 360 × 740, 385 × 830 e 1366 × 768 foram percorridos os seis casos, a troca de etapa e a revisão com recarga. Os giros foram aplicados pelo motor. Os fluxos de OLL também foram repetidos.
+
+No telefone, resolva T, gire U, continue para as arestas e confira se as cores permanecem na mesma posição. Teste H e Z com os gestos da camada central. Confira se o cronômetro termina ao alinhar todas as faces.
+
 ## Cobertura acumulada
 
 | Desde | Evidência automatizada |
@@ -28,6 +54,7 @@ node test.cjs
 | v0.10.0-beta.3 | Revisões, repetição, prazos e isolamento das estatísticas de F2L. |
 | v0.10.0-beta.4 | Três padrões de cruz e transição para os cantos nas quatro posições de U. |
 | v0.10.0 | Validação de dados salvos, ordem de vencimentos e regras de revisão independentes da interface. |
+| v0.11.0 | Seis lições de PLL, ajustes de U, preservação das peças e guia para 98 sequências. |
 
 ## Verificação da v0.10.0
 

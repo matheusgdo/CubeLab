@@ -6,6 +6,16 @@ Como um arraste vira um giro `R`? E como o simulador reconhece um par resolvido 
 
 O ponto de partida para estudar o código é o bloco JavaScript de [index.html](index.html). Busque os nomes das funções nesta página para acompanhar a execução.
 
+## Como o guia acompanha F2L, OLL e PLL
+
+A função `guideBlocks()` usa `f2lChunks()` para agrupar os movimentos do par ou consulta os blocos definidos para OLL e PLL. Os ajustes de U ficam separados. Em F2L, `f2lGuides` associa a solução escolhida à preparação da tentativa. A função `guideStep()` compara o histórico com o algoritmo desde o início. Um giro de 180 graus pode ser executado como dois giros de 90 graus no mesmo sentido. Ao desfazer um giro, o guia recalcula a posição sem alterar o cubo. A validação da solução continua baseada nas peças.
+
+## Permutação da última camada
+
+A função `cornersAligned()` confirma a orientação do topo e o F2L. Para cada lado, agrupa os adesivos dos cantos superiores pela normal da face e verifica se as duas cores coincidem. Isso aceita cantos corretos mesmo quando ainda falta alinhar U.
+
+A função `followPLL()` testa em uma cópia do cubo os ajustes de U e os algoritmos de arestas. Uma solução só é aceita quando `solved()` confirma todas as faces. Se faltar apenas o alinhamento final, a lição apresenta só esse giro.
+
 ## 1. Como descrever uma peça
 
 `init()` percorre as combinações de −1, 0 e 1 nos eixos X, Y e Z. A posição (0, 0, 0) fica oculta e é descartada. Sobram 8 cantos, 12 arestas e 6 centros. Cada adesivo tem uma cor e um vetor normal, que aponta para fora da peça.
