@@ -2,6 +2,16 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v1.0.1-preview.2 · 24/12/2026 — Android e notebook
+
+O CubeLab agora roda offline no Android 8 ou superior. A segunda prévia reúne o APK inicial, o novo ícone 3×3 e o modo imersivo. O autor confirmou o funcionamento da atualização no Galaxy A16 5G.
+
+- **Android** — baixe o APK da prévia 2. Se já usa a prévia 1, salve uma cópia do progresso e use Atualizar.
+- **Notebook** — o HTML com backup continua na prévia 1. A atualização visual se aplica apenas ao Android.
+- **Transferência manual** — na tela inicial, abra Configurações → Meu progresso. Salve o JSON e restaure no outro dispositivo. A restauração substitui o progresso de destino. Guarde as cópias em local privado.
+
+Esta é uma prévia com assinatura de teste, sem login ou sincronização automática. Uma futura assinatura definitiva poderá exigir nova instalação. A versão web estável continua na v1.0.0.
+
 ## v1.0.0 · 24/12/2026 — Treinador CFOP
 
 O CubeLab reúne as quatro etapas do CFOP em um simulador 3D offline para celular e computador.

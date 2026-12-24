@@ -1,4 +1,10 @@
-# CubeLab · v1.0.0
+<img src="android/CubeLab-Logo.png" width="128" alt="Cubo 3×3 e fórmulas do motor">
+
+# CubeLab · Treinador CFOP
+
+**Web estável · v1.0.0** &nbsp; | &nbsp; [Prévia para Android e notebook](https://github.com/matheusgdo/CubeLab/releases/tag/v1.0.1-preview.2) · [Instalação e backup](android/README.md)
+
+A versão web na raiz permanece estável. A prévia Android inclui tela cheia e transferência manual de progresso por JSON com o HTML da prévia para notebook. As contas online estão em planejamento.
 
 Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 82 soluções de F2L, 57 casos de Full OLL e 21 de Full PLL. Também há lições em duas etapas para OLL e PLL. O simulador funciona offline em um único arquivo HTML.
 
