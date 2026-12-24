@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.7.0 · Reconhecimento</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.8.0 · Cubo físico</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -84,6 +84,21 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 .recognizing #hint{height:36px;margin:0 0 4px}
 }
 @media(max-height:680px) and (orientation:portrait){.recognizing #hint{display:none}.recognizing section{margin-top:0}}
+#setupP,#timerP,#readyP,#sequenceP,.physical :is(#algLine,#practiceLine,#note,#repeat),.timingP :is(#setupP,#strip,.transport,#progress),.quickP :is(#progress,#strip,.transport),.runningP #leave,#timerP [hidden]{display:none}
+.physical:not(.timingP) #setupP,.physical:not(.timingP) #readyP,.quickP #sequenceP,.timingP #timerP{display:block}
+#physicalF,#player :is(.goldP,#readyP){background:#ffda99;color:#251706}
+#selectP{width:100%;background:#29262a}
+#setupP b{color:var(--gold);margin-right:auto;font-size:14px}
+#setupP p,#timerP p{margin:6px 0;line-height:1.4}
+#sequenceP{font:600 clamp(18px,5vw,24px)/1.45 monospace;padding:10px 0;color:#ffdfae;user-select:text}
+#timerP{text-align:center}
+#timeP{font-size:clamp(40px,12vw,64px);font-variant-numeric:tabular-nums;letter-spacing:-2px}
+#timerP button{flex:1}
+#timerP #padP{width:100%;height:72px;margin:6px 0 10px;font-size:16px;color:var(--gold);background:#392e20;border:1px solid #efc88873;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#timerP #padP.armedP{background:#94efbd;color:#10281a}
+.runningP #timerP #padP{background:#472825;color:#ffc6ba}
+#tipP:empty{display:none}
+@media(max-width:480px){.recTools{display:grid;grid-template-columns:1fr 1fr;gap:5px}.recTools #physicalF{grid-column:1/-1;grid-row:1}.recTools button{height:36px;padding:0 4px}}
 </style>
 <main id="stage"><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
 <header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="exitR">Sair</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
@@ -93,7 +108,23 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button><button id="helpR">Dica</button><button id="nextR">Pular</button></footer>
 <aside id="player" hidden aria-label="Executor de algoritmos">
 <div class="line"><strong id="headingF">Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
-<div class="line"><input type="text" id="alg" aria-label="Sequência de movimentos" value="R U R' U'" placeholder="R U R' U'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="800"><button id="invert" title="Inverter sequência">Inverter</button></div>
+<div id="setupP">
+<div class="line"><b>Preparação</b><button id="modeP">Rápida</button></div>
+<div id="sequenceP"></div>
+<p>Comece com as duas primeiras camadas resolvidas. Branco embaixo, verde à frente. As cores do topo podem variar.</p>
+</div>
+<div id="timerP">
+<div id="timeP">0,00 s</div>
+<p id="tipP"></p>
+<div id="clockP">
+<button id="padP">Segure e solte para iniciar</button>
+<div class="line"><button id="backP">Preparação</button><button id="hintP">Dica</button></div>
+</div>
+<div id="gradeP" hidden><p>O par, a cruz e os outros pares ficaram resolvidos?</p>
+<div class="line"><button id="noP">Errei</button><button class="goldP" id="yesP">Acertei</button></div></div>
+<div id="resultP" hidden><p id="scoreP"></p><div class="line"><button id="statsP">Histórico</button><button id="retryP">Repetir</button><button id="anotherP" class="goldP">Próximo</button></div></div>
+</div>
+<div class="line" id="algLine"><input type="text" id="alg" aria-label="Sequência de movimentos" value="R U R' U'" placeholder="R U R' U'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="800"><button id="invert" title="Inverter sequência">Inverter</button></div>
 <div id="studyF" hidden><p id="tipF"></p><div class="line"><button id="focusF">Foco</button><button id="centerF">Vista inicial</button><select id="statusF" aria-label="Seu progresso"><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div>
 <div id="strip" aria-label="Passos da sequência"></div>
 <div class="line transport">
@@ -104,17 +135,17 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <button id="repeat" data-i="repeat" title="Repetir" aria-pressed="false" aria-label="Repetir"></button>
 <select id="rate" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
 </div>
-<div class="line"><button id="origin" aria-pressed="false">Usar caso inverso</button><button id="practice">Treinar caso</button></div>
+<button id="readyP">Conferir e cronometrar</button><div class="line" id="practiceLine"><button id="origin" aria-pressed="false">Usar caso inverso</button><button id="practice">Treinar caso</button></div>
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
-<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
+<dialog id="library" aria-label="Biblioteca F2L"><div id="libTop"><button id="closeF" class="square" data-i="close" aria-label="Fechar"></button><h2>Biblioteca F2L</h2><span id="summaryF"></span><p>Branco embaixo · Verde à frente · Vermelho à direita<br>Escolha um caso para estudar o par da frente à direita.</p><div class="line recTools"><button id="physicalF">Cubo físico</button><button id="startR">Reconhecimento</button><button id="statsR">Estatísticas</button></div><div class="line"><select id="groupF" aria-label="Grupo"><option value="">Todos os grupos</option><option value="0">Inserções básicas</option><option value="1">Branco de lado</option><option value="2">Branco para cima</option><option value="3">Aresta no encaixe</option><option value="4">Canto no encaixe</option><option value="5">Ambos no encaixe</option></select><select id="levelF" aria-label="Progresso"><option value="">Todos os níveis</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></div></div><div id="gridF"></div></dialog>
 <dialog id="reportR" aria-label="Estatísticas de reconhecimento">
 <button class="square" id="closeR" aria-label="Fechar estatísticas" data-i="close"></button>
-<h2>Estatísticas</h2><p>Reconhecimento · Neste dispositivo</p>
+<h2>Estatísticas</h2><p id="summaryP">Reconhecimento · Neste dispositivo</p>
 <div class="line"><select id="caseR" aria-label="Caso"></select><select id="kindR" aria-label="Ajuda"><option value="">Todas as tentativas</option><option value="0">Sem dica</option><option value="1">Com dica</option></select></div>
 <div id="metricsR"></div><div id="trendR"></div>
-<p>¹ Tempo médio até concluir o primeiro giro. Os tempos consideram apenas casos resolvidos. O desvio padrão usa todas as resoluções do filtro.</p>
+<p id="explainP">¹ Tempo médio até concluir o primeiro giro. Os tempos consideram apenas casos resolvidos. O desvio padrão usa todas as resoluções do filtro.</p>
 <h3>Histórico</h3><div id="historyR"></div><button id="moreR">Mostrar mais</button>
 </dialog>
 <script>
@@ -233,7 +264,7 @@ function draw(ctx=liveContext){
  if(!s&&(!active||view===3||i!==active.i||(moving===matchesLayer(active,b.p[i]+sign))))continue
  let n=mul(axes[i],sign),center=add(pos,mul(basis[i],sign*.5)),u=basis[(i+1)%3],v=basis[(i+2)%3]
  let color=s?.color
- const f2l=mini||study!==null||training!==null
+ const f2l=physical||mini||study!==null||training!==null
  if(f2l&&s)color=[0,1,4,5,3,2][color]
  if(view===1&&!b.pair&&!(f2l&&b.stick.length===1)||view===2&&!b.structure)color=6
  faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
@@ -569,7 +600,8 @@ function studyUI(on){
  $('alg').value=casesF[study][1]
 }
 function restoreStart(){
- if(prepared){init();setupF().forEach(turn)}
+ if(physical)init()
+ else if(prepared){init();setupF().forEach(turn)}
  else pieces=structuredClone(session.pieces)
  cursor=0;active=anim=null
 }
@@ -687,7 +719,7 @@ function leavePlayer(practice){
  if(fromLibrary&&!practice)showF()
 }
 $('openAlg').onclick=openPlayer
-$('leave').onclick=()=>leavePlayer(false)
+$('leave').onclick=()=>physical?closePhysical():leavePlayer(false)
 $('practice').onclick=()=>{
  if(!session||!program.length)return
  if(!moves.length||done){leavePlayer(true);return}
@@ -713,7 +745,7 @@ $('prev').onclick=()=>singleStep(-1)
 $('next').onclick=()=>singleStep(1)
 $('repeat').onclick=()=>{looping=!looping;refreshPlayer()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)playPause()})
-document.addEventListener('keydown',e=>{if(session&&!modal.open&&e.key==='Escape'&&idle())leavePlayer(false)})
+document.addEventListener('keydown',e=>{if(session&&!modal.open&&!$('reportR').open&&e.key==='Escape'&&idle()&&physical?.phase!=='running')$('leave').onclick()})
 
 // Reconhecimento. A sessão de treino anterior fica suspensa até a saída.
 let rec=null,attempts=[],storageOK=true
@@ -818,11 +850,11 @@ $('startR').onclick=()=>{
 }
 function showStats(){
  const selected=$('caseR').value,kind=$('kindR').value
- const rows=attempts.filter(a=>(selected===''||a.i===+selected)&&(kind===''||Boolean(a.help)===Boolean(+kind)))
+ const rows=(physicalReport?physicalRows:attempts).filter(a=>(selected===''||a.i===+selected)&&(kind===''||Boolean(a.help)===Boolean(+kind)))
  const ok=rows.filter(a=>!a.skip),times=ok.map(a=>a.ms),m=metrics(times)
  const first=metrics(ok.filter(a=>a.first!=null).map(a=>a.first))
  const cell=(caption,value)=>'<div><small>'+caption+'</small><b>'+value+'</b></div>'
- $('metricsR').innerHTML=cell('Resolvidos',ok.length+' / '+rows.length)+cell('Com ajuda',ok.filter(a=>a.help).length)+cell('Primeiro giro¹',seconds(first.mean))+cell('Média',seconds(m.mean))+cell('Mediana',seconds(m.median))+cell('Desvio padrão',seconds(m.sd))
+ $('metricsR').innerHTML=cell('Resolvidos',ok.length+' / '+rows.length)+cell('Com ajuda',ok.filter(a=>a.help).length)+(physicalReport?cell('Erros',rows.length-ok.length):cell('Primeiro giro¹',seconds(first.mean)))+cell('Média',seconds(m.mean))+cell('Mediana',seconds(m.median))+cell('Desvio padrão',seconds(m.sd))
  const last=times.slice(-12),peak=Math.max(1,...last)
  $('trendR').innerHTML=last.length?'<p>Últimas resoluções · da mais antiga à mais recente</p><div class="barsR">'+last.map(t=>'<i title="'+seconds(t)+'" style="height:'+Math.max(3,100*t/peak)+'%"></i>').join('')+'</div><p>'+seconds(last[0])+' → '+seconds(last.at(-1))+' · Melhor tempo '+seconds(m.best)+'</p>':'<p>Nenhuma resolução neste filtro.</p>'
  const history=$('historyR')
@@ -832,19 +864,173 @@ function showStats(){
   const recent=rows.slice(Math.max(0,rows.length-offset-30),rows.length-offset).reverse()
   for(const a of recent){
    const row=document.createElement('div')
-   row.innerHTML='<div>Par '+numF(a.i)+'<small>'+new Date(a.date).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})+'</small></div><div>'+(a.skip?'Pulado':seconds(a.ms))+'<small>'+(a.help?'Com dica':'Sem dica')+' · '+a.count+' giros</small></div>'
+   row.innerHTML='<div>Par '+numF(a.i)+'<small>'+new Date(a.date).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})+'</small></div><div>'+(a.skip?(physicalReport?'Erro · '+seconds(a.ms):'Pulado'):seconds(a.ms))+'<small>'+(a.help?'Com dica':'Sem dica')+(physicalReport?'':' · '+a.count+' giros')+'</small></div>'
    history.append(row)
   }
   offset+=recent.length;$('moreR').hidden=offset>=rows.length
  }
  more();$('moreR').onclick=more
 }
-$('statsR').onclick=()=>{
+function openReport(){
  $('caseR').innerHTML='<option value="">Todos os casos</option>'+nCases.map(i=>'<option value="'+i+'">Par '+numF(i)+'</option>').join('')
  $('kindR').value='';showStats();$('reportR').showModal()
 }
 $('kindR').onchange=$('caseR').onchange=showStats
 $('closeR').onclick=()=>$('reportR').close()
+
+// Cubo físico: o simulador mostra a preparação. A confirmação é manual.
+let physical=null,physicalRows=[],physicalReport=false
+const physicalKey='cubelab.physical.1'
+try{
+ physicalRows=JSON.parse(localStorage.getItem(physicalKey)||'[]').filter(a=>a&&nCases.includes(a.i)&&Number.isFinite(a.ms)&&a.ms>=0&&Number.isFinite(a.date))
+}catch{physicalRows=[]}
+$('physicalF').onclick=()=>{
+ panel('Cubo físico','<p>Comece com as duas primeiras camadas resolvidas. Mantenha o branco embaixo e o verde à frente.</p>'+
+ '<select id="selectP" aria-label="Caso físico"><option value="">Sortear entre os 41 casos</option>'+nCases.map(i=>'<option value="'+i+'">Par '+numF(i)+' · '+groupsF[casesF[i][0]]+'</option>').join('')+'</select>'+
+ '<button class="option active" id="guidedP">Assistida<span>Veja a preparação giro por giro.</span></button><button class="option" id="fastP">Rápida<span>Leia a sequência e confira o resultado.</span></button><button class="option" id="pastP">Histórico físico<span>'+physicalRows.length+' tentativas neste dispositivo</span></button>')
+ $('pastP').onclick=()=>{modal.close();reportP(true)}
+ for(const id of ['guidedP','fastP'])$(id).onclick=()=>{
+  const value=$('selectP').value
+  modal.close();closeF()
+  openPhysical(value===''?chooseRec(nCases,null):+value,id==='fastP')
+ }
+}
+function openPhysical(i,fast){
+ physical={fast,oldRate:$('rate').value,oldLock:lock}
+ lock=0
+ $('stage').classList.add('physical')
+ openPlayer()
+ $('rate').value='.5'
+ prepareP(i,fast)
+}
+function prepareP(i,fast){
+ stopPlayer();active=anim=null;looping=false;view=0;orient()
+ Object.assign(physical,{i,fast,help:0,phase:'setup'})
+ $('stage').classList.remove('timingP')
+ $('stage').classList.toggle('quickP',fast)
+ $('headingF').textContent='Cubo físico · '+numF(i)
+ $('modeP').textContent=fast?'Assistida':'Rápida'
+ $('alg').value=inverse(parseAlg(casesF[i][1])).map(labelMove).join(' ')
+ $('sequenceP').textContent=$('alg').value
+ loadProgram()
+ if(fast){program.forEach(turn);cursor=program.length;refreshPlayer()}
+ $('player').scrollTop=0;resize()
+}
+function closePhysical(){
+ const p=physical
+ cancelHoldP();stopClockP()
+ $('stage').classList.remove('physical','quickP','timingP')
+ $('rate').value=p.oldRate;lock=p.oldLock
+ $('alg').value=session.input
+ physical=null;studyUI(false);leavePlayer(false);showF()
+}
+$('modeP').onclick=()=>prepareP(physical.i,!physical.fast)
+$('readyP').onclick=()=>{
+ stopPlayer();active=anim=null;init();program.forEach(turn);cursor=program.length
+ orient();$('stage').classList.add('timingP')
+ physical.phase='ready'
+ $('headingF').textContent='Par '+numF(physical.i)+' · Físico'
+ $('timeP').textContent='0,00 s'
+ $('tipP').textContent=''
+ $('clockP').hidden=false;$('gradeP').hidden=$('resultP').hidden=true
+ $('backP').hidden=false;$('hintP').hidden=false
+ $('padP').textContent='Segure e solte para iniciar'
+ $('player').scrollTop=0;resize()
+}
+$('backP').onclick=()=>prepareP(physical.i,physical.fast)
+$('hintP').onclick=()=>{
+ physical.help=1
+ $('tipP').textContent=tipsF[casesF[physical.i][0]]
+ $('hintP').hidden=true
+}
+function holdP(id){
+ if(physical?.phase!=='ready')return
+ const p=physical
+ p.phase='holding';p.pointer=id
+ $('padP').textContent='Continue segurando…'
+ p.hold=setTimeout(()=>{
+  if(physical!==p||p.phase!=='holding')return
+  p.phase='armed';$('padP').classList.add('armedP');$('padP').textContent='Solte para iniciar'
+  if(vibrate)navigator.vibrate?.(12)
+ },350)
+}
+function cancelHoldP(){
+ if(!physical)return
+ clearTimeout(physical.hold);$('padP').classList.remove('armedP')
+ if(['armed','holding'].includes(physical.phase)){
+  physical.phase='ready';$('padP').textContent='Segure e solte para iniciar'
+ }
+}
+function releaseP(id){
+ if(!physical||physical.pointer!==id)return
+ if(physical.phase!=='armed'){cancelHoldP();return}
+ cancelHoldP()
+ physical.phase='running';physical.start=performance.now()
+ $('backP').hidden=true;$('padP').textContent='Toque para parar'
+ $('stage').classList.add('runningP')
+ physical.interval=setInterval(()=>{$('timeP').textContent=seconds(performance.now()-physical.start)},32)
+}
+function stopClockP(){
+ clearInterval(physical.interval)
+ $('stage').classList.remove('runningP')
+}
+function stopP(){
+ if(physical?.phase!=='running')return
+ const p=physical
+ p.ms=Math.round(performance.now()-p.start);p.phase='grade'
+ stopClockP()
+ $('timeP').textContent=seconds(p.ms)
+ $('clockP').hidden=true;$('gradeP').hidden=false
+ $('tipP').textContent='Solução sugerida · '+casesF[p.i][1]
+ resize()
+}
+const padP=$('padP')
+padP.oncontextmenu=e=>e.preventDefault()
+padP.onpointerdown=e=>{
+ if(e.button!==0||physical.phase!=='ready')return
+ e.preventDefault();padP.setPointerCapture(e.pointerId);holdP(e.pointerId)
+}
+padP.onpointerup=e=>releaseP(e.pointerId)
+padP.onpointercancel=padP.onlostpointercapture=e=>{if(physical?.pointer===e.pointerId)cancelHoldP()}
+document.addEventListener('pointerdown',e=>{
+ if(physical?.phase!=='running'||$('hintP').contains(e.target))return
+ e.preventDefault();e.stopImmediatePropagation()
+ stopP()
+},true)
+document.addEventListener('keydown',e=>{
+ if(!physical||e.code!=='Space'||e.repeat||!['ready','running'].includes(physical.phase))return
+ e.preventDefault()
+ if(physical.phase==='running')stopP()
+ else holdP('key')
+})
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&physical?.pointer==='key'){e.preventDefault();releaseP('key')}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHoldP()})
+function gradeP(ok){
+ if(physical?.phase!=='grade')return
+ const p=physical
+ p.phase='result'
+ const prior=metrics(physicalRows.filter(a=>a.i===p.i&&!a.skip&&a.help===p.help).map(a=>a.ms)).best
+ physicalRows.push({i:p.i,ms:p.ms,help:p.help,date:Date.now(),skip:!ok})
+ let note=!ok?'Erro registrado. Restaure as duas primeiras camadas antes de preparar outro caso.':prior==null?'Primeiro acerto nesta categoria.':p.ms<prior?'Novo recorde! Anterior · '+seconds(prior):'Recorde do par · '+seconds(prior)
+ try{localStorage.setItem(physicalKey,JSON.stringify(physicalRows))}catch{note+=' Sem espaço para salvar o histórico local.'}
+ $('scoreP').textContent=note
+ $('headingF').textContent='Par '+numF(p.i)+(ok?' · Acerto':' · Erro')+(p.help?' com dica':' sem dica')
+ $('gradeP').hidden=true;$('resultP').hidden=false
+ resize()
+}
+$('yesP').onclick=()=>gradeP(true)
+$('noP').onclick=()=>gradeP(false)
+$('retryP').onclick=()=>prepareP(physical.i,physical.fast)
+$('anotherP').onclick=()=>prepareP(chooseRec(nCases,physical.i),physical.fast)
+$('statsP').onclick=()=>reportP(true)
+$('statsR').onclick=()=>reportP(false)
+function reportP(isPhysical){
+ physicalReport=isPhysical
+ $('reportR').setAttribute('aria-label',isPhysical?'Estatísticas físicas':'Estatísticas de reconhecimento')
+ $('summaryP').textContent=(isPhysical?'Cubo físico':'Reconhecimento')+' · Neste dispositivo'
+ $('explainP').textContent=isPhysical?'Apenas acertos confirmados entram nos tempos. O recorde do treino compara o mesmo par com o mesmo uso de dica.':'¹ Tempo médio até concluir o primeiro giro. Os tempos consideram apenas casos resolvidos. O desvio padrão usa todas as resoluções do filtro.'
+ openReport()
+}
 
 orient();init();resize();update();window.onresize=resize
 </script></html>

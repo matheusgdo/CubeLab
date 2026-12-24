@@ -231,3 +231,41 @@ exitRec();assert.equal(pieces,oldPieces);assert.equal(rec,null)
 console.log('OK: recognition, 41 cases, clock, hints, skip, repeat, review, stats, local history, restore')
 `)
 }
+// v0.8 · Preparação, cronômetro e histórico manual.
+{
+let clock=0,arm,cache={}
+const performance={now:()=>clock},setTimeout=(f,ms)=>{assert.equal(ms,350);arm=f;return 1},clearTimeout=()=>{arm=null}
+const localStorage={getItem:k=>cache[k],setItem:(k,v)=>cache[k]=v}
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+draw=resize=showF=()=>{};vibrate=false;orient();init()
+const cl={add(){},remove(){},toggle(){}}
+$('stage').classList=padP.classList=cl
+$('alg').value="U R";$('rate').value=1
+finish(parseAlg("D")[0],false)
+const old=JSON.stringify(pieces)
+openPhysical(0,false)
+for(const i of nCases){
+ prepareP(i,false);assert(solved());program.forEach(turn)
+ const expected=JSON.stringify(pieces)
+ prepareP(i,true);assert.equal(JSON.stringify(pieces),expected);assert(!bottomSolved())
+ parseAlg(casesF[i][1]).forEach(turn);assert(solved())
+ init();parseAlg("U R U R' U R U2 R'").forEach(turn);assert(bottomSolved())
+ program.forEach(turn);assert(!bottomSolved())
+ parseAlg(casesF[i][1]).forEach(turn);assert(bottomSolved())
+}
+$('readyP').onclick();assert(!bottomSolved())
+holdP(3);releaseP(3);assert.equal(physical.phase,'ready')
+holdP(5);arm();releaseP(5);clock=8143;stopP()
+assert.equal(physical.ms,8143);gradeP(true);gradeP(false)
+assert.equal(physicalRows.length,1)
+$('retryP').onclick();assert.equal(physical.i,40)
+$('readyP').onclick();$('hintP').onclick();holdP(6);arm();releaseP(6)
+clock+=5000;stopP();gradeP(false)
+assert.equal(physicalRows[1].help,1);assert(physicalRows[1].skip)
+assert.equal(JSON.parse(cache[physicalKey]).length,2)
+assert.equal(attempts.length,0)
+$('anotherP').onclick();assert.notEqual(physical.i,40)
+closePhysical();assert.equal(JSON.stringify(pieces),old);assert.equal($('alg').value,'U R')
+console.log('OK: physical mode, 41 setups, different top layer, hold, time, manual results, separate storage, restore')
+`)
+}
