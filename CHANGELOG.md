@@ -2,6 +2,17 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v1.0.0 · 24/12/2026 — Treinador CFOP
+
+O CubeLab reúne as quatro etapas do CFOP em um simulador 3D offline para celular e computador.
+
+- **Cruz** — planeje durante a inspeção, resolva desafios de um a oito movimentos e compare sua sequência com uma solução ótima.
+- **F2L** — estude 41 casos com duas soluções por caso e pratique no simulador ou com o cubo físico.
+- **OLL** — aprenda em duas etapas ou explore os 57 casos. Compare padrões no Duelo visual e reveja os erros.
+- **PLL** — treine em duas etapas ou escolha um dos 21 casos da biblioteca completa.
+
+A versão 1.0 consolida o aplicativo validado na v0.14.0 e reorganiza o guia de uso. O progresso fica no navegador. Guarde o arquivo anterior ao atualizar, pois o navegador pode separar os dados de cada arquivo local.
+
 ## v0.14.0 · 24/12/2026 — Full PLL
 
 - Resolva a última camada em uma etapa com 21 casos de PLL em cinco grupos. Os diagramas mostram as quatro laterais e as dicas indicam pares e trios de cores.

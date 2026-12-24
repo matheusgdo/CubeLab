@@ -1,8 +1,8 @@
-# CubeLab · v0.14.0
+# CubeLab · v1.0.0
 
 Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 82 soluções de F2L, 57 casos de Full OLL e 21 de Full PLL. Também há lições em duas etapas para OLL e PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a versão estável v0.14.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.14.0/CubeLab-v0.14.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar a versão estável v1.0.0](https://github.com/matheusgdo/CubeLab/releases/download/v1.0.0/CubeLab-v1.0.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
 
 | Etapa | O que praticar |
 | --- | --- |

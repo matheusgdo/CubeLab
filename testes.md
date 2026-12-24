@@ -2,7 +2,7 @@
 
 Execute `node test.cjs` na raiz do repositório. O teste lê o script do HTML e simula elementos da página, eventos e quadros de animação. Uma asserção com falha interrompe o processo. Para conferir o resultado de uma versão anterior sem mudar a pasta atual, use uma segunda árvore de trabalho.
 
-## Distribuição v0.14.0
+## Distribuição v1.0.0
 
 O autor confirmou o funcionamento da prévia v0.14.0-beta.1 no Galaxy A16 5G após o roteiro de T, Aa, Ga e Na. O HTML desta distribuição preserva o código testado, com alteração apenas do número da versão no título. A suíte foi executada com Node.js 24.24.0 após a extração do ZIP.
 
