@@ -24,21 +24,31 @@ Para um toque na face, o app compara a direção do arraste com as duas direçõ
 
 `rotate()` aplica a fórmula de Rodrigues para um eixo unitário $n$, um vetor $v$ e um ângulo $θ$.
 
-$$
-v' = v\cos θ + (n \times v)\sin θ + n(n \cdot v)(1-\cos θ)
-$$
+```math
+v' = v\cos\theta + (n \times v)\sin\theta + n(n \cdot v)(1-\cos\theta)
+```
 
 Para o movimento anterior, a matriz de rotação em torno de X transforma o canto da frente, superior e direito no canto de trás, superior e direito.
 
-$$
+```math
 R_x(-90^\circ)
-\begin{bmatrix}1\\1\\1\end{bmatrix}
+\begin{bmatrix}
+1 \\ 1 \\ 1
+\end{bmatrix}
 =
-\begin{bmatrix}1&0&0\\0&0&1\\0&-1&0\end{bmatrix}
-\begin{bmatrix}1\\1\\1\end{bmatrix}
+\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 0 & 1 \\
+0 & -1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+1 \\ 1 \\ 1
+\end{bmatrix}
 =
-\begin{bmatrix}1\\1\\-1\end{bmatrix}
-$$
+\begin{bmatrix}
+1 \\ 1 \\ -1
+\end{bmatrix}
+```
 
 Durante o arraste, o ângulo pode variar continuamente. Ao confirmar o giro, `turn()` aplica 90° ou −90° à posição e às normais dos adesivos. Arredondar os resultados para a grade inteira evita acumular resíduos numéricos.
 
@@ -61,15 +71,16 @@ O vetor $e_x=(1,0,0)^T$ satisfaz $Ae_x=e_x$. Ele é um autovetor de autovalor 1.
 
 Para conferir com a convenção $A-\lambda I$, expanda o determinante pela primeira linha.
 
-$
+```math
 \det(A-\lambda I)=
 \begin{vmatrix}
-1-\lambda&0&0\\
-0&-\lambda&1\\
-0&-1&-\lambda
+1-\lambda & 0 & 0 \\
+0 & -\lambda & 1 \\
+0 & -1 & -\lambda
 \end{vmatrix}
-=(1-\lambda)(\lambda^2+1).
-$
+=
+(1-\lambda)(\lambda^2+1)
+```
 
 O único autovalor real é 1. No plano YZ, a rotação de 90° não mantém nenhum vetor não nulo paralelo à direção inicial. Por isso, essa matriz não é diagonalizável sobre os reais. Outra propriedade útil é $A^{-1}=A^T$, pois as colunas formam uma base ortonormal. O movimento `R'` desfaz `R`.
 
