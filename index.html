@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.11.0 · Cosmos</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.12.0 · Cosmos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -212,7 +212,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){#brandD{font-size:18px;gap:4px}#brandD svg{width:21px}}
 @media(max-width:365px){#dash #freeD svg,#dash #resumeD i,#brandD svg{display:none}#dash .actionsD button{font-size:13px;padding:0 4px}}
-#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
+#dash #crossD,#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
 #ollD small,#pllD small{font-weight:400;color:#c9b9ee}
 
 #ollLibrary{width:min(790px,97vw);max-height:94dvh;overscroll-behavior:contain;padding:0;background:radial-gradient(ellipse at top left,#292038,#101016 60%)}
@@ -280,6 +280,44 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
  #guideToggle{height:32px;width:100%}
  #stage nav:has(#guideDock:not([hidden])){top:19%;gap:6px}
 }
+#dash #crossD{background:#262014;border-color:#fbd49442;color:#ffda94}
+#crossD small{color:#ecd2a6;font-weight:400}
+#crossStart{background:var(--gold);color:#201708;width:100%}
+#crossColor,#crossDepth{font:inherit;padding:8px;border:1px solid #ffffff30;border-radius:12px;background:#29282f;color:#fff}
+#crossPreview{color:#ffd48b}
+.crossMode #answerR{gap:11px;flex-wrap:wrap;padding:7px 10px;background:#14161c;border-color:#ffffff20;width:min(94%,420px);font-size:14px}
+.edgeMark{border-top:3px solid var(--edge);color:#edeef4;font-size:12px;padding-top:5px}
+.crossMode #hint{font-size:13px}
+@media(max-width:380px){.crossMode #answerR{gap:6px;padding:6px 4px}.edgeMark{font-size:11px}}
+@media(orientation:landscape) and (max-height:520px){.crossMode #answerR{width:44%;gap:5px}.crossMode .edgeMark{font-size:10px}}
+@media(orientation:landscape) and (max-height:520px){#stage.crossMode #area{height:auto;flex:1;width:100%}#stage.crossMode #answerR{position:static;min-height:39px;margin:0 0 6px}}
+#modal:has(#xFilters){width:min(450px,96vw);padding:18px;background:radial-gradient(ellipse at top left,#2b221b,#121217 46%)}
+#xFilters,#xSummary,#xRows article>div{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#xFilters select{width:49%;padding:10px 5px;background:#28252b;color:#ffdda0;border:1px solid #ffffff20;border-radius:11px;font:14px system-ui}
+#xSummary{margin-top:15px;align-items:start;text-align:center;font-size:12px;color:#d4cfd0}
+#xSummary div{flex:1}
+#xSummary b{display:block;color:#ffda99;font-size:23px}
+#xProgress,#xRows small{font:12px/1.4 system-ui;color:#bcb8bd;letter-spacing:normal}
+#xRows article{background:#ffffff07;border:1px solid #ffffff16;padding:13px;border-radius:16px;margin-bottom:10px}
+#xRows article p{margin:5px 0 8px;font-size:13px}
+#xRows summary{font-size:14px;color:#f8d097;cursor:pointer}
+#xRows small,#xRows code{display:block}
+#xRows details small{margin:10px 0 3px}
+#xRows code{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#xRows button,#xMore{width:100%;height:39px;margin-top:12px;background:#333139;border-radius:12px;font-size:14px}
+#xMore[hidden]{display:none}
+#stage.crossMode header #planX:not([hidden]){display:flex;width:auto;padding:0 16px;border-radius:24px;color:var(--gold)}
+#planX[hidden]{display:none}
+#stage #timer.inspect{font-size:clamp(21px,6.5vw,36px);letter-spacing:-.6px;line-height:1.55;color:#9ee1cb}
+#stage #timer.late{color:var(--gold)}
+#inspectClock,#draftX{padding:11px 8px;border-radius:13px;text-align:center;font:600 16px system-ui;background:#22242a;color:#9ee1cb;font-variant-numeric:tabular-nums}
+#draftX{font:600 15px monospace;color:var(--gold);background:#302719}
+#keysX{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0}
+#keysX button{font:600 16px monospace;padding:0;height:42px;border-radius:12px}
+#saveX{background:var(--gold);color:#241705}
+#inspectLimit{font:inherit;background:#29282f;color:white;padding:8px;border-radius:12px;border:1px solid #ffffff30}
+#xRows .inspectNote{color:#a7ddcc;margin:5px 0}
+@media(orientation:landscape) and (max-height:520px){#stage #timer.inspect{font-size:18px}}
 </style>
 <div id="dash" hidden>
 <div class="topD"><div class="wrapD">
@@ -307,6 +345,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <button id="recognizeD" style="--ink:#91bfff"><div><i data-i="scan"></i>Reconhecimento<span data-i="chev"></span></div><p></p><div class="trackD"><i></i></div></button>
 <button id="physicalD" style="--ink:#79d9bb"><div><i data-i="box"></i>Cubo físico<span data-i="chev"></span></div><p></p><div class="trackD"><i></i></div></button>
 </div>
+<button id="crossD"><span>Cruz inicial</span><small>Planejar e resolver ›</small></button>
 <button id="ollD"><span>Orientação · OLL</span><small id="ollLabel">10 lições ›</small></button>
 <button id="pllD"><span>Permutação · PLL</span><small id="pllLabel">6 lições ›</small></button>
 <div class="headD lowerD"><h2 id="reviewTitle"></h2><button id="allD">Ver todos <i data-i="arrow"></i></button></div>
@@ -314,7 +353,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 </div>
 </div>
 <main id="stage"><canvas id="sky"></canvas><canvas id="cube" tabindex="-1" aria-label="Cubo 3D interativo"></canvas>
-<header><button class="brand" id="brandD" aria-label="Voltar ao início"><i data-i="logo"></i>CubeLab</button><button id="exitR">Sair</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
+<header><button class="brand" id="brandD" aria-label="Voltar ao início"><i data-i="logo"></i>CubeLab</button><button id="exitR">Sair</button><button id="planX" hidden>Meu plano</button><button id="openF">F2L</button><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
 <section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
 <div id="area"></div><div hidden id="answerR" aria-live="polite"></div><div id="pllGuide" hidden><div aria-live="polite"><div id="guideInfo"></div><div id="guideMoves"></div></div><button id="guideToggle" aria-pressed="true">Ocultar</button></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
 <nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button><button class="square" id="guideDock" hidden aria-label="Mostrar guia de movimentos" aria-controls="pllGuide" title="Mostrar guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5a10 10 0 0 1 9 1v14a10 10 0 0 0-9-1zM21 5a10 10 0 0 0-9 1v14a10 10 0 0 1 9-1z"/></svg></button></nav>
@@ -551,7 +590,8 @@ function draw(ctx=liveContext){
  let color=s?.color
  const f2l=physical||mini||study!==null||training!==null
  if(s)color=palette[color]
- if(view===1&&!b.pair&&!(f2l&&b.stick.length===1)||view===2&&!b.structure)color=6
+ if(rec?.cross&&view===1){if(b.stick.length!==1&&!(b.stick.length===2&&b.stick.some(s=>s.color===3)))color=6}
+ else if(view===1&&!b.pair&&!(f2l&&b.stick.length===1)||view===2&&!b.structure)color=6
  faces.push({o:add(C,screen(center)),u:screen(u),v:screen(v),depth:center[2],color,b,n,back,sticker:!!s})
  }
  if(fixed&&!moving)fixed.set(b,faces.slice(first))
@@ -580,12 +620,13 @@ function draw(ctx=liveContext){
 }
 let lastMode='',lastSeconds=''
 function stamp(){
+ if(inspecting()){inspectStamp();return}
  let t=Math.floor((elapsed+(started===null?0:performance.now()-started))/10),pad=n=>String(n).padStart(2,'0')
  const seconds=pad(Math.floor(t/6000))+':'+pad(Math.floor(t/100)%60),timer=$('timer')
  if(lastSeconds!==seconds){timer.innerHTML=seconds+'<span>.'+pad(t%100)+'</span>';lastSeconds=seconds}
  else if(timer.lastElementChild)timer.lastElementChild.textContent='.'+pad(t%100)
 }
-setInterval(()=>{if(started!==null)stamp()},32)
+setInterval(()=>{if(started!==null||inspecting())stamp()},32)
 const modes=['Todas as cores','Foco','Estrutural','Transparente'],locks=['Livre','Orientação fixa','Bloqueado']
 // Referencial fixo da câmera inicial. Cada camada tem um sentido horário próprio.
 const layers=['LMR','DEU','BSF']
@@ -628,6 +669,7 @@ function finish(m,undo){
  turn(m)
  if(undo)moves.pop()
  else moves.push(m)
+ if(rec?.cross){finishCross();if(vibrate)navigator.vibrate?.(9);return}
  if(done){elapsed=0;started=null}
  done=moves.length>0&&(ollTraining?.pll?(ollTraining.corners?cornersAligned():solved()):ollTraining?.edge?bottomSolved()&&edgeCount()===4:ollTraining?ollSolved():training===null?solved():bottomSolved())
  if(done&&!rec&&(base.length||training!==null||moves.length>=4))logDay()
@@ -700,7 +742,7 @@ canvas.onpointerdown=e=>{
 canvas.onpointermove=e=>{
  if(!points.has(e.pointerId))return
  let g=gesture,p=[e.clientX,e.clientY];points.set(e.pointerId,p)
- if(!g)return
+ if(!g||g.blocked)return
  if(g.pair){
  let q=pair();zoom=clamp(g.zoom*q.d/g.pair.d,.55,1.55)
  camera=g.camera.map(v=>rotate(v,axes[2],g.pair.angle-q.angle));draw();return
@@ -719,6 +761,7 @@ canvas.onpointermove=e=>{
  return {dir:mul(dir,axis[i]),i,l:b.p[i],score:Math.abs(dot(dir,delta))}
  })
  let best=options.sort((a,b)=>b.score-a.score)[0]
+ if(rec?.cross&&best.l===0){g.blocked=true;$('hint').textContent='Use uma face externa. A fatia central está bloqueada.';return}
  active={...best,angle:0,touch:g.touch,target:0,last:performance.now()-16}
  }
  active.target=clamp(dot(active.dir,delta)*sensitivity/(S*zoom*1.25),-pi/2,pi/2)
@@ -734,7 +777,9 @@ function release(e){
  let dt=performance.now()-g.start
  if(active){
  let angle=active.touch?active.target:active.angle,r=Math.abs(angle)
- snap(e.type!=='pointercancel'&&(r>=pi/4||r>.28&&dt<190)?Math.sign(angle):0)
+ const accepted=e.type!=='pointercancel'&&(r>=pi/4||r>.28&&dt<190)
+ if(rec?.cross&&accepted&&started===null)runCross(g.start)
+ snap(accepted?Math.sign(angle):0)
  }else if(!g.hit&&!g.moved&&!lock&&dt<300){
  if(lastTap&&performance.now()-lastTap.time<330&&Math.hypot(...add(g.p,mul(lastTap.p,-1)))<30){orient();draw();lastTap=null}
  else lastTap={time:performance.now(),p:g.p}
@@ -752,7 +797,7 @@ function choose(title,items,descriptions,current,fn){
  panel(title,items.map((name,i)=>'<button class="option '+(current===i?'active':'')+'">'+name+'<span>'+descriptions[i]+'</span></button>').join(''))
  modal.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{fn(i);modal.close();update()})
 }
-$('view').onclick=()=>choose('Visualização',modes,['Todas as cores do cubo.','Acompanhe o par '+pairC()+' da base de cor '+lowerC(3)+'.','Destaque a cruz e os quatro pares.','Veja também as peças do outro lado.'],view,i=>{view=i;if(rec&&i&&!rec.ended)rec.highlight=true})
+$('view').onclick=()=>rec?.cross?(view=view?0:1,update()):choose('Visualização',modes,['Todas as cores do cubo.','Acompanhe o par '+pairC()+' da base de cor '+lowerC(3)+'.','Destaque a cruz e os quatro pares.','Veja também as peças do outro lado.'],view,i=>{view=i;if(rec&&i&&!rec.ended)rec.highlight=true})
 $('lock').onclick=()=>choose('Bloqueio',locks,['Gire o cubo e suas camadas.','Mova as camadas com a câmera parada.','Congele a câmera e todas as camadas.'],lock,i=>lock=i)
 $('log').onclick=()=>{
  const history=sequence(moves)
@@ -1541,6 +1586,282 @@ document.addEventListener('keydown',e=>{if(session&&!modal.open&&!$('reportR').o
 
 // Reconhecimento. A sessão de treino anterior fica suspensa até a saída.
 let rec=null,attempts=[],storageOK=true
+// Aresta orientada = normal da cor da base e normal da cor lateral.
+// Quatro dígitos em base 24 identificam uma cruz, sem depender dos cantos.
+const crossSides=[4,0,5,1]
+let crossTable=null
+function buildCrossTable(){
+ if(crossTable)return crossTable
+ const turns=parseAlg("R R' R2 L L' L2 U U' U2 D D' D2 F F' F2 B B' B2")
+ const normals=Array.from({length:6},(_,i)=>mul(axes[i>>1],i%2?-1:1))
+ const pairs=[],codes=new Int8Array(36).fill(-1)
+ for(let a=0;a<6;a++)for(let b=0;b<6;b++)if((a>>1)!==(b>>1)){
+  codes[a*6+b]=pairs.length;pairs.push([a,b])
+ }
+ const normalIndex=v=>v.findIndex(Boolean)*2+(v.some(n=>n<0)?1:0)
+ const pack=d=>((d[0]*24+d[1])*24+d[2])*24+d[3]
+ const goal=crossSides.map(side=>codes[18+side]),root=pack(goal)
+ const maps=turns.map(m=>{
+  const spin=n=>normalIndex(rotate(normals[n],axes[m.i],m.a*pi/2).map(Math.round))
+  return Uint8Array.from(pairs,([a,b],j)=>normals[a][m.i]+normals[b][m.i]===m.l?codes[spin(a)*6+spin(b)]:j)
+ })
+ function advance(key,t){
+  const d=key%24;key=(key/24)|0
+  const c=key%24;key=(key/24)|0
+  const b=key%24,a=(key/24)|0
+  return ((t[a]*24+t[b])*24+t[c])*24+t[d]
+ }
+ // Busca em largura a partir da cruz resolvida.
+ const distance=new Uint8Array(24**4).fill(255),queue=new Uint32Array(190080)
+ let size=1;queue[0]=root;distance[root]=0
+ for(let head=0;head<size;head++){
+  const key=queue[head]
+  for(let j=0;j<18;j++){
+   const next=advance(key,maps[j])
+   if(distance[next]!==255)continue
+   distance[next]=distance[key]+1;queue[size++]=next
+  }
+ }
+ const offsets=[0]
+ for(let i=1;i<size;i++)if(distance[queue[i]]!==distance[queue[i-1]])offsets.push(i)
+ offsets.push(size)
+ function read(){
+  const digits=[]
+  for(const b of pieces)if(b.stick.length===2){
+   const a=b.stick.find(s=>s.color===3)
+   if(!a)continue
+   const side=b.stick.find(s=>s!==a)
+   digits[crossSides.indexOf(side.color)]=codes[6*normalIndex(a.n)+normalIndex(side.n)]
+  }
+  return {key:pack(digits),digits}
+ }
+ function solve(key){
+  const result=[]
+  if(distance[key]===255||distance[key]===undefined)throw Error('Cruz inválida')
+  while(key!==root){
+   const i=maps.findIndex(t=>distance[advance(key,t)]===distance[key]-1)
+   result.push(turns[i]);key=advance(key,maps[i])
+  }
+  return result
+ }
+ function sample(depth,last){
+  const start=offsets[depth],n=offsets[depth+1]-start
+  const i=Math.floor(Math.random()*n)
+  return queue[start+i]===last?queue[start+(i+1)%n]:queue[start+i]
+ }
+ const hardest=queue.slice(offsets[8],offsets[9])
+ crossTable={read,solve,sample,root,goal,distance,size,offsets,pairs,hardest}
+ return crossTable
+}
+const inspectOptions=[0,8,15,30]
+let inspectLimit=0
+try{
+ const last=Number(localStorage.getItem('cubelab.inspect.v1'))
+ if(inspectOptions.includes(last))inspectLimit=last
+}catch{}
+function inspectionTime(ms,limit){
+ const delta=limit*1000-ms
+ const prefix=limit===0?'Livre':delta<0?'Além da meta':'Inspeção'
+ const value=(Math.ceil(Math.abs(limit?delta:ms)/100)/10).toFixed(1).replace('.',',')
+ return {label:prefix+' · '+value+' s',late:limit>0&&delta<0}
+}
+function inspecting(){
+ return rec?.cross&&!rec.ended&&started===null
+}
+function inspectStamp(){
+ const t=inspectionTime(Math.max(0,performance.now()-rec.begin),rec.limit)
+ const timer=$('timer')
+ if(timer.textContent!==t.label)timer.textContent=t.label
+ timer.className=t.late?'inspect late':'inspect'
+ lastSeconds=''
+ if(modal.open&&$('inspectClock'))$('inspectClock').textContent=t.label
+}
+function runCross(at){
+ if(started!==null)return
+ started=Math.max(rec.begin,at)
+ rec.inspection=Math.round(started-rec.begin)
+ $('timer').className=''
+ $('planX').hidden=true
+ lastSeconds=''
+}
+function crossTokens(list){
+ const tokens=[]
+ for(let i=0;i<list.length;i++){
+  const a=list[i],b=list[i+1]
+  if(b&&a.i===b.i&&a.l===b.l&&a.a===b.a&&Math.abs(a.a)===1){
+   tokens.push(notation(a)[0]+'2');i++
+  }else tokens.push(labelMove(a))
+ }
+ return tokens
+}
+function planScore(plan,line){
+ const actual=crossTokens(parseAlg(line))
+ let matched=0
+ while(matched<plan.length&&plan[matched]===actual[matched])matched++
+ return matched
+}
+function inspectionNote(row){
+ if(!Number.isSafeInteger(row.inspection)||row.inspection<0||!inspectOptions.includes(row.limit))return ''
+ return 'Inspeção '+seconds(row.inspection)+(row.limit?' · '+(row.inspection>row.limit*1000?'acima de ':'até ')+row.limit+' s':' · livre')
+}
+function planPanel(){
+ if(!inspecting())return
+ const draft=rec.plan.slice()
+ const faces=['R','L','U','D','F','B']
+ panel('Meu plano','<div id="inspectClock"></div><p>Antecipe até oito giros. A inspeção continua e o cubo fica parado. Use a frente inicial como referência.</p><div id="draftX"></div><div id="keysX">'+['',"'",'2'].map(mod=>faces.map(f=>'<button>'+f+mod+'</button>').join('')).join('')+'</div><div class="line"><button id="removeX">Apagar</button><button id="saveX">Confirmar</button></div>')
+ inspectStamp()
+ const keys=[...modal.querySelectorAll('#keysX button')]
+ function paint(){
+  $('draftX').textContent=draft.join(' ')||'Escolha o primeiro giro'
+  $('removeX').disabled=!draft.length
+  keys.forEach(b=>b.disabled=draft.length>=8)
+ }
+ keys.forEach(b=>b.onclick=()=>{draft.push(b.textContent);paint()})
+ $('removeX').onclick=()=>{draft.pop();paint()}
+ $('saveX').onclick=()=>{rec.plan=draft.length?crossTokens(parseAlg(draft.join(' '))):[];modal.close();crossPanel()}
+ paint()
+}
+$('planX').onclick=planPanel
+
+function crossCost(list){return crossTokens(list).length}
+const crossLogKey='cubelab.cross.history.v1'
+let crossRows=[],crossSaved=true
+function validCrossRow(r){
+ return r&&Number.isSafeInteger(r.key)&&r.key>=0&&r.key<24**4&&
+  Number.isInteger(r.depth)&&r.depth>=1&&r.depth<=8&&
+  Number.isSafeInteger(r.date)&&r.date>0&&r.date<8640000000000000&&
+  Number.isSafeInteger(r.ms)&&r.ms>=0&&Number.isSafeInteger(r.cost)&&r.cost>=r.depth&&
+  typeof r.help==='boolean'&&typeof r.line==='string'&&/^[RLUDFB2' ]+$/.test(r.line)&&
+  !!faceColors(r.bottom,r.front)
+}
+try{
+ const rows=JSON.parse(localStorage.getItem(crossLogKey)||'[]')
+ if(Array.isArray(rows))crossRows=rows.filter(validCrossRow)
+}catch{crossSaved=false}
+function recordCross(){
+ const row={inspection:rec.inspection,limit:rec.limit,plan:rec.plan.slice(),key:rec.key,depth:rec.depth,bottom:palette[3],front:palette[4],date:Date.now(),
+  ms:Math.floor(elapsed/10)*10,cost:crossCost(moves),help:rec.used,line:moves.map(labelMove).join(' ')}
+ crossRows.push(row)
+ try{localStorage.setItem(crossLogKey,JSON.stringify(crossRows));crossSaved=true}catch{crossSaved=false}
+}
+function crossStats(rows){
+ const n=rows.length,optimal=rows.filter(r=>r.cost===r.depth).length
+ return {n,optimal,best:n?rows.reduce((v,r)=>Math.min(v,r.ms),Infinity):null,
+  extra:n?rows.reduce((v,r)=>v+r.cost-r.depth,0)/n:0}
+}
+function eightSet(rows=crossRows){return new Set(rows.filter(r=>r.depth===8).map(r=>r.key))}
+function crossHistory(){
+ modal.close()
+ panel('Histórico da cruz','<div id="xFilters"><select id="xDepth" aria-label="Mínimo de giros"><option value="">Todos os níveis</option>'+[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'">Mínimo · '+n+'</option>').join('')+'</select><select id="xAid" aria-label="Ajuda"><option value="no">Sem dica</option><option value="yes">Com dica</option><option value="all">Todas</option></select></div><div id="xSummary" aria-live="polite"></div><p id="xProgress"></p><div id="xRows"></div><button id="xMore">Ver mais</button><button class="option" id="xReturn">Novo treino</button>')
+ const depth=$('xDepth'),aid=$('xAid'),list=$('xRows')
+ let filtered,limit
+ function more(){
+  const end=Math.min(limit+10,filtered.length)
+  for(;limit<end;limit++){
+   const r=filtered[limit],card=document.createElement('article')
+   const date=new Date(r.date).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+   card.innerHTML='<div><b>'+seconds(r.ms)+'</b><small>'+date+' · '+(r.help?'Com dica':'Sem dica')+'</small></div><p>Base · '+namesC[r.bottom]+' · '+r.cost+' / mín. '+r.depth+'</p><details><summary>Comparar giros</summary><small>Seus giros</small><code>'+r.line+'</code><small>Uma solução mínima</small><code></code></details><button>Refazer</button>'
+   const detail=card.querySelector('details')
+   if(inspectionNote(r)){
+    const note=document.createElement('small');note.className='inspectNote';note.textContent=inspectionNote(r)
+    card.insertBefore(note,detail)
+    if(Array.isArray(r.plan)&&r.plan.length&&r.plan.length<=8&&r.plan.every(t=>typeof t==='string'&&/^[RLUDFB][2']?$/.test(t))&&/^[RLUDFB][2']?( [RLUDFB][2']?)*$/.test(r.line)){
+     const text=document.createElement('small')
+     text.textContent='Plano · '+r.plan.join(' ')+' · '+planScore(r.plan,r.line)+'/'+r.plan.length+' iniciais iguais'
+     detail.querySelector('summary').after(text)
+    }
+   }
+   detail.ontoggle=()=>{if(detail.open){
+    const t=buildCrossTable()
+    card.querySelector('code:last-child').textContent=t.distance[r.key]===r.depth?t.solve(r.key).map(labelMove).join(' '):'Posição indisponível'
+   }}
+   card.querySelector('button').onclick=()=>{
+    if(buildCrossTable().distance[r.key]!==r.depth){card.querySelector('button').textContent='Indisponível';return}
+    modal.close();startCross(faceColors(r.bottom,r.front),r.depth,r.key,inspectOptions.includes(r.limit)?r.limit:inspectLimit)
+   }
+   list.append(card)
+  }
+  $('xMore').hidden=limit>=filtered.length
+ }
+ function paint(){
+  filtered=crossRows.filter(r=>(!depth.value||r.depth===+depth.value)&&(aid.value==='all'||r.help===(aid.value==='yes'))).reverse()
+  const s=crossStats(filtered)
+  $('xSummary').innerHTML='<div><b>'+s.n+'</b>Concluídas</div><div><b>'+s.optimal+'</b>Soluções ótimas</div><div><b>'+ (s.n?s.extra.toFixed(1).replace('.',','):'—')+'</b>Giros extras<br>em média</div>'
+  $('xProgress').textContent=(crossSaved?'':'Armazenamento indisponível. ')+(depth.value&&s.n?'Melhor tempo · '+seconds(s.best)+' · ':'')+'Nível 8 · '+eightSet().size+'/102 posições concluídas no total.'
+  list.replaceChildren();limit=0
+  if(!s.n)list.textContent=crossRows.length?'Nenhuma tentativa com estes filtros.':'Conclua uma cruz para registrar sua primeira tentativa.'
+  more()
+ }
+ depth.onchange=aid.onchange=paint;$('xMore').onclick=more
+ $('xReturn').onclick=()=>{modal.close();crossMenu()}
+ paint()
+}
+
+let crossDepth=2
+function crossMenu(){
+ panel('Cruz inicial','<p>Monte a cruz embaixo. Cada aresta também precisa combinar com o centro lateral.</p><label>Cor da base<select id="crossColor">'+namesC.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>Distância mínima<select id="crossDepth">'+[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'">'+n+(n===1?' giro':' giros')+'</option>').join('')+'</select></label><label>Inspeção<select id="inspectLimit"><option value="0">Livre</option><option value="8">8 segundos</option><option value="15">15 segundos</option><option value="30">30 segundos</option></select></label><p id="crossPreview"></p><p>O primeiro giro inicia a execução. Passar da meta não penaliza o treino. Use apenas as faces externas.</p><button id="crossStart">Começar treino</button><button class="option" id="xHistory">Histórico da cruz<span>'+crossRows.length+' concluídas · Nível 8 · '+eightSet().size+'/102 posições</span></button>')
+ $('xHistory').onclick=crossHistory
+ const color=$('crossColor'),depth=$('crossDepth')
+ color.value=palette[3];depth.value=crossDepth;$('inspectLimit').value=inspectLimit
+ const selection=()=>faceColors(+color.value,palette[4])||faceColors(+color.value,palette[0])
+ color.onchange=()=>{$('crossPreview').textContent=namesC[selection()[4]]+' à frente · '+namesC[selection()[0]]+' à direita'}
+ color.onchange()
+ $('crossStart').onclick=()=>{const colors=selection();crossDepth=+depth.value;inspectLimit=+$('inspectLimit').value
+ try{localStorage.setItem('cubelab.inspect.v1',String(inspectLimit))}catch{}
+ modal.close();startCross(colors,crossDepth)}
+}
+function startCross(colors,depth,key=null,limit=inspectLimit){
+ if(!idle()||session||rec)return
+ const table=buildCrossTable()
+ hideDash()
+ rec={cross:true,table,depth,limit,previous:{palette,ollTraining,pieces,base,moves,done,training,elapsed,view,lock,camera,zoom,running:started!==null}}
+ palette=colors;ollTraining=training=null
+ $('stage').classList.add('recognizing','crossMode')
+ newCross(false,key)
+}
+function newCross(repeat=false,key=null){
+ if(!repeat){
+  if(key===null&&rec.depth===8){
+   const seen=eightSet(),fresh=rec.table.hardest.filter(k=>!seen.has(k)&&k!==rec.key)
+   if(fresh.length)key=fresh[Math.floor(Math.random()*fresh.length)]
+  }
+  rec.key=key??rec.table.sample(rec.depth,rec.key)
+  rec.path=rec.table.solve(rec.key)
+ }
+ base=inverse(rec.path)
+ Object.assign(rec,{begin:performance.now(),inspection:null,plan:[],ended:false,help:0,used:false,count:0,first:null})
+ view=lock=0;lastMode='';orient();restart();resize()
+}
+function crossPanel(){
+ $('planX').hidden=!inspecting()
+ $('planX').textContent=rec.plan.length?'Plano · '+rec.plan.length:'Meu plano'
+ const {key,digits}=rec.table.read()
+ const status=digits.map((d,i)=>d===rec.table.goal[i]?'✓':rec.table.pairs[d][0]===3?'↔':'·')
+ const matched=status.filter(s=>s==='✓').length
+ const cost=crossCost(moves),end=rec.ended
+ $('title').textContent=end?'CRUZ COMPLETA':(started!==null?'CRUZ':'PLANEJE')+' · '+nameC(3).toUpperCase()+' · '+matched+'/4'
+ $('count').textContent=cost+(cost===1?' giro':' giros')+' / mín. '+rec.depth
+ $('answerR').hidden=false
+ const path=rec.table.solve(key)
+ const labels=arr=>arr.map(labelMove).join(' ')
+ $('answerR').innerHTML=end?'<div><b>'+(cost===rec.depth?'Mínimo atingido':(cost-rec.depth)+' acima do mínimo')+(rec.used?' · com dica':'')+'</b><br>Uma solução · '+labels(rec.path)+'</div>':rec.help?'<div>'+(rec.help===1?'Próximo giro':'Daqui até a cruz')+'<br><b>'+labels(rec.help===1?path.slice(0,1):path)+'</b></div>':crossSides.map((side,i)=>'<span class="edgeMark" style="--edge:'+colors[palette[side]][0]+'">'+nameC(side)+' '+status[i]+'</span>').join('')
+ $('hint').textContent=end?(crossSaved?'Salvo no histórico da cruz.':'Resultado disponível apenas nesta sessão.'):lock===2?'Desbloqueie para girar.':rec.help?'A dica acompanha a posição atual.':status.includes('↔')?'↔ Cor da base correta, lateral desalinhada.':'✓ Aresta alinhada · Use as faces externas.'
+ if(end){
+  const row=crossRows.at(-1)
+  $('hint').textContent=(crossSaved?'':'Só nesta sessão · ')+inspectionNote(row)+(rec.plan.length?' · Plano '+planScore(rec.plan,row.line)+'/'+rec.plan.length:'')
+ }
+ $('undo').disabled=end||!moves.length||lock===2
+ $('lock').disabled=end
+ $('helpR').textContent=end?'Repetir':['Dica','Solução','Ocultar'][rec.help]
+ $('nextR').textContent=end?'Próxima':'Trocar'
+ $('view').textContent=view?'Ver cores':'Foco'
+}
+function finishCross(){
+ runCross(performance.now())
+ done=rec.table.read().key===rec.table.root
+ if(done){elapsed+=performance.now()-started;started=null;rec.ended=true;recordCross();logDay()}
+}
+
 const recKey='cubelab.recognition.1',nCases=casesF.map((_,i)=>i)
 try{
  const rows=JSON.parse(localStorage.getItem(recKey)||'[]')
@@ -1611,6 +1932,7 @@ function exitRec(){
  lastMode='';resize();update();if(fromDash)showDash();else showF()
 }
 function refreshRec(){
+ if(rec.cross)return crossPanel()
  if(rec.oll)return refreshReview()
  const ended=rec.ended
  $('title').textContent=ended?(done?'RESOLVIDO':'PULADO')+' · PAR '+numF(training):'RECONHECIMENTO · '+rec.round
@@ -1623,11 +1945,13 @@ function refreshRec(){
  $('lock').disabled=ended
 }
 $('helpR').onclick=()=>{
+ if(rec.cross){if(rec.ended)return newCross(true);rec.help=(rec.help+1)%3;rec.used=true;crossPanel();return}
  if(rec.ended)return rec.oll?reviewRound(true):newRound(true)
  if(rec.help===2){rec.hide=!rec.hide;refreshRec();return}
  rec.help++;refreshRec()
 }
 $('nextR').onclick=()=>{
+ if(rec.cross)return newCross()
  if(!rec.oll)return rec.ended?newRound():endRec(true)
  if(!idle())return
  if(!rec.ended)return endRec(true)
@@ -1635,6 +1959,7 @@ $('nextR').onclick=()=>{
  reviewRound()
 }
 $('exitR').onclick=()=>{
+ if(rec.cross){$('planX').hidden=true;$('timer').className='';lastSeconds='';palette=rec.previous.palette;$('stage').classList.remove('crossMode');return exitRec()}
  if(rec.oll){if(idle())leaveReview();return}
  if(rec.ended)return exitRec()
  panel('Sair do reconhecimento?', '<p>A tentativa atual será descartada. Os resultados anteriores ficam salvos.</p><button class="option" id="discardR">Sair do treino</button><button class="option active" id="continueR">Continuar</button>')
@@ -2028,6 +2353,7 @@ function initDash(){
   if(training!==null&&!done){hideDash();fromDash=false}
   else studyDash(targetD)
  }
+ $('crossD').onclick=crossMenu
  $('ollD').onclick=()=>chooseOLL()
  $('pllD').onclick=()=>chooseOLL(true)
  $('freeD').onclick=()=>{
@@ -2044,8 +2370,9 @@ function initDash(){
  $('recognizeD').onclick=()=>$('startR').onclick()
  $('physicalD').onclick=()=>$('physicalF').onclick()
  $('statD').onclick=$('statsD').onclick=()=>{
-  panel('Estatísticas','<p>Escolha o histórico que deseja consultar.</p><button class="option" id="virtualD">Reconhecimento<span>'+attempts.length+' tentativas</span></button><button class="option" id="manualD">Cubo físico<span>'+physicalRows.length+' tentativas</span></button>')
+  panel('Estatísticas','<p>Escolha o histórico que deseja consultar.</p><button class="option" id="virtualD">Reconhecimento<span>'+attempts.length+' tentativas</span></button><button class="option" id="xStats">Cruz inicial<span>'+crossRows.length+' concluídas</span></button><button class="option" id="manualD">Cubo físico<span>'+physicalRows.length+' tentativas</span></button>')
   $('virtualD').onclick=()=>{modal.close();reportP(false)}
+  $('xStats').onclick=crossHistory
   $('manualD').onclick=()=>{modal.close();reportP(true)}
  }
  $('daysD').onclick=()=>panel('Sequência de treino','<p>Você treinou por '+$('streakD').textContent+' em sequência. Cada dia com um caso resolvido, uma tentativa registrada ou um desafio livre concluído conta uma vez. Se ainda não treinou hoje, a sequência de ontem continua visível.</p>')

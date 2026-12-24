@@ -1,8 +1,39 @@
-# CubeLab · v0.11.0
+# CubeLab · v0.12.0
 
-Treinador de cubo mágico 3×3 para celular e computador. Pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 98 sequências, com 82 soluções de F2L, dez lições de OLL e seis de PLL. O simulador funciona offline em um único arquivo HTML.
+Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 98 sequências, com 82 soluções de F2L, dez lições de OLL e seis de PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a versão estável v0.11.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.11.0/CubeLab-v0.11.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar a versão estável v0.12.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.12.0/CubeLab-v0.12.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+
+## Cruz inicial
+
+Abra o `index.html` deste pacote. Na tela inicial, escolha **Cruz inicial**, a cor da base e uma distância de 1 a 8 giros. Comece com 2 ou 3. Gire a câmera para inspecionar as quatro arestas antes de mover uma face. O tempo começa com o primeiro giro aceito.
+
+- **Foco** destaca os centros e as quatro arestas da cruz.
+- **✓** indica as duas cores alinhadas. **↔** indica a cor da base voltada para baixo e a lateral incorreta. Um ponto indica que a cor da base ainda não está voltada para baixo.
+- **Dica** mostra um próximo giro ótimo. **Solução** mostra um caminho mínimo a partir da posição atual. Ao terminar, compare sua contagem com a solução da posição inicial.
+- **Trocar** sorteia outro desafio da mesma distância. **Repetir** recupera a preparação. **Sair** restaura a sessão anterior e suas cores.
+
+A métrica considera somente as seis faces externas. Um giro de 90 ou 180 graus vale um movimento. Dois gestos consecutivos de 90 graus na mesma face e sentido contam como um giro duplo. Desfazer retira o último gesto da contagem e mantém o relógio rodando. A cor escolhida vale apenas para esta sessão.
+
+### Inspeção e planejamento
+
+Escolha **Livre** para medir o tempo de planejamento sem limite ou uma meta de **8, 15 ou 30 segundos**. O cronômetro da inspeção começa com o desafio. Ao passar da meta, o visor indica o tempo excedente. A tentativa continua sem penalidade. Girar a câmera não encerra a inspeção.
+
+Antes de mover uma face, toque em **Meu plano**. Registre até oito giros usando a frente inicial como referência. Confirme para voltar ao cubo. A inspeção continua enquanto você anota e o aplicativo não executa o plano. Também é possível planejar mentalmente, sem preencher nada.
+
+O primeiro giro válido encerra a inspeção e inicia o tempo de execução. **Desfazer** remove o último giro sem reiniciar os relógios. Ao concluir, confira os tempos separados e abra **Comparar giros**. O número de acertos do plano conta os movimentos consecutivos iguais desde o início até o primeiro desvio. Duas entradas R seguidas equivalem a R2. Uma solução diferente também pode ser ótima.
+
+**Repetir** e **Refazer** começam uma nova inspeção sem revelar o plano anterior. O histórico de versões anteriores só aparece se o navegador compartilhar o mesmo armazenamento local. Registros antigos não ganham tempos de inspeção retroativos.
+
+### Histórico da cruz
+
+Abra **Cruz inicial → Histórico da cruz** ou **Estatísticas → Cruz inicial**. Apenas tentativas concluídas entram no histórico. Os dados ficam no armazenamento local do navegador, que pode variar conforme o endereço do arquivo. Mantenha o mesmo arquivo no mesmo navegador. Se o armazenamento falhar, o resultado fica disponível na sessão.
+
+O filtro inicial mostra tentativas sem dica. Consultar Dica ou Solução marca a tentativa como assistida. O modo Foco apenas altera a visualização. Selecione um nível para ver o melhor tempo. A média de giros extras mede a diferença entre a contagem final e o mínimo de cada desafio.
+
+Em **Comparar giros**, veja seus movimentos após desfazer eventuais erros e uma rota mínima. Dois giros iguais consecutivos podem aparecer como dois gestos na lista e contar como um movimento duplo. **Refazer** recupera a preparação e as cores. Trocar ou sair antes de concluir não cria registro.
+
+O contador de nível 8 reúne as posições distintas concluídas com ou sem dica, independentemente da cor escolhida. O sorteio prioriza posições inéditas. Repetições entram no histórico de tempos e não aumentam o contador de posições.
 
 ## Exemplo de F2L
 
@@ -99,6 +130,7 @@ Avance passo a passo ou escolha **Treinar caso**. O contador inclui o centro, as
 
 | Objetivo | Onde começar | O que fazer |
 | --- | --- | --- |
+| Planejar a cruz | Cruz inicial | Escolha de 1 a 8 giros e compare seu plano com a execução. |
 | Treinar uma resolução completa | Treino livre | Embaralhe o cubo, acompanhe o tempo e consulte os giros no contador. |
 | Estudar uma sequência | Treino livre → Algoritmos | Digite os movimentos, controle a velocidade ou avance passo a passo. |
 | Aprender um encaixe | Biblioteca F2L | Explore 41 casos em seis categorias, com duas soluções por caso. |
@@ -154,7 +186,7 @@ Com Node.js instalado, abra o terminal na pasta que contém `index.html` e `test
 node test.cjs
 ```
 
-A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação, tela inicial, transições de OLL e PLL, guia por blocos e revisão espaçada. A fluidez dos gestos precisa ser avaliada no aparelho real.
+A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobre giros, algoritmos, os 41 casos e suas 82 soluções, reconhecimento, treino físico, orientação, tela inicial, transições de OLL e PLL, guia por blocos, revisão espaçada e os oito níveis da cruz inicial. A fluidez dos gestos precisa ser avaliada no aparelho real.
 
 **Experimento de 24 giros.** No treino livre, comece com o cubo montado. Repita `R U R' U'` seis vezes. A cada repetição, acompanhe a posição do mesmo canto. No final, o cubo deve voltar à configuração inicial.
 
@@ -162,6 +194,6 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
-O próximo módulo planejado é o treino da cruz inicial, primeira etapa do método CFOP.
+O próximo módulo planejado é a biblioteca de 57 casos de OLL em uma etapa.
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.

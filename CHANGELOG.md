@@ -4,6 +4,29 @@
 
 Cada entrada registra o problema que motivou a mudança, a solução adotada e como ela foi verificada. As datas seguem o horário de Fortaleza (UTC−3). As quatro primeiras versões foram reconstruídas para o GitHub a partir do código e dos testes de cada etapa. Os identificadores dos commits do repositório podem diferir dos usados na hospedagem.
 
+## v0.12.0 · 24/12/2026 — Cruz inicial e planejamento
+
+O CubeLab agora permite praticar a cruz inicial, escolher a cor da base e comparar a execução com um caminho mínimo. A busca em largura cobre as 190.080 configurações das quatro arestas. Cada giro externo de 90° ou 180° custa um movimento.
+
+- Oito níveis de dificuldade, modo Foco e dicas calculadas a partir da posição atual.
+- Inspeção livre ou com meta de 8, 15 ou 30 segundos. O tempo de execução começa no primeiro giro válido.
+- Meu plano para registrar até oito giros e conferir a sequência inicial que coincidiu com a execução.
+- Histórico por distância e uso de dicas, repetição de desafios e contador das 102 posições de oito giros.
+
+O aplicativo mantém os dados no navegador. Preserve a cópia anterior ao mudar o endereço do arquivo, pois o histórico pode ficar separado.
+
+### v0.12.0-beta.3 · 24/12/2026 — Inspeção e planejamento da cruz
+
+A inspeção pode ser livre ou cronometrada. A meta não penaliza o treino. O plano opcional aceita até oito giros e o histórico mostra a duração da inspeção e a comparação com a sequência executada. A preferência de tempo fica no navegador.
+
+### v0.12.0-beta.2 · 24/12/2026 — Histórico da cruz
+
+Filtros por distância e ajuda, melhor tempo por nível, soluções ótimas e média de giros extras. O histórico permite comparar sequências e refazer a posição original. No nível 8, o sorteio prioriza os desafios ainda não concluídos entre os 102 disponíveis.
+
+### v0.12.0-beta.1 · 24/12/2026 — Cruz inicial
+
+Treino com escolha da cor da base e distância de 1 a 8 giros. A busca em largura determina uma solução mínima. O simulador distingue arestas alinhadas de arestas com a cor da base correta e a lateral trocada. Inclui inspeção, foco, dica, comparação de movimentos, repetição e retorno à sessão anterior.
+
 ## v0.11.0 · 24/12/2026 — PLL em duas etapas e treino guiado
 
 A sequência completa de PLL era difícil de lembrar durante os primeiros treinos. O guia agora mostra um bloco por vez, indica o próximo movimento e acompanha o histórico ao desfazer giros.

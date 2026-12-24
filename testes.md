@@ -8,6 +8,32 @@ cd ../CubeLab-v03
 node test.cjs
 ```
 
+## Verificação da v0.12.0
+
+A suíte em Node.js passou no pacote extraído. O teste de busca em largura confirmou as quantidades por distância descritas em [motor.md](motor.md) e percorreu as 102 posições de nível 8. Os testes complementares de navegador exercitaram a inspeção, o histórico, a recuperação de desafios e os gestos. Essas verificações em Chromium são separadas do comando de Node.js.
+
+O autor relatou testes no PC e no celular durante as prévias e aprovou o fluxo de Meu plano na Beta 3. A versão estável preserva o código executável dessa beta.
+
+### Inspeção da cruz · Beta 3
+
+O relógio simulado verifica o limite exato, o tempo excedente, as quatro opções de inspeção e a separação dos tempos. Também foram testados os giros duplos, o primeiro desvio do plano e o reinício da tentativa.
+
+Em Chromium, o teste abre Meu plano, edita uma sequência, simula uma inspeção acima de 15 segundos, conclui pelo motor e verifica o histórico após recarregar. Outro teste simula toques, giro externo, bloqueio da camada central e Desfazer. Foram usadas janelas de 320 × 650, 360 × 740, 385 × 830, 1366 × 768 e 800 × 390.
+
+No telefone, confirme se o teclado de movimentos é confortável e se a leitura da contagem regressiva fica clara durante a inspeção.
+
+### Histórico da cruz · Beta 2
+
+A suíte Node.js percorre as 102 posições de distância oito, testa repetição, ausência de duplicatas no contador, separação do histórico de F2L e descarte de tentativas incompletas. No Chromium em cinco tamanhos de tela, foram testados os filtros, a persistência após recarregar e o retorno ao estado e às cores originais.
+
+No aparelho, conclua uma tentativa sem dica e outra com dica. Reabra o mesmo arquivo, alterne os filtros e confira a comparação dos giros. Ao refazer uma posição já concluída, o contador de posições distintas deve permanecer igual.
+
+### Cruz inicial · v0.12.0-beta.1
+
+A suíte verifica 190.080 estados alcançáveis, oito níveis, seis cores, a contagem de giros duplos e uma cruz desalinhada após D. Testa os caminhos calculados contra o motor, a repetição e a restauração da sessão. No Chromium, os testes simulam um gesto sobre a camada central, um giro externo, o cronômetro e Desfazer. A sequência de resolução é aplicada pelo motor. As telas testadas são 320 × 650, 360 × 740, 385 × 830, 800 × 390 e 1366 × 768.
+
+No aparelho real, confira o tempo para abrir o primeiro desafio, a leitura das cores no modo Foco e o registro de dois giros iguais como um movimento. Saia do módulo e confira a orientação anterior.
+
 ## Verificação da v0.11.0
 
 A suíte de Node.js passou no pacote extraído. Os testes complementares em Chromium verificaram o treino de PLL, a transição de OLL, os cartões de cantos, a fila de revisão e o guia com solução alternativa de F2L. A simulação aplicou giros pelo motor. Os testes abaixo detalham a cobertura das prévias.
@@ -55,6 +81,7 @@ No telefone, resolva T, gire U, continue para as arestas e confira se as cores p
 | v0.10.0-beta.4 | Três padrões de cruz e transição para os cantos nas quatro posições de U. |
 | v0.10.0 | Validação de dados salvos, ordem de vencimentos e regras de revisão independentes da interface. |
 | v0.11.0 | Seis lições de PLL, ajustes de U, preservação das peças e guia para 98 sequências. |
+| v0.12.0 | Cruz inicial, busca em largura, 102 posições de nível 8, inspeção, histórico e comparação do plano. |
 
 ## Verificação da v0.10.0
 

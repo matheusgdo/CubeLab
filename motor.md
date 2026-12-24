@@ -6,6 +6,28 @@ Como um arraste vira um giro `R`? E como o simulador reconhece um par resolvido 
 
 O ponto de partida para estudar o código é o bloco JavaScript de [index.html](index.html). Busque os nomes das funções nesta página para acompanhar a execução.
 
+## Cruz inicial e busca em largura
+
+Cada uma das quatro arestas da cruz ocupa uma das doze posições de aresta e admite duas orientações. Como as posições são distintas, temos 12 × 11 × 10 × 9 × 2⁴ = **190.080 estados**. Os cantos e as demais arestas não interferem no objetivo.
+
+Em `buildCrossTable()`, cada vértice representa uma configuração das quatro arestas. Cada ligação representa um dos 18 giros possíveis das faces externas, com custo unitário. O código calcula primeiro as transições de uma aresta, depois as aplica aos quatro dígitos em base 24. A tabela fica na memória enquanto a página está aberta.
+
+A busca em largura parte da cruz pronta e visita as configurações em ordem crescente de distância. Como cada giro possui inversa de mesmo custo, a primeira distância registrada é também o custo mínimo para voltar à cruz pronta. Para mostrar uma dica, o motor procura um vizinho cuja distância seja uma unidade menor. Podem existir várias soluções mínimas.
+
+| Mínimo de giros | Estados |
+| --- | ---: |
+| 0 | 1 |
+| 1 | 15 |
+| 2 | 158 |
+| 3 | 1.394 |
+| 4 | 9.809 |
+| 5 | 46.381 |
+| 6 | 97.254 |
+| 7 | 34.966 |
+| 8 | 102 |
+
+A preparação aplica ao cubo montado a inversa de uma solução mínima do estado sorteado. A distância descrita vale para a cruz. O resto do cubo não é amostrado uniformemente.
+
 ## Como o guia acompanha F2L, OLL e PLL
 
 A função `guideBlocks()` usa `f2lChunks()` para agrupar os movimentos do par ou consulta os blocos definidos para OLL e PLL. Os ajustes de U ficam separados. Em F2L, `f2lGuides` associa a solução escolhida à preparação da tentativa. A função `guideStep()` compara o histórico com o algoritmo desde o início. Um giro de 180 graus pode ser executado como dois giros de 90 graus no mesmo sentido. Ao desfazer um giro, o guia recalcula a posição sem alterar o cubo. A validação da solução continua baseada nas peças.

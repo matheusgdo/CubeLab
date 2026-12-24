@@ -340,6 +340,98 @@ assert.equal(metrics([1,3]).sd,1)
 assert.equal(metrics([]).mean,undefined)
 assert.deepEqual(difficult(),[])
 const oldPieces=pieces
+const tableX=buildCrossTable()
+console.log('Cross BFS',tableX.size,tableX.offsets)
+assert.equal(tableX.size,190080)
+assert.equal(tableX.offsets.length,10)
+assert.deepEqual(tableX.offsets.slice(1).map((end,i)=>end-tableX.offsets[i]),[1,15,158,1394,9809,46381,97254,34966,102])
+const origPalette=palette
+$('ollLibrary').close=()=>{}
+for(let d=1;d<=8;d++){
+ const color=(d+1)%6
+ startCross(faceColors(color,0)||faceColors(color,2),d)
+ assert.equal(started,null)
+ assert.equal(tableX.read().key,rec.key)
+ assert.equal(rec.path.length,d)
+ const originalKey=rec.key
+ for(const m of rec.path){
+  const move={i:m.i,l:m.l,a:m.a===2?1:m.a}
+  finish(move,false)
+  if(m.a===2)finish(move,false)
+ }
+ assert(done&&rec.ended&&crossCost(moves)===d)
+ assert.equal(tableX.read().key,tableX.root)
+ newCross(true);assert.equal(rec.key,originalKey)
+ newCross();assert.notEqual(rec.key,originalKey)
+ $('exitR').onclick()
+ assert(palette===origPalette&&pieces===oldPieces&&!rec)
+}
+const originalX=pieces
+assert.equal(crossRows.length,8)
+assert.equal(eightSet().size,1)
+assert.equal(crossStats(crossRows).optimal,8)
+assert(crossRows.every(validCrossRow))
+const savedEight=crossRows[7]
+startCross(faceColors(savedEight.bottom,savedEight.front),8,savedEight.key)
+assert.equal(rec.table.read().key,savedEight.key)
+$('helpR').onclick()
+rec.path.forEach(m=>finish(m,false))
+assert(crossRows.at(-1).help)
+assert.equal(eightSet().size,1)
+for(let i=1;i<102;i++){
+ newCross()
+ assert(!eightSet().has(rec.key))
+ rec.path.forEach(m=>finish(m,false))
+}
+assert.equal(eightSet().size,102)
+assert.equal(JSON.parse(saved[crossLogKey]).length,110)
+newCross();assert.equal(tableX.distance[rec.key],8)
+$('exitR').onclick()
+assert.equal(crossRows.length,110)
+assert.equal(attempts.length,0)
+assert.equal(crossStats([{ms:800,cost:4,depth:3},{ms:700,cost:3,depth:3}]).extra,0.5)
+console.log('OK: saved cross replay, assisted solves, all 102 distance-eight states and stats')
+assert.equal(inspectionTime(15000,15).late,false)
+assert.equal(inspectionTime(15001,15).late,true)
+assert.equal(inspectionTime(31000,0).late,false)
+assert.equal(planScore(['R2','U'],"R' R' U"),2)
+assert.equal(planScore(['R','U','F'],"R D F"),1)
+assert.equal(inspectionNote({}),"")
+for(const limit of [0,8,15,30]){
+ const prev=clock
+ startCross(origPalette,3,null,limit)
+ assert(inspecting())
+ rec.plan=rec.path.map(labelMove)
+ clock+=limit*1000+1000
+ runCross(clock)
+ assert(!inspecting())
+ const first=started
+ clock+=500
+ runCross(clock);assert.equal(started,first)
+ rec.path.forEach(m=>finish(m,false))
+ const row=crossRows.at(-1)
+ assert.equal(row.ms,500)
+ assert.equal(row.inspection,limit*1000+1000)
+ assert.equal(planScore(row.plan,row.line),3)
+ assert.equal(row.help,false)
+ newCross(true);assert(inspecting()&&!rec.plan.length)
+ $('exitR').onclick()
+ assert(!inspecting())
+ clock=prev
+}
+console.log('OK: inspection deadlines, independent timers, prefix comparison and resets')
+init();turn(parseAlg('D')[0])
+assert(tableX.read().digits.every((n,i)=>tableX.pairs[n][0]===3&&n!==tableX.goal[i]))
+for(let i=0;i<250;i++){
+ const testMoves=parseAlg("R U F2 B' L D2 U' L2 F D")
+ for(let k=0;k<15;k++)turn(testMoves[(i*7+k*3+k*i)%testMoves.length])
+ const route=tableX.solve(tableX.read().key)
+ for(const m of route)turn(m)
+ assert.equal(tableX.read().key,tableX.root)
+ assert(pieces.filter(b=>b.stick.length===2&&b.stick.some(s=>s.color===3)).every(b=>b.stick.every(s=>s.n[s.color>>1]===(s.color%2?-1:1))))
+}
+pieces=originalX
+console.log('OK: cross, 8 depths, color selection, HTM, misalignment, repeat and restore')
 // Regras de revisão testadas sem relógio nem navegador.
 assert(reviewPolicy.valid({due:0,step:4}))
 for(const bad of [null,{}, {due:1,step:-1},{due:2,step:5},{due:1.5,step:1}])assert(!reviewPolicy.valid(bad))
