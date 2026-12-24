@@ -2,6 +2,24 @@
 
 Execute `node test.cjs` na raiz do repositório. O teste lê o script do HTML e simula elementos da página, eventos e quadros de animação. Uma asserção com falha interrompe o processo. Para conferir o resultado de uma versão anterior sem mudar a pasta atual, use uma segunda árvore de trabalho.
 
+## Verificação da v0.13.0
+
+A suíte cobre a identificação dos 57 casos, as 215 máscaras distintas e 12.768 comparações do duelo. O usuário aprovou os filtros e o duelo no Galaxy A16. A revisão de erros foi testada por simulação de navegador. Para reproduzir, siga o roteiro abaixo.
+
+## Revisão de erros · beta 3
+
+A suíte exercita 57 × 56 × 4 comparações, verifica a maior sobreposição e conta os destaques. Faça um duelo com 43 e 44 respondendo sempre 43. Confira os três erros e retorne ao placar. Com seis acertos, a opção de revisão deve desaparecer.
+
+## Duelo visual · beta 2
+
+O teste automático percorre 57 duplas e verifica a distribuição dos casos e dos ângulos. No navegador, tente escolher o mesmo número duas vezes. O botão de início deve ficar desativado. Depois escolha 43 e 44 e responda sempre 43. Espere três acertos, todos do caso 43. Repita a dupla, feche o duelo e confira se o filtro original continua selecionado.
+
+## Full OLL · v0.13.0-beta.1
+
+A suíte compara os 57 números com máscaras fixas. Cada máscara de referência é o menor inteiro obtido ao marcar os bits dos adesivos nas quatro posições. São 228 verificações de identificação e 215 desenhos distintos. A suíte também executa as soluções pelo guia e exige topo orientado e F2L preservado.
+
+Para conferir no celular, abra Full OLL, escolha Forma P e Até 8, compare 43 e 44 e treine um deles. Limpe os filtros. Marque o 26 como dominado e confira o mesmo progresso na biblioteca em duas etapas. Restaure o nível anterior. Teste uma revisão do caso 1 e confira o retorno à biblioteca completa.
+
 ```sh
 git worktree add --detach ../CubeLab-v03 v0.3
 cd ../CubeLab-v03

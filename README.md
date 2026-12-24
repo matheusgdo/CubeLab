@@ -1,8 +1,20 @@
-# CubeLab · v0.12.0
+# CubeLab · v0.13.0
 
-Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 98 sequências, com 82 soluções de F2L, dez lições de OLL e seis de PLL. O simulador funciona offline em um único arquivo HTML.
+Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 148 sequências, com 82 soluções de F2L, 57 casos de Full OLL, três lições de arestas e seis de PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a versão estável v0.12.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.12.0/CubeLab-v0.12.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar a versão estável v0.13.0](https://github.com/matheusgdo/CubeLab/releases/download/v0.13.0/CubeLab-v0.13.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+
+## Rever meus erros
+
+Ao concluir um duelo, toque em **Rever meus erros** se tiver errado alguma rodada. O desenho da esquerda reproduz o desafio. À direita, a sua escolha aparece na posição que mais se parece com o desafio. Os pontos destacam os adesivos da cor do topo que aparecem em apenas um dos dois desenhos. A dica usa a posição na tela como referência.
+
+Use **Próximo erro** para avançar. O placar fica intacto. Fechar o duelo ou iniciar outro descarta os erros da sessão.
+
+## Duelo visual
+
+Em **Full OLL**, toque em **Duelo visual**. Os dois primeiros cartões visíveis formam a dupla inicial. Se houver menos de dois, o aplicativo completa a seleção com os casos 43 ou 44. Você pode trocar os números antes de começar.
+
+Observe os dois cartões e tente reconhecer cada caso quando o desenho aparecer girado. São três apresentações de cada caso em ordem aleatória. Depois de responder, confira a posição e a alternativa correta em verde. Ao final, compare os acertos por caso. O placar é temporário e não altera a revisão espaçada.
 
 ## Cruz inicial
 
@@ -89,6 +101,16 @@ Em H e Z, M gira a camada central vertical no mesmo sentido de L. M2 equivale a 
 
 Cada lição possui progresso e revisão de memória. As filas de OLL e PLL são separadas. Ao atualizar, preserve o arquivo anterior. O navegador pode separar os dados de arquivos abertos em caminhos diferentes.
 
+
+## Full OLL em uma etapa
+
+Abra **Full OLL** e filtre por forma, número, quantidade de giros ou progresso. Os cartões aparecem em ordem crescente de movimentos. Um giro duplo, como U2, conta uma vez. O comprimento ajuda a escolher por onde começar, mas a facilidade de execução varia com a pegada.
+
+Experimente os casos **43 e 44**. Os dois formam um P e usam seis movimentos. Observe as faixas laterais com a frente do cubo na parte inferior do diagrama. Execute a sequência com o guia e volte ao cartão para escolher **Testar**. O objetivo é orientar o topo preservando as duas primeiras camadas. A permutação das peças fica para a PLL.
+
+A biblioteca tem 14 grupos. Os casos 21 a 27 compartilham o progresso e a data de revisão com **Orientação · OLL** no mesmo armazenamento do navegador. Ao abrir outra cópia local do HTML, o navegador pode separar o histórico. Guarde a cópia anterior.
+
+A numeração foi conferida com o [guia de OLL do CubeSkills](https://www.cubeskills.com/uploads/pdf/tutorials/oll-algorithms.pdf). As soluções podem começar com outra orientação. Siga o diagrama do cartão.
 
 ## OLL em duas etapas
 
@@ -194,6 +216,6 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
-O próximo módulo planejado é a biblioteca de 57 casos de OLL em uma etapa.
+A v0.13.0 conclui o Full OLL. A próxima etapa é ampliar a PLL para os 21 casos em uma etapa.
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.

@@ -271,6 +271,55 @@ assert.equal(guideStep(wideT,parseAlg("R F")).errors,1)
 ollTraining=null;training=null;base=[];restart()
 assert($('pllGuide').hidden&&$('guideDock').hidden)
 console.log('OK: guides for 82 F2L solutions and 10 OLL lessons, wide turns and free mode')
+// Máscara mínima entre os quatro giros U, por número de OLL (1 a 57).
+// Referência fixa para detectar trocas entre casos mesmo se o algoritmo mudar.
+const knownOLL=[4773412,4772878,4511238,4805676,439814,743468,449030,734252,2765900,4512386,4503170,2512940,448130,742568,4504070,2512040,4510796,4511012,4544036,4543812,703136,702602,440736,473760,440520,735400,440962,472388,710980,701764,472612,481828,480928,2512258,2504260,734470,439372,448588,447688,742786,448804,734788,472078,439588,480394,447904,4774026,2766342,701454,710670,709770,2774658,701988,711204,710304,4766244,480704]
+for(const c of fullOLL){
+ const other=fullOLL[c.id%57],deck=pairDeck(c,other)
+ assert.equal(deck.length,6)
+ for(const target of [c,other]){
+  const angles=deck.filter(item=>item.c===target).map(item=>item.angle)
+  assert.equal(angles.length,3)
+  assert.equal(new Set(angles).size,3)
+  assert(angles.every(i=>[0,1,2,3].includes(i)))
+ }
+}
+console.log('OK: 57 visual pairs, balanced rounds and distinct angles')
+for(const c of fullOLL)for(const other of fullOLL){
+ if(c===other)continue
+ for(let angle=0;angle<4;angle++){
+  const [x,y]=alignPair(c,angle,other)
+  const diff=(a,b)=>[...a].filter(n=>!b.has(n)).length
+  assert.equal(x.size,9);assert.equal(y.size,9)
+  assert(diff(x,y)>0)
+  assert.equal(diff(x,y),Math.min(...[0,1,2,3].map(i=>diff(x,pairMask(other,i)))))
+  assert.equal((contrastPair(x,y).match(/<circle/g)||[]).length,diff(x,y))
+  assert(pairClue(x,y))
+ }
+}
+console.log('OK: 12768 visual comparisons')
+const patterns13=new Set()
+assert.deepEqual(fullOLL.map(c=>c.id),Array.from({length:57},(_,i)=>i+1))
+assert.equal(new Set(lastLayerCases.map(c=>c.id)).size,lastLayerCases.length)
+assert(ollCases.every(c=>fullOLL.includes(c)))
+for(const c of fullOLL){
+ openPlayer(c);leavePlayer(true)
+ assert(bottomSolved()&&!ollSolved())
+ const variants=[]
+ for(let i=0;i<4;i++){
+  assert.equal(identifyOLL()?.id,c.id)
+  const bits=[...ollMask()].reduce((s,n)=>s+(1<<n),0)
+  patterns13.add(bits);variants.push(bits)
+  turn(parseAlg('U')[0])
+ }
+ assert.equal(Math.min(...variants),knownOLL[c.id-1])
+ assert.equal((diagramOLL(c).match(/<rect/g)||[]).length,21)
+ verifyGuide(c);assert(ollSolved())
+ assert.equal(identifyOLL(),null)
+}
+assert.equal(patterns13.size,215)
+ollTraining=null;training=null;base=[];restart()
+console.log('OK: Full OLL, 57 cases, 228 rotations, 215 unique masks and all guides')
 // Repetir, trocar o caso e alternar cores sem depender de window.confirm.
 base=[];restart()
 const openCase=i=>{study=i;openPlayer()}

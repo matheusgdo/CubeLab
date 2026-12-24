@@ -2,6 +2,10 @@
 
 [Projeto](README.md) · [Verificações](testes.md) · [Histórico](CHANGELOG.md)
 
+## Publicação da v0.13.0
+
+Na [pasta principal do CubeLab](https://github.com/matheusgdo/CubeLab), atualize os oito arquivos extraídos do ZIP estável. Use o commit `feat: completa Full OLL com 57 casos e duelo visual`. Crie a [release](https://github.com/matheusgdo/CubeLab/releases/new) com a tag `v0.13.0` e o título **CubeLab v0.13.0 — Full OLL**. Copie a seção correspondente do CHANGELOG, anexe o ZIP estável e confira o link de download após publicar. Mantenha o Full PLL em outra pasta durante os testes.
+
 ## Conteúdo da distribuição
 
 O arquivo `index.html` reúne o aplicativo, os estilos e o motor. Basta abri-lo no navegador. O ZIP completo também inclui `test.cjs`, `cubelab-f2l.svg`, `README.md`, `CHANGELOG.md`, `motor.md`, `testes.md` e `versoes.md`.
@@ -17,6 +21,6 @@ O arquivo `index.html` reúne o aplicativo, os estilos e o motor. Basta abri-lo 
 
 Registre a mudança na branch de trabalho. Depois de integrar as alterações à branch principal, confira se o commit escolhido contém a versão testada. Crie uma tag inédita nesse commit. Para uma correção posterior, use uma nova versão e preserve as tags publicadas.
 
-Para a v0.12.0, use a tag `v0.12.0` e anexe `CubeLab-v0.12.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
+Para a v0.13.0, use a tag `v0.13.0` e anexe `CubeLab-v0.13.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
 
 Confira o download pelo README e abra a cópia distribuída. A hospedagem do aplicativo tem um processo de atualização separado.

@@ -2,6 +2,16 @@
 
 [Projeto](README.md) · [Código do aplicativo](index.html) · [Testes](testes.md)
 
+## Como reconhecer os 57 casos de OLL
+
+Com o F2L resolvido, a orientação de três arestas determina a quarta. O mesmo vale para os cantos. Assim, há 2³ × 3³ = 216 combinações de orientação. Uma já tem o topo orientado. As outras 215 formam 57 grupos quando consideramos equivalentes os giros de U. Alguns desenhos têm simetria e aparecem em menos de quatro posições diferentes.
+
+A função `ollMask` registra os nove adesivos da cor do topo numa grade 5 × 5. O miolo representa a face superior e as bordas representam as faixas laterais. A função `identifyOLL` compara o desenho com os cartões e gira as coordenadas por (x, y) → (4 − y, x) até completar quatro tentativas. O cubo do aluno permanece na mesma posição.
+
+Para encontrar as 50 novas sequências durante o desenvolvimento, uma busca fora do navegador combinou caminhos curtos com posições compatíveis nas camadas inferiores. O aplicativo recebe as sequências prontas e gera cada diagrama aplicando a solução inversa ao cubo montado. Não há garantia de comprimento mínimo.
+
+**Experimento.** Compare os padrões de H e Sune após U2. Em qual deles o desenho se repete? Use a função `ollMask` para conferir sua previsão.
+
 Como um arraste vira um giro `R`? E como o simulador reconhece um par resolvido mesmo quando você improvisa uma solução? Acompanhe o caminho de um canto desde o toque até a verificação do encaixe.
 
 O ponto de partida para estudar o código é o bloco JavaScript de [index.html](index.html). Busque os nomes das funções nesta página para acompanhar a execução.

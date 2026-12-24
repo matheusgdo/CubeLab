@@ -2,6 +2,28 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v0.13.0 · 24/12/2026 — Full OLL
+
+- Estude os 57 casos em uma etapa com diagramas, filtros, guia por blocos e revisão espaçada.
+- Compare dois casos em seis rodadas de Duelo visual. Reveja as diferenças entre a resposta e sua escolha no fim.
+- Continue usando o método em duas etapas. Os casos 21 a 27 compartilham progresso entre as bibliotecas no mesmo armazenamento local.
+
+## v0.13.0-beta.3 · 24/12/2026
+
+- Revisão opcional dos erros do Duelo visual com diagramas alinhados, destaques e dicas.
+- A revisão respeita a rotação original de cada desafio e mantém o placar separado do progresso de execução.
+
+## v0.13.0-beta.2 · 24/12/2026
+
+- Duelo visual com seleção de dois casos, seis apresentações e resultado por caso.
+- O usuário avaliou os filtros e os diagramas da beta 1 no Galaxy A16 como fluidos e intuitivos.
+
+## v0.13.0-beta.1 · 24/12/2026
+
+- Inclusão de 50 casos para completar os 57 do Full OLL. O modo em duas etapas continua disponível.
+- Filtros combináveis, diagramas, guia por blocos, dicas laterais e revisão de memória.
+- Progresso compartilhado nos sete casos com a cruz pronta. Testes fixam a numeração dos padrões nos quatro giros do topo.
+
 Cada entrada registra o problema que motivou a mudança, a solução adotada e como ela foi verificada. As datas seguem o horário de Fortaleza (UTC−3). As quatro primeiras versões foram reconstruídas para o GitHub a partir do código e dos testes de cada etapa. Os identificadores dos commits do repositório podem diferir dos usados na hospedagem.
 
 ## v0.12.0 · 24/12/2026 — Cruz inicial e planejamento

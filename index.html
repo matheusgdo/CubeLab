@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.12.0 · Cosmos</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.13.0 · Cosmos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -212,7 +212,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){#brandD{font-size:18px;gap:4px}#brandD svg{width:21px}}
 @media(max-width:365px){#dash #freeD svg,#dash #resumeD i,#brandD svg{display:none}#dash .actionsD button{font-size:13px;padding:0 4px}}
-#dash #crossD,#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
+#dash #fullD,#dash #crossD,#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
 #ollD small,#pllD small{font-weight:400;color:#c9b9ee}
 
 #ollLibrary{width:min(790px,97vw);max-height:94dvh;overscroll-behavior:contain;padding:0;background:radial-gradient(ellipse at top left,#292038,#101016 60%)}
@@ -318,6 +318,28 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #inspectLimit{font:inherit;background:#29282f;color:white;padding:8px;border-radius:12px;border:1px solid #ffffff30}
 #xRows .inspectNote{color:#a7ddcc;margin:5px 0}
 @media(orientation:landscape) and (max-height:520px){#stage #timer.inspect{font-size:18px}}
+#dash #fullD{margin-top:8px;background:linear-gradient(105deg,#211a36,#141422);border-color:#c39eff50}
+#fullD small{font-weight:400;color:#d4bdfa}
+#fullTools{padding:0 12px}
+#fullTools>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#fullTools select,#num13{min-width:0;padding:0 5px}
+#num13{width:25%;height:39px;border:1px solid #ffffff26;border-radius:11px;background:#252432;color:white;font:14px system-ui}
+#num13::placeholder{color:#ccc0e0}
+#family13{flex:1}
+#matches13,#clear13{font:13px system-ui;color:#e1ccff}
+#clear13{background:none;border:0;height:35px;padding:0 4px}
+#ollGrid h3{position:static}
+#ollGrid article:has(button:focus-visible){border-color:#ecce98}
+#pairStart,.pairGo{width:100%;margin:5px 0;background:#372953;color:#eee5ff;min-height:44px}
+#pairBox{background:#16151f;text-align:center;max-height:92dvh;padding:16px}
+#pairBox h2{margin:5px 0 20px;text-align:left;font-size:19px}
+#pairBox .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pairBox .duo>div{padding:8px 4px;background:#22202e;border-radius:15px}
+#pairBox select{width:100%;height:44px;background:#373247;color:white;border:0;border-radius:10px}
+#pairBox svg{height:auto;display:block;width:85%;margin:12px auto}
+#pairBox .targetPair{width:min(185px,37vh);margin:20px auto}
+#pairBox button:disabled{opacity:1}
+#pairBox .pairGo:disabled{opacity:.4}
 </style>
 <div id="dash" hidden>
 <div class="topD"><div class="wrapD">
@@ -347,6 +369,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 </div>
 <button id="crossD"><span>Cruz inicial</span><small>Planejar e resolver ›</small></button>
 <button id="ollD"><span>Orientação · OLL</span><small id="ollLabel">10 lições ›</small></button>
+<button id="fullD"><span>Full OLL</span><small id="fullLabel">57 casos ›</small></button>
 <button id="pllD"><span>Permutação · PLL</span><small id="pllLabel">6 lições ›</small></button>
 <div class="headD lowerD"><h2 id="reviewTitle"></h2><button id="allD">Ver todos <i data-i="arrow"></i></button></div>
 <div id="casesD"></div>
@@ -391,9 +414,11 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <div id="note" role="status"></div>
 </aside>
 </main><dialog id="modal"></dialog>
+<dialog id="pairBox" aria-labelledby="pairTitle"><button id="pairClose" class="square" aria-label="Fechar duelo">×</button><h2 id="pairTitle">Duelo visual</h2><div id="pairBody"></div></dialog>
 <dialog id="ollLibrary" aria-labelledby="lastTitle">
 <header><button id="closeOLL" class="square" data-i="close" aria-label="Fechar"></button><h2 id="lastTitle">Biblioteca OLL</h2><select id="ollFilter" aria-label="Filtrar por progresso"><option value="">Todos</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></header>
-<p><b id="ollSummary"></b> · Duas etapas<br><span id="lastIntro"></span></p>
+<p><b id="ollSummary"></b> · <span id="stageCount">Duas etapas</span><br><span id="lastIntro"></span></p>
+<div hidden id="fullTools"><div><input type="search" inputmode="numeric" id="num13" aria-label="Número do OLL" maxlength="2" placeholder="Nº 1–57"><select id="family13" aria-label="Forma do caso"></select><select id="len13" aria-label="Movimentos"><option value="">Giros</option><option value="8">Até 8</option><option value="9">9</option><option value="10">10</option><option value="11">11+</option></select></div><div><b id="matches13" aria-live="polite"></b><button id="clear13">Limpar filtros</button></div><button id="pairStart">Duelo visual · 6 rodadas</button></div>
 <div id="reviewBox"><div><b>Revisão de memória</b><small id="reviewText"></small></div><button id="dueButton" hidden></button></div>
 <details id="rulesOLL"><summary>Como funcionam os prazos?</summary>Resolva um caso novo ou marque Aprendendo para revisar amanhã. Revisar coloca o caso na fila de hoje. Novo remove o agendamento. Os prazos são 1, 3, 7, 15 e 30 dias. Acertar no prazo avança uma etapa. Usar ajuda e concluir ou tocar em Esqueci reinicia em 1 dia. Acertos antecipados e repetições mantêm a data. Sair descarta a tentativa aberta.</details>
 <button id="resumeOLL" hidden></button><div id="ollGrid"></div></dialog>
@@ -944,7 +969,73 @@ const pllCases=[
  {id:'H',alg:"M2 U M2 U2 M2 U M2",tip:'Troque as arestas opostas. M gira a camada central no sentido de L.'},
  {id:'Z',alg:"M2 U M2 U M' U2 M2 U2 M' U2",tip:'Dois pares de arestas vizinhas trocam de lugar. M gira no sentido de L.'}
 ].map(c=>({...c,name:c.id,id:'pll'+c.id,pll:true}))
-const lastLayerCases=[...allOLL,...pllCases]
+// Soluções selecionadas por busca de sequências que preservam as duas primeiras camadas.
+const families13={T:'Forma T',P:'Forma P',S:'Quadrado',C:'Forma C',W:'Forma W',F:'Peixe',K:'Cavalo',B:'Raio',I:'Linha',L:'Forma L',A:'Assimétricos',E:'Cantos orientados',O:'Ponto',X:'Cruz pronta'}
+const extraOLL=[
+ [1, "O", "F U R' F R F2 U' F' L F L'"],
+ [2, "O", "R' F R F' U' F2 L F L' U F"],
+ [3, "O", "R' L F L' U2 L F R' F R2 L'"],
+ [4, "O", "R' L F' R U2 R' F' L F' R L2"],
+ [5, "S", "R' F2 L F L' F R"],
+ [6, "S", "L F2 R' F' R F' L'"],
+ [7, "B", "L F R' F R F2 L'"],
+ [8, "B", "R' F' L F' L' F2 R"],
+ [9, "F", "R' U' R F R' F' U F R F'"],
+ [10, "F", "F U F' R' F R U' R' F' R"],
+ [11, "B", "L F U F' U' F R' F R F2 L'"],
+ [12, "B", "R' F' U' F U F' L F' L' F2 R"],
+ [13, "K", "F R' F' U' F R F' R' U R"],
+ [14, "K", "F' L F U F' L' F L U' L'"],
+ [15, "K", "R' F' R L' U' L U R' F R"],
+ [16, "K", "F' L' F R F' U' L U F R'"],
+ [17, "O", "R' U' F' L U F' U' L' U F2 R"],
+ [18, "O", "F R U R' U F' U2 F' L F L'"],
+ [19, "O", "R' F2 U' L U F U' L' F U R"],
+ [20, "O", "F2 U2 M U M2 U F2 U2 M"],
+ [28, "E", "F R' F' M F R F' M'"],
+ [29, "A", "R' U' F' U L' F R F' L F"],
+ [30, "A", "L U F U' R F' L' F R' F'"],
+ [31, "P", "F' U' L U F U' F' L' F"],
+ [32, "P", "F U R' U' F' U F R F'"],
+ [33, "T", "F' U' F U F R' F' R"],
+ [34, "C", "F U F' U' R' F' L F R L'"],
+ [35, "F", "F U2 F2 L F L' F U2 F'"],
+ [36, "W", "R' F' U' F2 U R U' R' F' R"],
+ [37, "F", "R' F R F' U' F' U F"],
+ [38, "W", "F R U R2 U' F' U F R F'"],
+ [39, "B", "F R' F' U' F U R U' F'"],
+ [40, "B", "F' L F U F' U' L' U F"],
+ [41, "A", "R' M' F' U' F U R U' M"],
+ [42, "A", "M U F R U R' U' F' M'"],
+ [43, "P", "R' U' F' U F R"],
+ [44, "P", "F U R U' R' F'"],
+ [45, "T", "R' F' U' F U R"],
+ [46, "C", "F U F R' F' R U' F'"],
+ [47, "L", "R' F' U' F U F' U' F U R"],
+ [48, "L", "L F U F' U' F U F' U' L'"],
+ [49, "L", "R F' U2 F U2 F R2 F' R"],
+ [50, "L", "R' F R2 F' U2 F' U2 F R'"],
+ [51, "I", "R' U' F' U F U' F' U F R"],
+ [52, "I", "R' U' R U' R' U F' U F R"],
+ [53, "L", "F' L F L' U2 F2 R' F' R F'"],
+ [54, "L", "F R' F' R U2 F2 L F L' F"],
+ [55, "I", "R' F' U L' U' L2 F R F' L' F"],
+ [56, "I", "R' F' L' F R2 F' U' L U F R'"],
+ [57, "E", "F U F' M' F U' F' M"]
+].map(([id,family,alg])=>({id,family,alg,name:families13[family]}))
+const fullOLL=[...extraOLL,...ollCases].sort((a,b)=>a.id-b.id)
+const lastLayerCases=[...edgeCases,...fullOLL,...pllCases]
+const family13=c=>c.family||'X'
+const count13=c=>c.alg.split(' ').length
+function tip13(c){
+ const mask=ollPattern(c)
+ const corners=[6,8,16,18].filter(n=>mask.has(n)).length
+ const sides=[[1,2,3],[9,14,19],[21,22,23],[5,10,15]]
+ const lateral=sides.map(row=>row.filter(n=>mask.has(n)).length)
+ return 'Cantos no topo · '+corners+'/4. Adesivos laterais (frente, direita, trás, esquerda) · '+[lateral[2],lateral[1],lateral[0],lateral[3]].join(' · ')+'.'
+}
+for(const c of extraOLL)Object.defineProperty(c,'tip',{get(){return tip13(c)}})
+
 const pllEdges=pllCases.filter(c=>!c.corners)
 function cornersAligned(){
  if(!ollSolved())return false
@@ -1008,7 +1099,7 @@ function f2lChunks(seq){
 function guideBlocks(c){
  if(blockCache.has(c))return blockCache.get(c)
  const text=c.alg.trim().split(/\s+/),main=lastLayerCases.find(k=>k.id===c.id)
- const sizes=main?blockSizes[c.id].slice():f2lChunks([...text])
+ const sizes=main&&blockSizes[c.id]?blockSizes[c.id].slice():f2lChunks([...text])
  if(main){
   const prefix=c.alg.startsWith(main.alg)?0:1
   if(prefix)sizes.unshift(1)
@@ -1196,7 +1287,7 @@ function identifyOLL(){
  if(!bottomSolved()||!pieces.every(b=>b.stick.length!==1||b.stick[0].color!==2||b.p[1]===1))return null
  let mask=ollMask()
  for(let i=0;i<4;i++){
-  const c=ollCases.find(c=>[...ollPattern(c)].every(n=>mask.has(n)))
+  const c=fullOLL.find(c=>[...ollPattern(c)].every(n=>mask.has(n)))
   if(c)return c
   mask=new Set([...mask].map(n=>4-Math.floor(n/5)+5*(n%5)))
  }
@@ -1310,20 +1401,125 @@ function refreshReview(){
 }
 function leaveReview(){
  $('stage').classList.remove('recallOLL')
- const pll=!!ollTraining.pll;exitRec();chooseOLL(pll)
+ const pll=!!ollTraining.pll;exitRec();chooseOLL(pll,showingFull)
 }
 
-let showingPLL=false
-function chooseOLL(pll=false){
- const catalog=pll?pllCases:allOLL
- if(showingPLL!==pll)$('ollFilter').value=''
- showingPLL=pll
- $('lastTitle').textContent=pll?'Biblioteca PLL':'Biblioteca OLL'
- $('lastIntro').textContent=pll?'Compare as faixas laterais com os centros. A frente fica embaixo. M gira a camada do meio como L.':'Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.'
+let showingPLL=false,showingFull=false,fullScroll=0
+function pairMask(c,angle){
+ let mask=ollPattern(c)
+ for(let i=0;i<angle;i++)mask=new Set([...mask].map(n=>4-Math.floor(n/5)+5*(n%5)))
+ return mask
+}
+function alignPair(c,angle,other){
+ const actual=pairMask(c,angle)
+ let match,score=-1
+ for(let i=0;i<4;i++){
+  const rotated=pairMask(other,i)
+  const overlap=[...actual].filter(n=>rotated.has(n)).length
+  if(overlap>score){match=rotated;score=overlap}
+ }
+ return [actual,match]
+}
+function contrastPair(mask,other){
+ const points=[4.5,24,50,76,95]
+ const dots=[...mask].filter(n=>!other.has(n)).map(n=>'<circle cx="'+points[n%5]+'" cy="'+points[Math.floor(n/5)]+'" r="3.2" fill="#301247" stroke="white" stroke-width="1"/>').join('')
+ return diagramOLL({mask}).replace('</svg>',dots+'</svg>')
+}
+function pairClue(actual,match){
+ const zones=[['na faixa de cima',[1,2,3]],['na faixa direita',[9,14,19]],['na faixa de baixo',[21,22,23]],['na faixa esquerda',[5,10,15]],['na linha superior do topo',[6,7,8]],['na linha central do topo',[11,12,13]],['na linha inferior do topo',[16,17,18]]]
+ for(const [label,row] of zones){
+  const x=row.filter(n=>actual.has(n)).length,y=row.filter(n=>match.has(n)).length
+  if(x!==y)return 'Conte os adesivos da cor do topo '+label+'. Esquerda · '+x+'  |  Direita · '+y+'. '
+ }
+ return 'Compare a posição dos pontos em cada faixa lateral.'
+}
+function pairDeck(a,b){
+ const deck=[]
+ for(const c of [a,b]){
+  const angles=[0,1,2,3]
+  for(let i=0;i<3;i++)deck.push({c,angle:angles.splice(Math.floor(Math.random()*angles.length),1)[0]})
+ }
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ return deck
+}
+function compareOLL(a=43,b=44){
+ const box=$('pairBox'),body=$('pairBody')
+ const set=html=>{body.innerHTML=html;box.scrollTop=0}
+ const options=id=>fullOLL.map(c=>'<option value="'+c.id+'" '+(c.id===id?'selected':'')+'>OLL '+c.id+' · '+c.name+'</option>').join('')
+ const pick=(id,n)=>'<div><select aria-label="Caso '+n+'">'+options(id)+'</select>'+diagramOLL(fullOLL[id-1])+'</div>'
+ function setup(){
+  const valid=a!==b
+  set('<p>Escolha dois casos. Observe o topo e as faixas laterais antes de começar.</p><div class="duo">'+pick(a,1)+pick(b,2)+'</div><p>'+(valid?'Seis rodadas sem cronômetro. O desenho pode aparecer girado. Seu progresso na biblioteca fica intacto.':'Escolha dois casos diferentes.')+'</p><button class="pairGo" '+(valid?'':'disabled')+'>Começar</button>')
+  const selects=body.querySelectorAll('select')
+  selects.forEach((el,i)=>el.onchange=()=>{if(i===0)a=+el.value;else b=+el.value;setup();body.querySelectorAll('select')[i].focus()})
+  body.querySelector('button').onclick=start
+ }
+ function start(){
+  const deck=pairDeck(fullOLL[a-1],fullOLL[b-1]),hits={[a]:0,[b]:0}
+  const misses=[]
+  let index=0
+  function inspect(k){
+   const {c,angle,other,number}=misses[k]
+   const [left,right]=alignPair(c,angle,other)
+   const card=(title,id,x,y)=>'<div><small>'+title+'</small><br><b>OLL '+id+'</b>'+contrastPair(x,y)+'</div>'
+   set('<p>Erro '+(k+1)+' de '+misses.length+' · Rodada '+number+'</p><div class="duo">'+card('Resposta',c.id,left,right)+card('Sua escolha',other.id,right,left)+'</div><p>'+pairClue(left,right)+'</p><p>Os pontos marcam as diferenças. Mantivemos a posição da rodada à esquerda e alinhamos o outro caso para comparar.</p><button class="pairGo" id="pairMore">'+(k+1<misses.length?'Próximo erro':'Voltar ao resultado')+'</button>'+(k+1<misses.length?'<button class="pairGo" id="pairBack">Voltar ao resultado</button>':''))
+   $('pairMore').onclick=()=>k+1<misses.length?inspect(k+1):summary()
+   if($('pairBack'))$('pairBack').onclick=summary
+  }
+  function round(){
+   const {c,angle}=deck[index]
+   set('<p>Rodada '+(index+1)+' de 6 · Qual é o caso?</p><div class="targetPair" style="transform:rotate('+angle*90+'deg)">'+diagramOLL(c)+'</div><div class="duo"><button>OLL '+a+'</button><button>OLL '+b+'</button></div><div id="pairResult" role="status"></div>')
+   const choices=body.querySelectorAll('button')
+   choices.forEach((el,i)=>el.onclick=()=>{
+    if(el.disabled)return
+    const ok=[a,b][i]===c.id
+    if(ok)hits[c.id]++
+    else misses.push({c,angle,other:fullOLL[[a,b][i]-1],number:index+1})
+    choices.forEach((btn,j)=>{btn.disabled=true;btn.style.background=[a,b][j]===c.id?'#155f4a':btn===el?'#832f46':'#343441'})
+    $('pairResult').innerHTML='<p>'+(ok?'Acertou!':'Era o OLL '+c.id+'.')+' '+(angle?'O desenho girou '+angle*90+'° no sentido horário.':'Mesma posição do cartão.')+'</p><button class="pairGo">'+(index===5?'Ver resultado':'Próximo')+'</button>'
+    const next=body.querySelector('.pairGo')
+    next.onclick=()=>{if(++index<6)round();else summary()}
+    next.focus()
+   })
+  }
+  function summary(){
+   const stat=id=>'<div>OLL '+id+diagramOLL(fullOLL[id-1])+hits[id]+' de 3</div>'
+   set('<h3>'+ (hits[a]+hits[b])+' de 6 acertos</h3><div class="duo">'+stat(a)+stat(b)+'</div><p>Compare os dois desenhos na posição original.</p><button class="pairGo">Repetir dupla</button><button class="pairGo">Escolher casos</button>')
+   const buttons=body.querySelectorAll('button')
+   buttons[0].onclick=start;buttons[1].onclick=setup
+   if(misses.length){
+    const review=document.createElement('button')
+    review.id='pairErrors';review.className='pairGo'
+    review.textContent=misses.length===1?'Rever meu erro':'Rever meus erros · '+misses.length
+    review.onclick=()=>inspect(0)
+    buttons[0].before(review)
+   }
+  }
+  round()
+ }
+ $('pairClose').onclick=()=>box.close()
+ setup();box.showModal()
+}
+
+function chooseOLL(pll=false,full=false){
+ full=full&&!pll
+ const catalog=pll?pllCases:full?fullOLL:allOLL
+ if(showingPLL!==pll||showingFull!==full)$('ollFilter').value=''
+ showingPLL=pll;showingFull=full
+ $('fullTools').hidden=!full
+ $('stageCount').textContent=full?'Uma etapa':'Duas etapas'
+ const family=$('family13'),length=$('len13'),number=$('num13')
+ if(full&&!family.options.length)family.innerHTML='<option value="">Todas as formas</option>'+Object.entries(families13).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+
+ $('lastTitle').textContent=pll?'Biblioteca PLL':full?'Full OLL':'Biblioteca OLL'
+ $('lastIntro').textContent=full?'Vista de cima, frente embaixo. As faixas indicam os adesivos laterais. Filtre por forma ou quantidade de movimentos.':pll?'Compare as faixas laterais com os centros. A frente fica embaixo. M gira a camada do meio como L.':'Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.'
  for(const c of catalog)if(ollLevel(c)&&!scheduleOLL[c.id])enrollOLL(c,ollLevel(c))
- const box=$('ollLibrary'),resume=ollTraining&&!!ollTraining.pll===pll&&(!done||ollTraining.corners&&!solved())
+ const box=$('ollLibrary'),resume=ollTraining&&!!ollTraining.pll===pll&&(pll||catalog.some(c=>c.id===ollTraining.id))&&(!done||ollTraining.corners&&!solved())
  $('resumeOLL').hidden=!resume
- if(resume)$('resumeOLL').textContent='Continuar · '+ollTraining.name
+ if(resume)$('resumeOLL').textContent='Continuar · '+caseTitle(ollTraining)
  $('resumeOLL').onclick=()=>{box.close();hideDash();fromDash=false}
  function paint(){
   const queue=dueOLL(todayOLL(),catalog)
@@ -1335,31 +1531,41 @@ function chooseOLL(pll=false){
   const grid=$('ollGrid')
   grid.replaceChildren()
   let section=''
-  for(const c of catalog){
+  const ordered=full?[...catalog].sort((a,b)=>count13(a)-count13(b)||a.id-b.id):catalog
+  const visibleIds=[]
+  let visible=0
+  for(const c of ordered){
+   if(full&&(family.value&&family13(c)!==family.value||number.value&&c.id!==Number(number.value)||length.value&&length.value!==String(Math.min(11,Math.max(8,count13(c))))))continue
    const level=ollLevel(c)
    if($('ollFilter').value&&Number($('ollFilter').value)!==level)continue
-   const group=pll?(c.corners?'01 · Permutar os cantos':'02 · Permutar as arestas'):c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
+   visibleIds.push(c.id);visible++
+   const group=full?count13(c)+' movimentos':pll?(c.corners?'01 · Permutar os cantos':'02 · Permutar as arestas'):c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
    if(section!==group){
     const heading=document.createElement('h3')
     heading.textContent=section=group;grid.append(heading)
    }
    const tile=document.createElement('article')
-   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(pll?(c.corners?'CANTOS':'ARESTAS'):c.edge?'CRUZ':'OLL '+c.id)+'</small>'+(pll?diagramPLL(c):diagramOLL(c))+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+c.name+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
+   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(pll?(c.corners?'CANTOS':'ARESTAS'):c.edge?'CRUZ':'OLL '+c.id)+'</small>'+(pll?diagramPLL(c):diagramOLL(c))+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+caseTitle(c)+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
    const select=tile.querySelector('select')
    select.value=level;select.dataset.level=level
    select.onchange=()=>{setOLL(c,Number(select.value));enrollOLL(c,Number(select.value));paint();paintDash()}
-   tile.querySelector('button').onclick=()=>{box.close();openPlayer(c)}
+   tile.querySelector('button').onclick=()=>{if(full)fullScroll=box.scrollTop;box.close();openPlayer(c)}
    const test=document.createElement('button')
    test.className='testOLL';test.textContent='Testar · '+whenOLL(c)
-   test.setAttribute('aria-label','Testar '+c.name+' de memória. Revisão · '+whenOLL(c))
-   test.onclick=()=>beginReview([c]);tile.append(test)
+   test.setAttribute('aria-label','Testar '+caseTitle(c)+' de memória. Revisão · '+whenOLL(c))
+   test.onclick=()=>{if(full)fullScroll=box.scrollTop;beginReview([c])};tile.append(test)
    grid.append(tile)
   }
+  if(full)$('pairStart').onclick=()=>visibleIds.length>=2?compareOLL(...visibleIds.slice(0,2)):compareOLL(visibleIds[0]||43,visibleIds[0]===44?43:44)
+  if(full)$('matches13').textContent=visible+(visible===1?' caso':' casos')
   if(!grid.children.length)grid.textContent='Nenhum caso neste filtro.'
  }
- $('ollFilter').onchange=paint
+ const filter13=()=>{fullScroll=0;box.scrollTop=0;paint()}
+ family.onchange=length.onchange=number.oninput=filter13
+ $('clear13').onclick=()=>{family.value=length.value=number.value=$('ollFilter').value='';filter13()}
+ $('ollFilter').onchange=filter13
  $('closeOLL').onclick=()=>box.close()
- paint();box.showModal()
+ paint();box.showModal();box.scrollTop=full?fullScroll:0
 }
 function bottomSolved(){
  const centers=[]
@@ -1552,7 +1758,7 @@ function leavePlayer(practice){
  if(fromLibrary){$('alg').value=saved.input;study=null;studyUI(false)}
  if(practice){fromDash=false;restart()}else update()
  resize()
- if(saved.oll&&!practice&&fromDash){showDash();chooseOLL(!!saved.oll.pll)}
+ if(saved.oll&&!practice&&fromDash){showDash();chooseOLL(!!saved.oll.pll,showingFull)}
  if(fromLibrary&&!practice){if(fromDash)showDash();else showF()}
 }
 $('openAlg').onclick=()=>openPlayer()
@@ -2276,7 +2482,9 @@ function pickReviews(){
 function paintDash(){
  const pendingPLL=dueOLL(todayOLL(),pllCases).length
  $('pllLabel').textContent=ollTraining?.pll&&!done?'Continuar '+ollTraining.name+' ›':pendingPLL?pendingPLL+' para revisar ›':pllCases.filter(c=>ollLevel(c)===3).length+'/6 dominados ›'
- $('ollLabel').textContent=ollTraining&&!ollTraining.pll&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
+ const dueFull=dueOLL(todayOLL(),fullOLL).length
+ $('fullLabel').textContent=dueFull?dueFull+' para revisar ›':fullOLL.filter(c=>ollLevel(c)===3).length+'/57 dominados ›'
+ $('ollLabel').textContent=ollTraining&&!ollTraining.pll&&!ollTraining.family&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
  const history=attempts.concat(physicalRows).sort((a,b)=>b.date-a.date)
  const streak=streakCount([...daily,...history.map(a=>dayKeyD(new Date(a.date)))],dayKeyD(new Date()))
  $('streakD').textContent=streak+(streak===1?' dia':' dias')
@@ -2355,6 +2563,7 @@ function initDash(){
  }
  $('crossD').onclick=crossMenu
  $('ollD').onclick=()=>chooseOLL()
+ $('fullD').onclick=()=>chooseOLL(false,true)
  $('pllD').onclick=()=>chooseOLL(true)
  $('freeD').onclick=()=>{
   const enter=()=>{hideDash();fromDash=false
