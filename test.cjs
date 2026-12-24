@@ -308,3 +308,23 @@ assert.deepEqual(top,[1,4,3,0,4,4,0,0,3])
 console.log('OK: 24 orientations, invalid pairs, persistence, Par 10 photo (27 stickers)')
 `)
 }
+
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+assert.equal(streakCount([5,6,6,7],7),3)
+assert.equal(streakCount([4,5,6],7),3)
+assert.equal(streakCount([5],7),0)
+recordF(9,2)
+assert.equal(pickReviews()[0],9)
+recordF(9,3)
+assert(!pickReviews().includes(9))
+orient();init()
+const original=pieces, originalCam=camera
+Object.assign($('heroCube'),{clientWidth:300,clientHeight:300,getContext:()=>({setTransform(){}})})
+atHome=true;heroPieces=[];orbitField=()=>{};density=()=>1
+draw=()=>{assert.equal(pieces,heroPieces);assert.equal(camera.length,3)}
+sizeDash()
+assert(heroCam)
+assert.equal(original,pieces)
+assert.equal(originalCam,camera)
+console.log('Cosmos OK')
+`)
