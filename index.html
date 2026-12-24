@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.4 · Treino livre</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.5 · Treino livre</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -15,17 +15,59 @@
 #modal b{color:var(--gold)}
 @media(max-width:350px),(max-height:580px){#recent{font-size:13px}#log{gap:4px}#count{font-size:13px}}
 @media(max-height:580px){#log{flex-direction:column;height:auto}#log svg{display:none}}
-</style>
+#openAlg{width:auto;border-radius:24px;color:var(--gold);padding:0 15px}
+#player{width:min(94vw,540px);background:linear-gradient(155deg,#1b1919f5,#101015);border:1px solid #ffd48b36;border-radius:24px;padding:14px 18px;box-shadow:0 15px 45px #0009}
+#player:not([hidden]){display:grid;gap:9px}
+.line{display:flex;align-items:center;gap:8px}
+.line strong{font-size:19px;letter-spacing:-.5px}
+#progress{color:var(--gold);font-size:14px;margin-right:auto;font-variant-numeric:tabular-nums}
+#player button,#rate{height:42px;padding:0 12px;border-radius:13px}
+#player #leave{height:34px;width:36px;padding:0;border:none;background:transparent}
+#alg{width:0;flex:1;max-width:none;min-width:0;background:#09090d;border:1px solid #ffffff29;border-radius:12px;padding:10px 12px;color:white;font:17px monospace;user-select:text}
+#alg:focus,#player button:focus-visible{outline:2px solid var(--gold)}
+#strip{display:flex;gap:5px;align-items:center;overflow:auto;scrollbar-width:thin;min-height:38px}
+#strip span{padding:6px 10px;background:#ffffff09;color:#bfbac0;border-radius:9px;font:600 16px monospace}
+#strip .current,#player #play,#player #practice{background:#ffda99;color:#211507}
+#strip .past{color:#ffda99}
+#player .transport button{flex:1;padding:0;min-width:0}
+#player #play{flex:1.45}
+#player [aria-pressed=true]{color:var(--gold);border-color:#ffda99;background:#473422}
+#origin,#practice{flex:1}
+#note{font-size:13px;color:#c9c6c5;line-height:1.4}
+#note.error{color:#ff9e88}
+.executing section,.executing nav,.executing footer,.executing #hint,.executing header button{display:none}
+main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(max-width:460px){#player{padding:10px 12px}.line{gap:5px}#player button,#rate{font-size:13px;padding:0 5px}#openAlg{padding:0 8px;font-size:13px}header{gap:5px}.brand{gap:5px;font-size:21px}.brand svg{width:26px}}
+@media(max-height:690px){.executing header{display:none}#player:not([hidden]){gap:4px}}
+@media(orientation:landscape) and (max-height:580px){main.executing{flex-direction:row;padding:6px}.executing #area{height:100%;width:auto}.executing #area{flex:1}#player{width:min(54vw,500px);max-height:96dvh;overflow:auto;padding:7px 10px}}
+
+#note{height:2.85em;overflow:auto;user-select:text}#strip{position:relative}#strip span{flex-shrink:0}#player[hidden]{display:none}</style>
 <main><canvas id="sky"></canvas><canvas id="cube" aria-label="Cubo 3D interativo"></canvas>
-<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
+<header><div class="brand"><i data-i="logo"></i>CubeLab</div><button id="openAlg">Algoritmos</button><button id="help" aria-label="Como jogar" data-i="help"></button><button id="settings" aria-label="Configurações" data-i="settings"></button></header>
 <section><small id="title">TREINO LIVRE</small><div id="timer">00:00<span>.00</span></div><button id="log" title="Histórico e notação" aria-label="Histórico e notação"><span id="count">0 movimentos</span><span id="recent"></span><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg></button></section>
 <div id="area"></div><div id="hint">Arraste uma camada para girar ou o fundo para explorar</div>
 <nav><button id="view"></button><button id="lock"></button><button class="square" id="home" aria-label="Restaurar câmera" title="Restaurar câmera" data-i="home"></button></nav>
 <footer><button id="undo" data-i="undo">Desfazer</button><button id="mix" data-i="shuffle">Embaralhar</button><button id="reset" data-i="reset">Reiniciar</button></footer>
+<aside id="player" hidden aria-label="Executor de algoritmos">
+<div class="line"><strong>Algoritmos</strong><span id="progress"></span><button id="leave" aria-label="Voltar ao treino" data-i="close"></button></div>
+<div class="line"><input type="text" id="alg" aria-label="Sequência de movimentos" value="R U R' U'" placeholder="R U R' U'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="800"><button id="invert" title="Inverter sequência">Inverter</button></div>
+<div id="strip" aria-label="Passos da sequência"></div>
+<div class="line transport">
+<button id="rewind" data-i="reset" title="Reiniciar sequência" aria-label="Reiniciar sequência"></button>
+<button id="prev" data-i="prev" title="Passo anterior" aria-label="Passo anterior"></button>
+<button id="play" aria-label="Reproduzir"></button>
+<button id="next" data-i="next" title="Próximo passo" aria-label="Próximo passo"></button>
+<button id="repeat" data-i="repeat" title="Repetir" aria-pressed="false" aria-label="Repetir"></button>
+<select id="rate" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+</div>
+<div class="line"><button id="origin" aria-pressed="false">Usar caso inverso</button><button id="practice">Treinar caso</button></div>
+<div id="note" role="status"></div>
+</aside>
 </main><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const icons={
+play:'M7 4 20 12 7 20Z',pause:'M8 5v14M16 5v14',prev:'M5 5v14M19 5 8 12l11 7Z',next:'M19 5v14M5 5l11 7-11 7Z',repeat:'M4 11V8a3 3 0 0 1 3-3h12l-3-3m3 3-3 3M20 13v3a3 3 0 0 1-3 3H5l3 3m-3-3 3-3',
 logo:'M12 1 22 6.5V17.5L12 23 2 17.5V6.5ZM2 6.5l10 5.6 10-5.6M12 12v11M7 4l10 5.4v10.8M17 4 7 9.4v10.8M2 12l10 5.5L22 12',
 help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.83q-1 .4-1 2M12 17h.01',
 settings:'M3 6h4m4 0h10M3 18h10m4 0h4M3 12h12m4 0h2M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
@@ -52,9 +94,10 @@ function init(){
  if(stick.length)pieces.push({p,stick,pair:x===1&&z===1&&y<=0,structure:y===-1||y===0&&x*z!==0})
  }
 }
-function turn({i,l,a}){
+function turn(m){
+ const {i,a}=m
  let spin=v=>rotate(v,axes[i],a*pi/2).map(Math.round)
- for(let b of pieces)if(b.p[i]===l){b.p=spin(b.p);for(let s of b.stick)s.n=spin(s.n)}
+ for(let b of pieces)if(matchesLayer(m,b.p[i])){b.p=spin(b.p);for(let s of b.stick)s.n=spin(s.n)}
 }
 function solved(){let ns={};for(let b of pieces)for(let s of b.stick){if(ns[s.color]&&dot(ns[s.color],s.n)!==1)return false;ns[s.color]=s.n}return true}
 function sky(){
@@ -125,7 +168,7 @@ function draw(){
  for(let b of pieces){
  if(fixed?.has(b)){faces.push(...fixed.get(b));continue}
  const first=faces.length
- let moving=active&&b.p[active.i]===active.l
+ let moving=active&&matchesLayer(active,b.p[active.i])
  let basis=moving?rotated:camera
  let pos=basis[0].map((_,j)=>b.p[0]*basis[0][j]+b.p[1]*basis[1][j]+b.p[2]*basis[2][j])
  for(let i=0;i<3;i++)for(let sign of [-1,1]){
@@ -133,7 +176,7 @@ function draw(){
  if(Math.abs(z)<.001||back&&view!==3)continue
  let s=b.stick.find(t=>t.n[i]===sign)
  // Só as superfícies do corte ficam expostas durante o giro.
- if(!s&&(!active||view===3||i!==active.i||(!moving&&b.p[i]+sign!==active.l)))continue
+ if(!s&&(!active||view===3||i!==active.i||(moving===matchesLayer(active,b.p[i]+sign))))continue
  let n=mul(axes[i],sign),center=add(pos,mul(basis[i],sign*.5)),u=basis[(i+1)%3],v=basis[(i+2)%3]
  let color=s?.color
  if(view===1&&!b.pair||view===2&&!b.structure)color=6
@@ -192,6 +235,7 @@ function update(){
  $('hint').textContent=lock===2?'Desbloqueie para voltar a girar o cubo':done?'Resolvido! Embaralhe para um novo desafio':view===1?'Siga o canto e a aresta do par amarelo e vermelho':view===2?'Observe a cruz e os pares das duas primeiras camadas':view===3?'As faces ao fundo aparecem através do cubo':lock?'Câmera fixa · Arraste uma camada para girar':'Arraste uma camada para girar ou o fundo para explorar'
  }
  $('undo').disabled=!moves.length||lock===2
+ $('openAlg').disabled=lock===2
  $('home').disabled=!!lock
  $('reset').disabled=$('mix').disabled=lock===2
  stamp();draw()
@@ -252,6 +296,7 @@ function pair(){
  let [a,b]=points.values(),[x,y]=add(b,mul(a,-1));return {d:Math.max(1,Math.hypot(x,y)),angle:Math.atan2(y,x)}
 }
 canvas.onpointerdown=e=>{
+ if(session&&(anim||playing))return
  if(busy&&active?.touch&&e.pointerType==="touch")settle()
  if(busy||lock===2||e.button!==0||points.size>=2)return
  let p=[e.clientX,e.clientY]
@@ -259,7 +304,7 @@ canvas.onpointerdown=e=>{
  if(points.size===2){
  active=null;draw();gesture=lock?null:{pair:pair(),camera,zoom};lastTap=null;return
  }
- let hit=faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
+ let hit=!session&&faces.findLast(f=>!f.back&&ctx.isPointInPath(f.path,p[0]*canvas.width/W,p[1]*canvas.height/H))
  gesture={p,hit,camera,touch:e.pointerType==="touch",start:performance.now()}
 }
 canvas.onpointermove=e=>{
@@ -305,7 +350,7 @@ function release(e){
  }
 }
 canvas.onpointerup=canvas.onpointercancel=release
-canvas.onwheel=e=>{if(!lock&&idle()){zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,1.55);draw()}}
+canvas.onwheel=e=>{if(!anim&&!playing&&!lock&&idle()){zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,1.55);draw()}}
 const modal=$('modal')
 function panel(title,body){
  modal.innerHTML='<button class="square" aria-label="Fechar">'+icon('close')+'</button><h2>'+title+'</h2>'+body
@@ -359,5 +404,163 @@ $('mix').onclick=()=>{
 $('undo').onclick=()=>{let m=moves.at(-1);if(m){active={...m,angle:0};snap(-m.a,true)}}
 $('reset').onclick=restart
 document.addEventListener('click',e=>{if(!idle()&&e.target.closest('button'))e.stopImmediatePropagation()},true)
+// O executor usa a mesma grade de peças do treino. Uma máscara seleciona
+// as camadas que se movem juntas, inclusive nos giros largos e de cubo.
+function parseAlg(input){
+ const src=input.replace(/[’′‘]/g,"'").trim()
+ if(!src)throw Error('Digite uma sequência para começar.')
+ const list=[]
+ for(let k=0;k<src.length;){
+   if(/\s/.test(src[k])){k++;continue}
+   const token=/^([RLUDFB]w?|[MESxyz]|[rludfb])([2']?)/.exec(src.slice(k))
+   if(!token)throw Error('Confira o símbolo na posição '+(k+1)+': '+src[k])
+   let [,name,mod]=token
+   if(/^[rludfb]$/.test(name))name=name.toUpperCase()+'w'
+   const f=name[0],whole='xyz'.includes(f)
+   const i=whole?'xyz'.indexOf(f):layers.findIndex(row=>row.includes(f))
+   const l=whole?1:layers[i].indexOf(f)-1
+   const mask=whole?7:(1<<(l+1))|(name.endsWith('w')?2:0)
+   const a=('LMDEB'.includes(f)?1:-1)*(mod==="'"?-1:mod==='2'?2:1)
+   list.push({name,i,l,mask,a})
+   k+=token[0].length
+ }
+ return list
+}
+function reverseMove(m){return {...m,a:-m.a}}
+function inverse(list){return list.slice().reverse().map(reverseMove)}
+function labelMove(m){
+ return m.name+(Math.abs(m.a)===2?'2':('LMDEB'.includes(m.name[0])?1:-1)===m.a?'':"'")
+}
+function matchesLayer(m,x){return m.mask===undefined?x===m.l:!!(m.mask&(1<<(x+1)))}
+let session=null,program=[],cursor=0,playing=false,looping=false,prepared=false,frameId=0,anim=null
+function restoreStart(){
+ if(prepared){init();inverse(program).forEach(turn)}
+ else pieces=structuredClone(session.pieces)
+ cursor=0;active=anim=null
+}
+function refreshPlayer(){
+ const n=program.length,idx=anim?anim.idx:cursor
+ $('progress').textContent=n?(cursor+' / '+n):''
+ const glyph=playing?'pause':'play'
+ $('play').innerHTML=icon(glyph)
+ $('play').setAttribute('aria-label',playing?'Pausar':'Reproduzir')
+ $('repeat').setAttribute('aria-pressed',String(looping))
+ $('origin').setAttribute('aria-pressed',String(prepared))
+ $('origin').textContent=prepared?'Caso inverso ✓':'Usar caso inverso'
+ for(const key of ['play','prev','next','rewind','practice','origin','invert','repeat'])$(key).disabled=!n
+ $('prev').disabled=!n||(!anim&&cursor===0)
+ $('next').disabled=!n||(!anim&&cursor===n)
+ $('openAlg').disabled=lock===2
+ const strip=$('strip')
+ for(const [i,s] of Array.from(strip.children).entries())s.className=i===idx?'current':i<cursor?'past':''
+ const focus=strip.children[Math.min(idx,n-1)]
+ if(focus)strip.scrollLeft=focus.offsetLeft-strip.offsetLeft-(strip.clientWidth-focus.offsetWidth)/2
+ if(n)$('note').textContent=prepared?'Preparação: '+inverse(program).map(labelMove).join(' '):'Arraste para mudar a vista em repouso. Treinar caso aplica a inversa ao cubo montado.'
+}
+function stopPlayer(){
+ playing=false
+ if(frameId)cancelAnimationFrame(frameId)
+ frameId=0
+}
+function loadProgram(){
+ stopPlayer()
+ const strip=$('strip')
+ strip.replaceChildren()
+ $('note').className=''
+ try{program=parseAlg($('alg').value)}
+ catch(e){program=[];$('note').className='error';$('note').textContent=e.message}
+ for(const m of program){const el=document.createElement('span');el.textContent=labelMove(m);strip.append(el)}
+ restoreStart();refreshPlayer();draw()
+}
+function beginStep(dir){
+ const idx=dir===1?cursor:cursor-1
+ if(!program[idx])return false
+ const move=dir===1?program[idx]:reverseMove(program[idx])
+ anim={idx,dir,move,amount:0,last:performance.now()}
+ active={...move,angle:0}
+ return true
+}
+function animateStep(now){
+ frameId=0
+ if(!anim)return
+ const t=anim
+ const dt=Math.max(0,now-t.last)
+ t.last=now
+ t.amount=Math.min(1,t.amount+dt*Number($('rate').value)/(Math.abs(t.move.a)===2?900:650))
+ const x=Math.min(1,t.amount/.83)
+ active.angle=t.move.a*pi/2*x*x*(3-2*x)
+ if(t.amount===1){
+   turn(t.move);cursor+=t.dir;anim=active=null
+   if(playing&&cursor===program.length){
+     if(looping)restoreStart()
+     else playing=false
+   }
+   if(playing)beginStep(1)
+   refreshPlayer()
+ }
+ draw()
+ if(anim)frameId=requestAnimationFrame(animateStep)
+}
+function playPause(){
+ if(!program.length||points.size)return
+ if(playing){stopPlayer();refreshPlayer();return}
+ stopPlayer()
+ if(!anim&&cursor===program.length)restoreStart()
+ playing=true
+ if(!anim)beginStep(1)
+ anim.last=performance.now()
+ refreshPlayer();frameId=requestAnimationFrame(animateStep)
+}
+function singleStep(dir){
+ stopPlayer()
+ if(anim&&anim.dir!==dir){
+   active=anim=null;refreshPlayer();draw();return
+ }
+ if(anim||beginStep(dir)){anim.last=performance.now();frameId=requestAnimationFrame(animateStep)}
+ refreshPlayer()
+}
+function openPlayer(){
+ if(lock===2||!idle()||session)return
+ session={pieces,camera,zoom,running:started!==null}
+ if(session.running){elapsed+=performance.now()-started;started=null}
+ prepared=false;looping=false
+ $('player').hidden=false
+ $('player').parentElement.classList.add('executing')
+ orient();loadProgram();resize();refreshPlayer()
+}
+function leavePlayer(practice){
+ stopPlayer()
+ active=anim=null
+ const saved=session
+ session=null
+ $('player').hidden=true
+ $('player').parentElement.classList.remove('executing')
+ if(practice){
+   base=inverse(program);orient();restart()
+ }else{
+   pieces=saved.pieces;camera=saved.camera;zoom=saved.zoom
+   if(saved.running)started=performance.now()
+   update()
+ }
+ resize()
+}
+$('openAlg').onclick=openPlayer
+$('leave').onclick=()=>leavePlayer(false)
+$('practice').onclick=()=>{
+ if((moves.length||base.length)&&!confirm('Encerrar a tentativa atual e preparar este caso?'))return
+ leavePlayer(true)
+}
+$('alg').oninput=loadProgram
+$('alg').onkeydown=e=>{if(e.key==='Enter'){$('alg').blur();playPause()}}
+$('invert').onclick=()=>{$('alg').value=inverse(program).map(labelMove).join(' ');loadProgram()}
+$('origin').onclick=()=>{prepared=!prepared;loadProgram()}
+$('play').onclick=playPause
+$('rewind').onclick=()=>{stopPlayer();restoreStart();refreshPlayer();draw()}
+$('prev').onclick=()=>singleStep(-1)
+$('next').onclick=()=>singleStep(1)
+$('repeat').onclick=()=>{looping=!looping;refreshPlayer()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)playPause()})
+document.addEventListener('keydown',e=>{if(session&&e.key==='Escape'&&idle())leavePlayer(false)})
+
 orient();init();resize();update();window.onresize=resize
 </script></html>

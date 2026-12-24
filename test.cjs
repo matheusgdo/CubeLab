@@ -76,3 +76,49 @@ assert.equal($('recent').textContent,"R' U' R U R'")
 restart();assert.equal($('recent').textContent,'')
 console.log('OK: notation, six repetitions, undo and restart')
 `)
+// v0.5 · Testes com relógio e elementos de interface simulados.
+eval(script.slice(0,script.lastIndexOf('orient();init();resize()'))+`
+draw=resize=()=>{};vibrate=false;orient();init()
+const snapshot=()=>JSON.stringify(pieces),initial=snapshot()
+const run=s=>{init();parseAlg(s).forEach(turn);return snapshot()}
+for(const letter of 'RLUDFBMESxyz'.split('').concat(['Rw','Lw','Fw','Bw','Uw','Dw'])){
+ for(const suffix of ['',"'",'2']){
+   const list=parseAlg(letter+suffix)
+   init();list.forEach(turn);assert.notEqual(snapshot(),initial)
+   inverse(list).forEach(turn);assert.equal(snapshot(),initial)
+ }
+}
+for(const [symbol,expr] of Object.entries({Rw:"R M'",Lw:'L M',Uw:"U E'",Dw:'D E',Fw:'F S',Bw:"B S'",x:"R M' L'",y:"U E' D'",z:"F S B'"}))assert.equal(run(symbol),run(expr))
+assert.equal(run("r2U’F"),run("Rw Rw U' F"))
+for(const bad of ['','XQ','F3','U22','R??','U M w'])assert.throws(()=>parseAlg(bad))
+for(let j=0;j<100;j++){
+ const list=Array.from({length:22},()=>parseAlg("R U2 L' Fw E S x y2 z' M2 Bw'")[Math.floor(Math.random()*11)])
+ init();list.forEach(turn);inverse(list).forEach(turn);assert.equal(snapshot(),initial)
+}
+const strip=$('strip')
+Object.assign(strip,{children:[],replaceChildren(){this.children=[]},append(el){this.children.push(el)}})
+document.createElement=()=>({})
+for(let id of ['play','repeat','origin'])$(id).setAttribute=()=>{}
+$('player').parentElement={classList:{add(){},remove(){}}}
+let queue=new Map(),id=0
+requestAnimationFrame=f=>{queue.set(++id,f);return id}
+const cancelAnimationFrame=id=>queue.delete(id)
+function tick(){for(const [id,f] of [...queue]){queue.delete(id);f(anim.last+99)}}
+function drain(){for(let i=0;i<500&&queue.size;i++)tick();assert(!queue.size)}
+$('rate').value=1;$('alg').value="R U R' U'"
+restart();finish({i:2,l:-1,a:1},false);const prior=snapshot()
+openPlayer();assert.equal(started,null)
+singleStep(1);drain();assert.equal(cursor,1)
+singleStep(-1);drain();assert.equal(snapshot(),prior)
+playPause();tick();playPause();assert(!playing&&anim&&queue.size===0)
+playPause();drain();assert.equal(cursor,4)
+$('origin').onclick();const preparedStart=snapshot();playPause();drain();assert.equal(snapshot(),initial)
+$('rewind').onclick();assert.equal(snapshot(),preparedStart)
+$('repeat').onclick();playPause();for(let n=0;n<31;n++)tick()
+assert(playing&&cursor===0)
+leavePlayer(false);assert.equal(snapshot(),prior);assert.equal(moves.length,1);assert(started!==null)
+restart();openPlayer();$('invert').onclick();assert.equal($('alg').value,"U R U' R'")
+$('invert').onclick();leavePlayer(true);assert.equal(snapshot(),preparedStart)
+program.forEach(m=>finish(m,false));assert(done&&solved());restart();assert.equal(snapshot(),preparedStart)
+console.log('OK: executor, inverse, wide turns, rotations, step, pause, loop, session and practice')
+`)
