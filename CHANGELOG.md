@@ -2,6 +2,19 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v0.14.0 · 24/12/2026 — Full PLL
+
+- Resolva a última camada em uma etapa com 21 casos de PLL em cinco grupos. Os diagramas mostram as quatro laterais e as dicas indicam pares e trios de cores.
+- Use o guia por blocos ou teste a memória com revisão espaçada. A biblioteca em duas etapas continua disponível.
+- Ua, Ub, H e Z compartilham progresso entre as bibliotecas. T e Y têm objetivos diferentes em cada modo e mantêm registros independentes.
+- A suíte verifica as 21 classes e as 284 permutações que exigem PLL. O autor aprovou os testes da prévia no Galaxy A16 5G.
+
+## v0.14.0-beta.1 · 24/12/2026 — Full PLL
+
+- Biblioteca com 21 casos, cinco grupos, filtro de progresso e diagramas laterais.
+- Treino por blocos, reprodução, dicas e revisão espaçada. O modo em duas etapas permanece disponível.
+- Verificação dos 21 casos e das 284 permutações que exigem PLL.
+
 ## v0.13.0 · 24/12/2026 — Full OLL
 
 - Estude os 57 casos em uma etapa com diagramas, filtros, guia por blocos e revisão espaçada.

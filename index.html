@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.13.0 · Cosmos</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080b"><title>CubeLab v0.14.0 · Cosmos</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff7eb;background:#07070a;font:16px system-ui,sans-serif;user-select:none;overflow:hidden;--gold:#ffd48b}main{height:100dvh;display:flex;flex-direction:column;align-items:center;isolation:isolate;padding:max(15px,env(safe-area-inset-top)) 0 max(4vh,env(safe-area-inset-bottom));position:relative}canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;z-index:-1}#sky{z-index:-2}header,section,nav,button,footer,.brand,label{display:flex;align-items:center}header{width:94%;gap:9px;max-width:1440px;margin:4px auto 0}.brand{font-size:26px;letter-spacing:-1.4px;font-weight:650;gap:9px;margin-right:auto}.brand i{display:flex}.brand svg{width:32px;height:35px;color:var(--gold)}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff21;background:#16161bd9;border-radius:15px;justify-content:center;gap:9px;height:46px;padding:0 16px;font-size:14px;font-weight:550;transition:background .2s}button:hover{background:#29282c}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}header button,.square{padding:0;width:46px;border-radius:50%}section{flex-direction:column;margin-top:clamp(0px,2vh,34px);pointer-events:none}small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:2.6px}#timer{font-size:clamp(36px,6.4vh,70px);letter-spacing:-2px;font-weight:450;font-variant-numeric:tabular-nums;line-height:1.32}#timer span{color:#b5b2b0;font-size:.65em}#count,#hint{font-size:14px;color:#bdb9b6}#area{width:100%;flex:1;pointer-events:none}#hint{margin-bottom:2.5vh;pointer-events:none;text-align:center;padding:0 10px}nav,footer{gap:10px}nav button{border-radius:25px}nav svg{color:var(--gold);width:19px}footer{margin-top:2vh}footer button{height:56px;font-size:15px}#mix{background:linear-gradient(110deg,#ffedcc,#ffce7f);color:#211709;font-weight:650;padding:0 30px}#mix:hover{filter:brightness(1.08)}dialog{width:min(390px,94%);background:#141417;border:1px solid #ffffff23;color:inherit;border-radius:25px;padding:22px}dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}h2{font-size:21px;margin:6px 0 23px}dialog .square{float:right;height:38px;width:38px}dialog .option{width:100%;height:auto;align-items:start;flex-direction:column;gap:5px;padding:13px;margin-top:9px}dialog span,p{color:#c6c3bf;font-size:14px;line-height:1.5;font-weight:400}.active{border-color:var(--gold);color:var(--gold)}label{justify-content:space-between;margin:18px 0;gap:9px;font-size:15px}input{accent-color:#ffd48b;max-width:42%}input[type=checkbox]{width:20px;height:20px}
 @media(max-width:540px){header{width:91%}.brand{font-size:23px}button{padding:0 12px;gap:6px}footer button:not(#mix){flex-direction:column;font-size:12px;gap:3px;min-width:69px}#mix{padding:0 16px}nav,footer{gap:6px}#hint{font-size:13px}header button{width:42px;height:42px}}
@@ -212,7 +212,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:480px){#brandD{font-size:18px;gap:4px}#brandD svg{width:21px}}
 @media(max-width:365px){#dash #freeD svg,#dash #resumeD i,#brandD svg{display:none}#dash .actionsD button{font-size:13px;padding:0 4px}}
-#dash #fullD,#dash #crossD,#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
+#dash #oneD,#dash #fullD,#dash #crossD,#dash #ollD,#dash #pllD{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:0 16px;background:#191824;border:1px solid #bba2ff35;color:#e4daff;border-radius:16px;height:54px;font-weight:600}
 #ollD small,#pllD small{font-weight:400;color:#c9b9ee}
 
 #ollLibrary{width:min(790px,97vw);max-height:94dvh;overscroll-behavior:contain;padding:0;background:radial-gradient(ellipse at top left,#292038,#101016 60%)}
@@ -243,7 +243,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #ollGrid h3{grid-column:1/-1;font-size:14px;letter-spacing:.3px;color:#f3dcaf;margin:10px 0 2px}
 #hint :is(#toCorners,#toEdges){pointer-events:auto;height:34px;padding:0 16px;background:#ffda97;color:#211809;border-radius:22px;font-size:13px;margin:auto}
 #stage:not(.executing) #hint:has(#toCorners,#toEdges){display:flex;height:38px;align-items:center}
-#dash #pllD{background:#102426;border-color:#77d4c13b;color:#a4ebdc;margin-top:8px}
+#dash #oneD,#dash #pllD{background:#102426;border-color:#77d4c13b;color:#a4ebdc;margin-top:8px}
 #pllD small{color:#a4d9cf}
 #pllGuide{display:flex;width:min(94%,390px);align-items:center;justify-content:space-between;gap:5px;padding:9px 12px 10px 14px;background:#122326;border:1px solid #88e8cd42;border-radius:18px;margin-bottom:12px}
 #pllGuide[hidden],.executing #pllGuide,#pllGuide:not([hidden])+#hint{display:none}
@@ -340,6 +340,10 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #pairBox .targetPair{width:min(185px,37vh);margin:20px auto}
 #pairBox button:disabled{opacity:1}
 #pairBox .pairGo:disabled{opacity:.4}
+#oneD small{color:#a4d9cf;font-weight:400}
+#oneTools{padding:0 14px 8px}
+#oneTools select{width:100%;height:44px;background:#21202c;border:1px solid #ffffff24;border-radius:12px;color:#eceaf8;padding:0 10px}
+#oneTools small{display:block;margin-top:8px;color:#99e7d5}
 </style>
 <div id="dash" hidden>
 <div class="topD"><div class="wrapD">
@@ -370,6 +374,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <button id="crossD"><span>Cruz inicial</span><small>Planejar e resolver ›</small></button>
 <button id="ollD"><span>Orientação · OLL</span><small id="ollLabel">10 lições ›</small></button>
 <button id="fullD"><span>Full OLL</span><small id="fullLabel">57 casos ›</small></button>
+<button id="oneD"><span>Full PLL</span><small id="oneLabel">21 casos ›</small></button>
 <button id="pllD"><span>Permutação · PLL</span><small id="pllLabel">6 lições ›</small></button>
 <div class="headD lowerD"><h2 id="reviewTitle"></h2><button id="allD">Ver todos <i data-i="arrow"></i></button></div>
 <div id="casesD"></div>
@@ -419,6 +424,7 @@ main.executing{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 <header><button id="closeOLL" class="square" data-i="close" aria-label="Fechar"></button><h2 id="lastTitle">Biblioteca OLL</h2><select id="ollFilter" aria-label="Filtrar por progresso"><option value="">Todos</option><option value="0">Novo</option><option value="1">Aprendendo</option><option value="2">Revisar</option><option value="3">Dominado</option></select></header>
 <p><b id="ollSummary"></b> · <span id="stageCount">Duas etapas</span><br><span id="lastIntro"></span></p>
 <div hidden id="fullTools"><div><input type="search" inputmode="numeric" id="num13" aria-label="Número do OLL" maxlength="2" placeholder="Nº 1–57"><select id="family13" aria-label="Forma do caso"></select><select id="len13" aria-label="Movimentos"><option value="">Giros</option><option value="8">Até 8</option><option value="9">9</option><option value="10">10</option><option value="11">11+</option></select></div><div><b id="matches13" aria-live="polite"></b><button id="clear13">Limpar filtros</button></div><button id="pairStart">Duelo visual · 6 rodadas</button></div>
+<div id="oneTools" hidden><select id="oneGroup" aria-label="Grupo da PLL"><option value="">Todos os grupos</option><option value="0">Só arestas</option><option value="1">Só cantos</option><option value="2">Troca adjacente</option><option value="3">Troca diagonal</option><option value="4">Ciclos duplos · G</option></select><small id="oneCount" aria-live="polite"></small></div>
 <div id="reviewBox"><div><b>Revisão de memória</b><small id="reviewText"></small></div><button id="dueButton" hidden></button></div>
 <details id="rulesOLL"><summary>Como funcionam os prazos?</summary>Resolva um caso novo ou marque Aprendendo para revisar amanhã. Revisar coloca o caso na fila de hoje. Novo remove o agendamento. Os prazos são 1, 3, 7, 15 e 30 dias. Acertar no prazo avança uma etapa. Usar ajuda e concluir ou tocar em Esqueci reinicia em 1 dia. Acertos antecipados e repetições mantêm a data. Sair descarta a tentativa aberta.</details>
 <button id="resumeOLL" hidden></button><div id="ollGrid"></div></dialog>
@@ -1024,7 +1030,45 @@ const extraOLL=[
  [57, "E", "F U F' M' F U' F' M"]
 ].map(([id,family,alg])=>({id,family,alg,name:families13[family]}))
 const fullOLL=[...extraOLL,...ollCases].sort((a,b)=>a.id-b.id)
-const lastLayerCases=[...edgeCases,...fullOLL,...pllCases]
+const groupsPLL=["Só arestas", "Só cantos", "Troca adjacente", "Troca diagonal", "Ciclos duplos · G"]
+const advancedPLL=[
+ ['Aa',1,"R' F R' B2 R F' R' B2 R2"],
+ ['Ab',1,"R2 B2 R F R' B2 R F' R"],
+ ['E',1,"R B' R' F R B R' F' R B R' F R B' R' F'"],
+ ['T',2,pllCases.find(c=>c.name==='T').alg],
+ ['Ja',2,"R' U L' U2 R U' R' U2 R L U'"],
+ ['Jb',2,"R U R' F' R U R' U' R' F R2 U' R' U'"],
+ ['Ra',2,"R U' R' U' R U R D R' U' R D' R' U2 R' U'"],
+ ['Rb',2,"R' U2 R U2 R' F R U R' U' R' F' R2 U'"],
+ ['F',2,"R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R"],
+ ['Y',3,pllCases.find(c=>c.name==='Y').alg],
+ ['V',3,"R' U R' U' R D' R' D R' U D' R2 U' R2 D R2"],
+ ['Na',3,"R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"],
+ ['Nb',3,"R' U R U' R' F' U' F R U R' F R' F' R U' R"],
+ ['Ga',4,"R2 U R' U R' U' R U' R2 D U' R' U R D' U"],
+ ['Gb',4,"U' D R' U' R U D' R2 U R' U R U' R U' R2"],
+ ['Gc',4,"R2 U' R U' R U R' U R2 D' U R U' R' D U'"],
+ ['Gd',4,"U D' R U R' U' D R2 U' R U' R' U R' U R2"]
+].map(([name,group,alg])=>({name,group,alg,pll:true,id:'one'+name,get tip(){return readPLL(this)}}))
+const fullPLL=[...pllCases.filter(c=>!c.corners),...advancedPLL]
+function readPLL(c){
+ const saved=pieces
+ try{
+  init();prepareOLL(c).forEach(turn)
+  const faces=['frente','direita','atrás','esquerda']
+  const rows=[[0,1],[1,0],[0,-1],[-1,0]].map(([x,z])=>{
+   const row=[]
+   for(const b of pieces)if(b.p[1]===1)for(const s of b.stick){
+    if(s.n[0]===x&&s.n[2]===z)row[1+z*b.p[0]-x*b.p[2]]=s.color
+   }
+   return row
+  })
+  const describe=([a,b,c])=>a===c?(a===b?'trio':'cantos iguais'):a===b?'par à esquerda':b===c?'par à direita':'três cores'
+  const clues=rows.map((r,i)=>faces[i]+' · '+describe(r))
+  return clues.join('  /  ')
+ }finally{pieces=saved}
+}
+const lastLayerCases=[...edgeCases,...fullOLL,...pllCases,...advancedPLL]
 const family13=c=>c.family||'X'
 const count13=c=>c.alg.split(' ').length
 function tip13(c){
@@ -1404,6 +1448,7 @@ function leaveReview(){
  const pll=!!ollTraining.pll;exitRec();chooseOLL(pll,showingFull)
 }
 
+let oneScroll=0
 let showingPLL=false,showingFull=false,fullScroll=0
 function pairMask(c,angle){
  let mask=ollPattern(c)
@@ -1505,19 +1550,22 @@ function compareOLL(a=43,b=44){
 }
 
 function chooseOLL(pll=false,full=false){
+ const one=pll&&full,extended=full
  full=full&&!pll
- const catalog=pll?pllCases:full?fullOLL:allOLL
- if(showingPLL!==pll||showingFull!==full)$('ollFilter').value=''
- showingPLL=pll;showingFull=full
+ const catalog=one?fullPLL:pll?pllCases:full?fullOLL:allOLL
+ if(showingPLL!==pll||showingFull!==extended)$('ollFilter').value=''
+ showingPLL=pll;showingFull=extended
  $('fullTools').hidden=!full
- $('stageCount').textContent=full?'Uma etapa':'Duas etapas'
+ $('oneTools').hidden=!one
+ const selectGroup=$('oneGroup')
+ $('stageCount').textContent=extended?'Uma etapa':'Duas etapas'
  const family=$('family13'),length=$('len13'),number=$('num13')
  if(full&&!family.options.length)family.innerHTML='<option value="">Todas as formas</option>'+Object.entries(families13).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
 
- $('lastTitle').textContent=pll?'Biblioteca PLL':full?'Full OLL':'Biblioteca OLL'
- $('lastIntro').textContent=full?'Vista de cima, frente embaixo. As faixas indicam os adesivos laterais. Filtre por forma ou quantidade de movimentos.':pll?'Compare as faixas laterais com os centros. A frente fica embaixo. M gira a camada do meio como L.':'Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.'
+ $('lastTitle').textContent=one?'Full PLL':pll?'Biblioteca PLL':full?'Full OLL':'Biblioteca OLL'
+ $('lastIntro').textContent=one?'Resolva o cubo em uma etapa. A frente fica embaixo. Compare os pares e trios de cores nas faixas laterais.':full?'Vista de cima, frente embaixo. As faixas indicam os adesivos laterais. Filtre por forma ou quantidade de movimentos.':pll?'Compare as faixas laterais com os centros. A frente fica embaixo. M gira a camada do meio como L.':'Vista de cima, frente embaixo. Na cruz, ignore os cantos. Depois, oriente os quatro cantos.'
  for(const c of catalog)if(ollLevel(c)&&!scheduleOLL[c.id])enrollOLL(c,ollLevel(c))
- const box=$('ollLibrary'),resume=ollTraining&&!!ollTraining.pll===pll&&(pll||catalog.some(c=>c.id===ollTraining.id))&&(!done||ollTraining.corners&&!solved())
+ const box=$('ollLibrary'),resume=ollTraining&&!!ollTraining.pll===pll&&((pll&&!one&&ollTraining.adjustOnly)||catalog.some(c=>c.id===ollTraining.id))&&(!done||ollTraining.corners&&!solved())
  $('resumeOLL').hidden=!resume
  if(resume)$('resumeOLL').textContent='Continuar · '+caseTitle(ollTraining)
  $('resumeOLL').onclick=()=>{box.close();hideDash();fromDash=false}
@@ -1536,36 +1584,38 @@ function chooseOLL(pll=false,full=false){
   let visible=0
   for(const c of ordered){
    if(full&&(family.value&&family13(c)!==family.value||number.value&&c.id!==Number(number.value)||length.value&&length.value!==String(Math.min(11,Math.max(8,count13(c))))))continue
+   if(one&&selectGroup.value!==''&&Number(selectGroup.value)!==(c.group||0))continue
    const level=ollLevel(c)
    if($('ollFilter').value&&Number($('ollFilter').value)!==level)continue
    visibleIds.push(c.id);visible++
-   const group=full?count13(c)+' movimentos':pll?(c.corners?'01 · Permutar os cantos':'02 · Permutar as arestas'):c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
+   const group=one?groupsPLL[c.group||0]:full?count13(c)+' movimentos':pll?(c.corners?'01 · Permutar os cantos':'02 · Permutar as arestas'):c.edge?'01 · Formar a cruz':'02 · Orientar os cantos'
    if(section!==group){
     const heading=document.createElement('h3')
     heading.textContent=section=group;grid.append(heading)
    }
    const tile=document.createElement('article')
-   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(pll?(c.corners?'CANTOS':'ARESTAS'):c.edge?'CRUZ':'OLL '+c.id)+'</small>'+(pll?diagramPLL(c):diagramOLL(c))+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+caseTitle(c)+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
+   tile.innerHTML='<button id="ollCase'+c.id+'"><small>'+(one?count13(c)+' GIROS':pll?(c.corners?'CANTOS':'ARESTAS'):c.edge?'CRUZ':'OLL '+c.id)+'</small>'+(pll?diagramPLL(c):diagramOLL(c))+'<strong>'+c.name+'</strong></button><select aria-label="Progresso de '+caseTitle(c)+'">'+levelsF.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('')+'</select>'
    const select=tile.querySelector('select')
    select.value=level;select.dataset.level=level
    select.onchange=()=>{setOLL(c,Number(select.value));enrollOLL(c,Number(select.value));paint();paintDash()}
-   tile.querySelector('button').onclick=()=>{if(full)fullScroll=box.scrollTop;box.close();openPlayer(c)}
+   tile.querySelector('button').onclick=()=>{if(one)oneScroll=box.scrollTop;else if(full)fullScroll=box.scrollTop;box.close();openPlayer(c)}
    const test=document.createElement('button')
    test.className='testOLL';test.textContent='Testar · '+whenOLL(c)
    test.setAttribute('aria-label','Testar '+caseTitle(c)+' de memória. Revisão · '+whenOLL(c))
-   test.onclick=()=>{if(full)fullScroll=box.scrollTop;beginReview([c])};tile.append(test)
+   test.onclick=()=>{if(one)oneScroll=box.scrollTop;else if(full)fullScroll=box.scrollTop;beginReview([c])};tile.append(test)
    grid.append(tile)
   }
   if(full)$('pairStart').onclick=()=>visibleIds.length>=2?compareOLL(...visibleIds.slice(0,2)):compareOLL(visibleIds[0]||43,visibleIds[0]===44?43:44)
+  if(one)$('oneCount').textContent=visible+(visible===1?' caso':' casos')
   if(full)$('matches13').textContent=visible+(visible===1?' caso':' casos')
   if(!grid.children.length)grid.textContent='Nenhum caso neste filtro.'
  }
- const filter13=()=>{fullScroll=0;box.scrollTop=0;paint()}
- family.onchange=length.onchange=number.oninput=filter13
+ const filter13=()=>{if(one)oneScroll=0;else fullScroll=0;box.scrollTop=0;paint()}
+ selectGroup.onchange=family.onchange=length.onchange=number.oninput=filter13
  $('clear13').onclick=()=>{family.value=length.value=number.value=$('ollFilter').value='';filter13()}
  $('ollFilter').onchange=filter13
  $('closeOLL').onclick=()=>box.close()
- paint();box.showModal();box.scrollTop=full?fullScroll:0
+ paint();box.showModal();box.scrollTop=one?oneScroll:full?fullScroll:0
 }
 function bottomSolved(){
  const centers=[]
@@ -2481,7 +2531,9 @@ function pickReviews(){
 }
 function paintDash(){
  const pendingPLL=dueOLL(todayOLL(),pllCases).length
- $('pllLabel').textContent=ollTraining?.pll&&!done?'Continuar '+ollTraining.name+' ›':pendingPLL?pendingPLL+' para revisar ›':pllCases.filter(c=>ollLevel(c)===3).length+'/6 dominados ›'
+ const dueOne=dueOLL(todayOLL(),fullPLL).length
+ $('oneLabel').textContent=ollTraining?.pll&&!done&&fullPLL.some(c=>c.id===ollTraining.id)?'Continuar '+ollTraining.name+' ›':dueOne?dueOne+' para revisar ›':fullPLL.filter(c=>ollLevel(c)===3).length+'/21 dominados ›'
+ $('pllLabel').textContent=ollTraining?.pll&&!done&&ollTraining.group===undefined?'Continuar '+ollTraining.name+' ›':pendingPLL?pendingPLL+' para revisar ›':pllCases.filter(c=>ollLevel(c)===3).length+'/6 dominados ›'
  const dueFull=dueOLL(todayOLL(),fullOLL).length
  $('fullLabel').textContent=dueFull?dueFull+' para revisar ›':fullOLL.filter(c=>ollLevel(c)===3).length+'/57 dominados ›'
  $('ollLabel').textContent=ollTraining&&!ollTraining.pll&&!ollTraining.family&&!done?'Continuar '+ollTraining.name+' ›':dueOLL().length?dueOLL().length+' para revisar ›':ollTotal()+'/10 dominados ›'
@@ -2564,6 +2616,7 @@ function initDash(){
  $('crossD').onclick=crossMenu
  $('ollD').onclick=()=>chooseOLL()
  $('fullD').onclick=()=>chooseOLL(false,true)
+ $('oneD').onclick=()=>chooseOLL(true,true)
  $('pllD').onclick=()=>chooseOLL(true)
  $('freeD').onclick=()=>{
   const enter=()=>{hideDash();fromDash=false

@@ -248,6 +248,36 @@ function verifyGuide(lesson){
  assert.equal(guideStep(lesson,trace),null)
  trace.forEach(turn)
 }
+// Leia o anel superior a partir do canto traseiro esquerdo, em sentido horário.
+// Cada par de ajustes U roda a origem e o destino por um número par de posições.
+const pllSignatures={"T": "01472563", "Y": "01634725", "Ua": "01254763", "Ub": "01274365", "H": "05274163", "Z": "03214765", "Aa": "01632547", "Ab": "01436527", "E": "03654721", "Ga": "01652743", "Gb": "01476325", "Gc": "05276341", "Gd": "03472165", "Ra": "03216547", "Rb": "01432765", "Ja": "01256347", "Jb": "01236745", "F": "01276543", "V": "01654327", "Na": "01674523", "Nb": "05634127"}
+const permutations14=new Set()
+assert.equal(fullPLL.length,21)
+assert.equal(new Set(fullPLL.map(c=>c.name)).size,21)
+assert(pllEdges.every(c=>fullPLL.includes(c)))
+for(const c of fullPLL){
+ const before=snapshot()
+ assert.equal((diagramPLL(c).match(/<rect/g)||[]).length,21)
+ assert(c.tip.length>0)
+ assert.equal(snapshot(),before)
+ init()
+ const position=b=>[-4,-3,-2,1,4,3,2,-1].indexOf(3*b.p[2]+b.p[0])
+ const ring=pieces.filter(b=>b.p[1]===1&&b.stick.length>1).sort((a,b)=>position(a)-position(b))
+ prepareOLL(c).forEach(turn)
+ assert(ollSolved()&&!solved())
+ const perm=ring.map(position),variants=new Set()
+ for(let pre=0;pre<8;pre+=2)for(let post=0;post<8;post+=2){
+  variants.add(perm.map((_,i)=>(perm[(i+pre)%8]+post)%8).join(''))
+ }
+ assert.equal([...variants].sort()[0],pllSignatures[c.name])
+ for(const key of variants){assert(!permutations14.has(key));permutations14.add(key)}
+ openPlayer(c);playPause();drain();assert(solved())
+ leavePlayer(true);verifyGuide(c);assert(solved())
+}
+assert.equal(permutations14.size,284)
+for(let offset=0;offset<8;offset+=2)assert(!permutations14.has(Array.from({length:8},(_,i)=>(i+offset)%8).join('')))
+ollTraining=null;training=null;base=[];restart()
+console.log('OK: Full PLL, 21 distinct classes, 284 permutations, playback and guides')
 for(let i=0;i<casesF.length;i++)for(const variant of [1,2]){
  study=i;openPlayer()
  if(variant===2)$('invert').onclick()

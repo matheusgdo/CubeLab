@@ -2,6 +2,14 @@
 
 [Projeto](README.md) · [Código do aplicativo](index.html) · [Testes](testes.md)
 
+## Por que existem 21 PLLs?
+
+Com o topo orientado e as duas primeiras camadas prontas, os quatro cantos e as quatro arestas podem mudar de lugar. A paridade das duas permutações deve coincidir. Isso dá 4! × 4! / 2 = 288 estados. Quatro deles se resolvem apenas com um ajuste de U, incluindo a posição já resolvida.
+
+O teste percorre o anel superior em sentido horário, a partir do canto traseiro esquerdo. Registra o destino de cada uma das oito peças. Cada giro de U desloca a numeração em duas casas. Ao variar a posição inicial e o ajuste final, cada algoritmo gera até 16 representações. A menor sequência de oito dígitos identifica o grupo. As simetrias explicam por que os grupos têm tamanhos diferentes.
+
+As 21 assinaturas devem coincidir com as referências da suíte. Os grupos não podem se sobrepor e devem cobrir as 284 posições restantes. O aplicativo calcula os diagramas executando o inverso de cada sequência em uma cópia temporária do cubo.
+
 ## Como reconhecer os 57 casos de OLL
 
 Com o F2L resolvido, a orientação de três arestas determina a quarta. O mesmo vale para os cantos. Assim, há 2³ × 3³ = 216 combinações de orientação. Uma já tem o topo orientado. As outras 215 formam 57 grupos quando consideramos equivalentes os giros de U. Alguns desenhos têm simetria e aparecem em menos de quatro posições diferentes.

@@ -2,6 +2,23 @@
 
 Execute `node test.cjs` na raiz do repositório. O teste lê o script do HTML e simula elementos da página, eventos e quadros de animação. Uma asserção com falha interrompe o processo. Para conferir o resultado de uma versão anterior sem mudar a pasta atual, use uma segunda árvore de trabalho.
 
+## Distribuição v0.14.0
+
+O autor confirmou o funcionamento da prévia v0.14.0-beta.1 no Galaxy A16 5G após o roteiro de T, Aa, Ga e Na. O HTML desta distribuição preserva o código testado, com alteração apenas do número da versão no título. A suíte foi executada com Node.js 24.24.0 após a extração do ZIP.
+
+Para repetir a verificação, execute `node test.cjs` na pasta extraída. Confira a mensagem final `Cosmos OK`. O teste usa o motor da própria distribuição. Os testes de navegador são separados dessa suíte.
+
+## Full PLL · v0.14.0-beta.1
+
+Execute a suíte para verificar a identidade dos casos, os 21 diagramas, a reprodução e a resolução guiada. O navegador foi testado com telas simuladas de 320×650, 360×740, 385×830, 800×390 e 1366×768.
+
+### Teste curto no celular
+
+1. Em Full PLL, escolha Troca adjacente e reproduza T. O cubo deve terminar resolvido. Em Permutação · PLL, o T deve continuar para Ua.
+2. Em Só cantos, treine Aa com o guia. Verifique se os giros da face de trás são confortáveis.
+3. Em Ciclos duplos, escolha Testar no cartão Ga. Peça uma dica, confira as laterais e conclua. Ao voltar, o grupo deve manter os quatro casos.
+4. Opcionalmente, confira se o nível de Ua aparece nas duas bibliotecas e se o de T é independente. Anote os níveis anteriores antes de alterá-los.
+
 ## Verificação da v0.13.0
 
 A suíte cobre a identificação dos 57 casos, as 215 máscaras distintas e 12.768 comparações do duelo. O usuário aprovou os filtros e o duelo no Galaxy A16. A revisão de erros foi testada por simulação de navegador. Para reproduzir, siga o roteiro abaixo.

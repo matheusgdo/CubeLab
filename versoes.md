@@ -1,26 +1,14 @@
-# Como preparar uma versão do CubeLab
+# Publicar CubeLab v0.14.0 — Full PLL
 
-[Projeto](README.md) · [Verificações](testes.md) · [Histórico](CHANGELOG.md)
+[Projeto](README.md) · [Testes](testes.md) · [Notas de versão](CHANGELOG.md)
 
-## Publicação da v0.13.0
-
-Na [pasta principal do CubeLab](https://github.com/matheusgdo/CubeLab), atualize os oito arquivos extraídos do ZIP estável. Use o commit `feat: completa Full OLL com 57 casos e duelo visual`. Crie a [release](https://github.com/matheusgdo/CubeLab/releases/new) com a tag `v0.13.0` e o título **CubeLab v0.13.0 — Full OLL**. Copie a seção correspondente do CHANGELOG, anexe o ZIP estável e confira o link de download após publicar. Mantenha o Full PLL em outra pasta durante os testes.
+1. Extraia `CubeLab-v0.14.0.zip` em uma pasta própria. Confira o título ao abrir `index.html` e execute `node test.cjs`.
+2. Na [raiz do projeto](https://github.com/matheusgdo/CubeLab), atualize os oito arquivos extraídos. Preserve arquivos adicionais do repositório. Use o commit `feat: completa a biblioteca de PLL com 21 casos`.
+3. Abra [Nova release](https://github.com/matheusgdo/CubeLab/releases/new). Crie a tag `v0.14.0` no commit conferido e use o título **CubeLab v0.14.0 — Full PLL**.
+4. Copie a primeira seção do [CHANGELOG](CHANGELOG.md), até a próxima versão. Anexe o arquivo original `CubeLab-v0.14.0.zip` e publique como versão estável.
+5. Confira o [download do pacote](https://github.com/matheusgdo/CubeLab/releases/download/v0.14.0/CubeLab-v0.14.0.zip) e o link no README. O link direto funciona depois que a release e o anexo estão disponíveis.
 
 ## Conteúdo da distribuição
 
 O arquivo `index.html` reúne o aplicativo, os estilos e o motor. Basta abri-lo no navegador. O ZIP completo também inclui `test.cjs`, `cubelab-f2l.svg`, `README.md`, `CHANGELOG.md`, `motor.md`, `testes.md` e `versoes.md`.
 
-## Antes de publicar
-
-1. Compare a pasta de trabalho com a branch principal. Preserve mudanças locais e revise o que entrará no commit.
-2. Execute `node test.cjs` na raiz. Siga o [roteiro de testes](testes.md) e registre os resultados com a versão que foi testada.
-3. Confira a versão no título do HTML, a seção de download do README e o histórico. Atualize a documentação técnica se a lógica mudou.
-4. Extraia o ZIP final em uma pasta vazia, execute a suíte novamente e abra o HTML. Confira se o pacote contém apenas os oito arquivos indicados.
-
-## Commit e release
-
-Registre a mudança na branch de trabalho. Depois de integrar as alterações à branch principal, confira se o commit escolhido contém a versão testada. Crie uma tag inédita nesse commit. Para uma correção posterior, use uma nova versão e preserve as tags publicadas.
-
-Para a v0.13.0, use a tag `v0.13.0` e anexe `CubeLab-v0.13.0.zip` à release. O link direto do README depende do nome exato do anexo. O arquivo de código-fonte que o GitHub gera automaticamente tem outro endereço.
-
-Confira o download pelo README e abra a cópia distribuída. A hospedagem do aplicativo tem um processo de atualização separado.
