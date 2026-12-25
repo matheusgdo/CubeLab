@@ -4,6 +4,8 @@
 
 ## v1.1.0 · 25/12/2026 — Contas e sincronização
 
+Em 25/12/2026, o autor aprovou a v1.1.0 no Galaxy A16 e no notebook Windows, incluindo os indicadores de conexão, a sincronização após uso offline e a navegação na tela de privacidade.
+
 - Perfil local, login Google via Supabase, sessão persistente e modo convidado.
 - Combinação opcional de históricos, níveis, dias de prática e revisões. A primeira combinação salva uma cópia local. O aplicativo retoma o envio ao reconectar.
 - Indicadores de conexão e horário da última sincronização na aba Conta.

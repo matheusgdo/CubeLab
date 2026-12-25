@@ -54,4 +54,4 @@ https://gkavcpiberiwixcqhyec.supabase.co/auth/v1/callback
 
 ## Validação
 
-A Beta 4 teve sincronização bidirecional confirmada no Galaxy A16 e no notebook. A v1.1.0 passou pelos testes automatizados com login e sincronização simulados, sete tamanhos de tela no perfil, servidor HTTP com janela simulada e dois usuários fictícios no PostgreSQL local. O instalador e a janela ainda precisam da conferência final nos aparelhos reais. Nenhuma conta real foi excluída.
+A Beta 4 teve sincronização bidirecional confirmada no Galaxy A16 e no notebook. A v1.1.0 passou pelos testes automatizados com login e sincronização simulados, sete tamanhos de tela no perfil, servidor HTTP com janela simulada e dois usuários fictícios no PostgreSQL local. Em 25/12/2026, o autor aprovou a v1.1.0 no Galaxy A16 e no notebook Windows, incluindo os indicadores de conexão, a sincronização após uso offline e a navegação na tela de privacidade. A exclusão foi testada com dados fictícios. Nenhuma conta real foi excluída.
