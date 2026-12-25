@@ -16,3 +16,6 @@ local.properties
 .env
 .env.*
 secrets.properties
+node_modules/
+__pycache__/
+*.pyc
