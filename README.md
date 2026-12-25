@@ -2,13 +2,13 @@
 
 # CubeLab · Treinador CFOP
 
-**Web estável · v1.0.0** &nbsp; | &nbsp; [Prévia para Android e notebook](https://github.com/matheusgdo/CubeLab/releases/tag/v1.0.1-preview.2) · [Instalação e backup](android/README.md)
+**v1.1.0 · Android e Windows** · [Instalação, privacidade e backup](android/CONFIGURAR.md) · [Código e testes](android/README.md)
 
-A versão web na raiz permanece estável. A prévia Android inclui tela cheia e transferência manual de progresso por JSON com o HTML da prévia para notebook. As contas online estão em planejamento.
+Entre com Google e combine os históricos entre o celular e o computador. A sincronização é opcional. Abra o HTML avulso para treinar como convidado ou use o iniciador do notebook para acessar a conta.
 
 Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 82 soluções de F2L, 57 casos de Full OLL e 21 de Full PLL. Também há lições em duas etapas para OLL e PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar a versão estável v1.0.0](https://github.com/matheusgdo/CubeLab/releases/download/v1.0.0/CubeLab-v1.0.0.zip)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases) · [Código do aplicativo](index.html)
+**[Baixar o CubeLab v1.1.0](https://github.com/matheusgdo/CubeLab/releases/tag/v1.1.0)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases)
 
 | Etapa | O que praticar |
 | --- | --- |
@@ -17,7 +17,7 @@ Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial
 | [OLL](#full-oll-em-uma-etapa) | 57 casos de orientação e treino de reconhecimento |
 | [PLL](#full-pll-em-uma-etapa) | 21 casos de permutação em cinco grupos |
 
-**Antes de atualizar**, preserve o HTML anterior. O progresso fica no navegador e pode variar conforme o endereço ou o caminho do arquivo. Não há sincronização entre dispositivos.
+**Antes de atualizar**, exporte uma cópia JSON em cada aparelho. No Android, instale sobre a versão anterior. No Windows, extraia o ZIP do notebook e abra `CubeLab-1.1.0.pyw` com Python 3. Use o mesmo perfil do navegador. Em Conta, confira o e-mail e selecione **Combinar treinos** se ainda não tiver ativado a sincronização.
 
 ## Como surgiu
 
@@ -25,7 +25,7 @@ Quando comecei a estudar F2L, queria repetir um encaixe difícil no cubo físico
 
 ## Primeiro treino em um minuto
 
-1. Baixe o ZIP da versão acima, extraia os arquivos e abra `index.html` em um navegador moderno. O aplicativo funciona offline e dispensa cadastro.
+1. Abra a versão para Android ou para notebook. O arquivo `index.html` também permite o treino offline como convidado.
 2. Na tela inicial, abra **Biblioteca** e escolha o primeiro caso de **Inserções básicas**.
 3. Ative **Foco**, selecione **0,5×** e reproduza `R U R'`. Observe o canto e a aresta destacados na ilustração.
 4. Selecione **Treinar caso** e tente encaixar o par. Repita com todas as cores visíveis.
@@ -73,7 +73,7 @@ Na tela **Cosmos**, use **Continuar treino** para voltar ao caso estudado. A bib
 
 Em **Estatísticas**, consulte os históricos físico e virtual separadamente. A média resume os tempos, a mediana ajuda a avaliar uma sessão com uma tentativa muito longa e o desvio padrão indica quanto os tempos variaram.
 
-O progresso e as preferências ficam no navegador. Use o mesmo navegador e endereço para manter o histórico. Limpar os dados locais pode apagar os registros. A sincronização entre dispositivos ainda não está disponível.
+Os treinos e as preferências ficam armazenados no aparelho. Com a sincronização ativa, os níveis, revisões, dias e tentativas são combinados com os dados da conta. O app consulta a nuvem ao reconectar. Para conferir agora, use **Conta → Sincronizar agora**. [Veja como restaurar e excluir dados](android/CONFIGURAR.md).
 
 ## Guia recolhível e modo Só o cubo
 
@@ -249,3 +249,4 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.
+

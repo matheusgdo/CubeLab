@@ -2,6 +2,15 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v1.1.0 · 25/12/2026 — Contas e sincronização
+
+- Perfil local, login Google via Supabase, sessão persistente e modo convidado.
+- Combinação opcional de históricos, níveis, dias de prática e revisões. A primeira combinação salva uma cópia local. O aplicativo retoma o envio ao reconectar.
+- Indicadores de conexão e horário da última sincronização na aba Conta.
+- Iniciador para Windows com página incorporada e controles para abrir o navegador e encerrar o servidor.
+- Privacidade com exportação, login recente e confirmação em duas etapas para excluir a conta CubeLab.
+- Android com canal nativo para autenticação e transferência de JSON. Pacote de prévia mantido por compatibilidade com as instalações existentes.
+
 ## v1.0.1-preview.2 · 24/12/2026 — Android e notebook
 
 O CubeLab agora roda offline no Android 8 ou superior. A segunda prévia reúne o APK inicial, o novo ícone 3×3 e o modo imersivo. O autor confirmou o funcionamento da atualização no Galaxy A16 5G.
@@ -255,3 +264,4 @@ A suíte passou no Node.js 24. O fluxo foi exercitado no Chromium em três taman
 - Testes das nove camadas e de 100 embaralhamentos, incluindo inversão da sequência.
 
 **Validação.** A manipulação pelo mouse e a câmera foram aprovadas. O teste no celular revelou a necessidade de suavizar os giros das camadas.
+

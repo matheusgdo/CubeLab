@@ -1,32 +1,39 @@
-# CubeLab para Android e notebook · 1.0.1-preview.2
+# CubeLab · 1.1.0
 
-Prévia independente da v1.0.0. O APK inclui o simulador completo em uma WebView local, roda offline e solicita apenas vibração. O pacote de teste é `com.matheusgdo.cubelab.preview`. Não há login, acesso à internet nem envio de dados. Android 8 ou superior, com WebView atualizada. O aplicativo usa JavaScript e armazenamento local.
+Consulte [CONFIGURAR.md](CONFIGURAR.md) para instalar a atualização e combinar os treinos. O login usa Google e Supabase Auth com PKCE. O modo convidado continua disponível offline.
 
-## Atualizar a prévia 1 no Galaxy A16
+## Arquitetura
 
-O APK distribuído tem o mesmo identificador e certificado da prévia 1, com código 10102. Antes de instalar, salve uma cópia JSON em Meu progresso. Abra o APK e escolha Atualizar. Se o telefone oferecer apenas uma desinstalação, cancele e confira se o arquivo anterior era o APK original da prévia 1.
+- auth/sync.js converte o estado CubeLab-1 para as três tabelas de treino da Beta 2. As requisições usam a sessão autenticada e as políticas de acesso por usuário. Não há chave administrativa nem mudança de esquema.
+- As tentativas usam um identificador determinístico derivado do modo e do registro completo com as propriedades ordenadas. Eventos idênticos até o milissegundo contam uma vez. Alterar campos de uma tentativa em um JSON pode produzir um registro distinto.
+- A primeira combinação usa o maior nível e a revisão mais próxima. Nas seguintes, a última cópia comum diferencia alterações unilaterais de conflitos. Alterações simultâneas usam a regra inicial. A revisão da linha condiciona a atualização. Em caso de concorrência, a próxima leitura reconcilia os dados.
+- A gravação é feita em lotes, sem uma transação única entre tabelas. Se houver interrupção, uma parte pode ter chegado à nuvem. Sincronize de novo para completar. A importação local valida o limite de 4 MiB. Não há exclusão de tentativas remotas nesta versão.
+- A cópia anterior à primeira combinação fica no IndexedDB, separada por conta. Os backups JSON manuais não levam credenciais. O pacote usa a assinatura de prévia, exclusiva para testes.
 
-A tela cheia oculta as barras do Android. Deslize da borda inferior para cima e aguarde o recolhimento automático. O Android também pode mostrar as barras por outros gestos do sistema. Confira o retorno do seletor de arquivos, a rotação e a volta após minimizar. Verifique o teclado em Algoritmos e a área da câmera frontal.
+## Verificações do código
 
-O ícone adaptável usa o cubo 3×3 e três relações do motor. Um quarto de volta vale π/2 radianos. No plano xy, um giro positivo de 90° em torno de z leva (x,y) a (−y,x). Seis repetições de R U R′ U′ restauram o estado inicial. A arte original está em CubeLab-Logo.png.
+- Execute `node test.cjs` e `node test-android.cjs`. Os arquivos HTML incluem o SDK e executam sem instalação de pacotes.
+- Com Python, Playwright e Chromium instalados, execute `python teste-login.py` com a porta 8765 livre. O teste usa dados fictícios. Defina CHROME_BIN se usar um binário próprio. Para testar o perfil local, use `python teste-perfil.py`. Em seguida rode `python teste-sync.py` com a porta livre.
+- Em auth, os fontes do módulo de conta estão em conta.js. Para reconstruir o SDK, execute `npm ci` e `npx esbuild sdk.js --bundle --platform=browser --format=iife --minify --target=es2020 --outfile=sdk.min.js`. Depois execute `python integrar.py` na raiz para gerar index.html e app/src/main/assets/index.html a partir da base web e dos arquivos em auth. A chave pública de cliente não é uma chave administrativa.
+- O APK da prévia usa o mesmo certificado do teste anterior e versionCode 11006. As chaves privadas não estão nos fontes. O projeto Android usa SDK 35 e Android Gradle Plugin 8.7.3. O APK foi compilado diretamente com Build Tools 35.0.0, ECJ e D8. A compilação via Gradle não foi validada.
 
-## Primeiro teste no Galaxy A16
+## Atualização da Beta 3
 
-1. Abra o APK desta prévia no gerenciador de arquivos. Se o Android bloquear a instalação, confira a origem e o nome antes de decidir se autoriza esse instalador. Não desative o Play Protect. Revogue a permissão do instalador após o teste.
-2. Abra o aplicativo, gire o cubo e teste um caso. Na tela inicial, marque um cartão como dominado. Feche e reabra para verificar o nível.
-3. Na engrenagem da tela inicial, escolha **Meu progresso → Salvar cópia** e selecione um destino privado para o JSON.
-4. Abra o HTML da prévia no notebook. Transfira o JSON e escolha **Meu progresso → Restaurar cópia**. Confira o cartão. Repita o teste em modo avião.
+O Android usa um canal WebMessagePort destinado à origem local do app. A abertura do navegador, a exportação, a importação e o reinício após restaurar deixaram de usar prompt. O app continua com o pacote com.matheusgdo.cubelab.preview e a mesma origem de armazenamento. O HTML do notebook permanece na Beta 3.
 
-A restauração pede confirmação e substitui os dados locais do CubeLab. Exporte primeiro os dados do destino se precisar preservá-los. A cópia contém níveis, histórico de cruz e F2L, agenda de revisão, dias de treino e preferências persistidas. Não inclui uma tentativa em andamento. O JSON não tem criptografia. Limite de 4 MB. Não publique backups pessoais no GitHub.
+A exportação envia o JSON já validado ao seletor de arquivos. A restauração aceita CubeLab-1 em UTF-8, com ou sem marca BOM, até 4 MiB. Confirme apenas se quiser substituir o progresso atual. O arquivo exclui dados de autenticação e perfil. Cancelar a confirmação mantém o progresso.
 
-**Atenção ao atualizar.** O aplicativo e os HTMLs abertos em outros caminhos podem ter armazenamentos separados. O HTML v1.0.0 original não tem o botão de exportar. Guarde o original. A prévia não lê automaticamente os dados dele. Exporte antes de desinstalar a prévia ou limpar os dados do aplicativo.
+O teste de login usa um canal simulado no Chromium. A abertura do navegador, o retorno pelo Android e a gravação do documento precisam de validação no aparelho.
+ 
+## Privacidade e instalação
 
-## Código e assinatura
+A migração de exclusão está instalada no projeto CubeLab. Não reaplique as migrações nesse projeto. Em um projeto independente, revise os arquivos em supabase/migrations e aplique em ordem cronológica. Configure seu próprio projeto e chave pública em auth/conta.js e a lista de destinos em MainActivity.java. A chave privada de assinatura não acompanha o pacote.
 
-O arquivo `index.html` desta pasta é a versão para notebook. O simulador empacotado fica em `app/src/main/assets/index.html` e difere apenas pelo título da nova versão. Execute `node test.cjs` para o notebook e `node test-android.cjs` para o HTML do APK.
+A função pública usa os privilégios do chamador. A função interna valida o usuário autenticado, a sessão ativa criada nos últimos dez minutos, o identificador esperado e a confirmação antes de excluir o próprio usuário. Ao remover a conta, as chaves estrangeiras propagam a exclusão. O app usa login Google. O diagnóstico do projeto indicou proteção contra senhas vazadas desativada. Revise [a configuração de senhas](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) se oferecer login por senha.
 
-Abra a pasta de `settings.gradle` no Android Studio com SDK 35, JDK 17 e Gradle 8.9. O projeto não inclui o Gradle Wrapper. Se necessário, com Gradle 8.9 instalado, execute `gradle wrapper --gradle-version 8.9` e depois `gradlew.bat :app:assembleDebug` no Windows. A prévia foi montada diretamente com Android SDK Build Tools 35.0.0, ECJ e D8. O caminho via Gradle ainda não foi executado.
+## Reprodução
 
-O APK foi assinado com chave temporária de teste, excluída da distribuição. Uma nova compilação com outra chave pode exigir a remoção desta prévia. Exporte antes. Para o lançamento, escolha o identificador definitivo e gere sua própria chave de assinatura com cópia de segurança privada. Não envie chaves, senhas ou arquivos de assinatura ao repositório. Não distribua este APK como versão definitiva.
+Execute `python integrar.py` para atualizar as páginas e `python empacotar.py` para embutir o HTML no iniciador. Copie o index.html e test.cjs atualizados para a raiz do repositório ao publicar. A porta local é 8765. Rode os testes de navegador um por vez.
 
-O APK teve assinatura, alinhamento, manifesto e conteúdo conferidos. A transferência de dados foi exercitada no Chromium. O autor testou a atualização no Galaxy A16 5G e aprovou o modo imersivo e o novo ícone.
+- Com Node.js, execute `npm ci --prefix tests`, `node tests/verify.mjs` e `node tests/delete.mjs`. Ambos os testes usam PGlite local com dados fictícios.
+- Com Python, execute `python teste-privacidade.py` e `python teste-janela.py`. O primeiro usa respostas de rede simuladas e o segundo simula a interface gráfica com um servidor de verdade.
