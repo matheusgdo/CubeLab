@@ -67,8 +67,15 @@ with sync_playwright() as pw:
   p.reload();p.click('#accountD');p.wait_for_selector('#syncNow')
   return p
  a=device(False);d=device(True)
- a.click('#syncNow');a.wait_for_function("syncStatus.textContent.includes('desativada')");assert not writes
- accept=True;a.click('#syncNow');wait(a);d.click('#syncNow');wait(d)
+ a.click('#syncNow');a.wait_for_selector('#cNo')
+ assert a.is_hidden('#editA')
+ assert a.locator('#cCounts b').all_text_contents()==['3','0','3']
+ assert a.evaluate("cosmosAsk.scrollWidth<=cosmosAsk.clientWidth")
+ a.keyboard.press('Escape');a.wait_for_function("syncStatus.textContent.includes('desativada')");assert not writes
+ accept=True;a.click('#syncNow');a.click('#cGo');wait(a);d.click('#syncNow')
+ d.wait_for_selector('#cGo')
+ assert d.locator('#cCounts b').all_text_contents()==['3','3','4']
+ d.click('#cGo');wait(d)
  a.click('#syncNow');wait(a)
  assert len(tables['attempts'])==4 and len(tables['progress'])==4 and len(tables['days'])==1
  for p in [a,d]:
@@ -82,7 +89,8 @@ with sync_playwright() as pw:
  d.context.set_offline(False);wait(d)
  a.click('#syncNow');wait(a);assert a.evaluate("statusF(0)") == 1
  print('OK offline, reenvio automático, conflito de revisão e redução intencional')
- with a.expect_navigation():a.click('#syncRestore')
+ a.click('#syncRestore')
+ with a.expect_navigation():a.click('#cGo')
  assert a.evaluate("statusF(1)===0 && statusF(0)===3 && !localStorage.getItem('cubelab.sync.4')")
  a.wait_for_load_state('networkidle');b.close()
  assert not errors,errors

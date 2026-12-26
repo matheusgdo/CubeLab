@@ -1,10 +1,10 @@
-# CubeLab 1.1.0 · Sincronização
+# CubeLab 1.1.3 · Sincronização
 
 ## Atualização das versões de teste
 
 1. Antes de atualizar, salve um JSON em Conta → Backup e restauração em cada dispositivo. Guarde os arquivos separadamente.
-2. No Android, instale o APK como atualização. Se o sistema não oferecer Atualizar, cancele e mantenha a versão instalada.
-3. No Windows, feche o servidor anterior com Ctrl+C. Extraia o ZIP em uma pasta nova, dê dois cliques em CubeLab-1.1.0.pyw e use o navegador e o perfil habituais em http://127.0.0.1:8765/. Recarregue a página se estiver aberta. O HTML avulso funciona como convidado, em outro armazenamento.
+2. No Android, mantenha o APK instalado. Esta revisão atualiza os fontes e a PWA. Não desinstale para tentar trocar a assinatura.
+3. No Windows, feche o servidor anterior com Ctrl+C. Extraia o ZIP em uma pasta nova, dê dois cliques em CubeLab-1.1.3.pyw e use o navegador e o perfil habituais em http://127.0.0.1:8765/. Recarregue a página se estiver aberta. O HTML avulso funciona como convidado, em outro armazenamento.
 4. Se o aparelho já mostrar Em dia, use Sincronizar agora. Para configurar pela primeira vez, abra Conta no aparelho com seu histórico principal. Confira o e-mail e toque em Combinar treinos. Revise as quantidades e confirme. Espere aparecer Sincronizado. Repita no segundo aparelho com a mesma conta. De volta ao primeiro, toque em Sincronizar agora.
 5. Marque um caso no celular, aguarde o envio e sincronize no notebook. Depois experimente o sentido inverso. Ao repetir a sincronização, a quantidade de tentativas deve permanecer igual.
 
@@ -20,7 +20,7 @@ As alterações são enviadas após uma pausa de dois segundos nos registros. Of
 
 ## Inicialização no Windows
 
-O iniciador inclui o HTML. Use Python 3 com Tcl/Tk e associação de arquivos .pyw. Se necessário, clique com o botão direito em CubeLab-1.1.0.pyw e escolha Abrir com → Python. Na janela do CubeLab, use Abrir no navegador para reabrir a página ou Encerrar servidor quando terminar. Se a porta 8765 estiver ocupada pela Beta 4, encerre o iniciador anterior. A alternativa no terminal da pasta extraída é `py CubeLab-1.1.0.pyw`.
+O iniciador inclui o HTML. Use Python 3 com Tcl/Tk e associação de arquivos .pyw. Se necessário, clique com o botão direito em CubeLab-1.1.3.pyw e escolha Abrir com → Python. Na janela do CubeLab, use Abrir no navegador para reabrir a página ou Encerrar servidor quando terminar. Se a porta 8765 estiver ocupada pela Beta 4, encerre o iniciador anterior. A alternativa no terminal da pasta extraída é `py CubeLab-1.1.3.pyw`.
 
 ## Privacidade
 
@@ -54,4 +54,4 @@ https://gkavcpiberiwixcqhyec.supabase.co/auth/v1/callback
 
 ## Validação
 
-A Beta 4 teve sincronização bidirecional confirmada no Galaxy A16 e no notebook. A v1.1.0 passou pelos testes automatizados com login e sincronização simulados, sete tamanhos de tela no perfil, servidor HTTP com janela simulada e dois usuários fictícios no PostgreSQL local. Em 25/12/2026, o autor aprovou a v1.1.0 no Galaxy A16 e no notebook Windows, incluindo os indicadores de conexão, a sincronização após uso offline e a navegação na tela de privacidade. A exclusão foi testada com dados fictícios. Nenhuma conta real foi excluída.
+A Beta 4 teve sincronização bidirecional confirmada no Galaxy A16 e no notebook. A v1.1.0 passou pelos testes automatizados com login e sincronização simulados, sete tamanhos de tela no perfil, servidor HTTP com janela simulada e dois usuários fictícios no PostgreSQL local. O instalador e a janela ainda precisam da conferência final nos aparelhos reais. Nenhuma conta real foi excluída.

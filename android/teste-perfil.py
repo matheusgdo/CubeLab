@@ -24,8 +24,8 @@ with sync_playwright() as pw:
 
   tap('editA');tap('removeA');tap('saveA')
   assert p.inner_text('#avatarA')=='T'
-  p.once('dialog',lambda d:d.accept());tap('guestA')
-  assert p.evaluate('statusF(1)===3 && readCard()===null')
+  tap('guestA');tap('cGo')
+  p.wait_for_function('statusF(1)===3 && readCard()===null')
   tap('backupA');assert p.locator('#copyOut').is_visible()
   p.keyboard.press('Escape');tap('statD');assert p.locator('#virtualD').is_visible()
   assert not errors,errors

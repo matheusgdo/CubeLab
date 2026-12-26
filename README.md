@@ -2,13 +2,19 @@
 
 # CubeLab · Treinador CFOP
 
-**v1.1.0 · Android e Windows** · [Instalação, privacidade e backup](android/CONFIGURAR.md) · [Código e testes](android/README.md)
+**[Abrir CubeLab Web](https://cubelab.ablepaper512.chatgpt.site/)** · [Privacidade](https://cubelab.ablepaper512.chatgpt.site/privacidade.html) · [Termos de uso](https://cubelab.ablepaper512.chatgpt.site/termos.html)
+
+<img src="CubeLab-QR.png" width="145" alt="QR Code do CubeLab Web">
+
+Acesse pelo navegador ou instale a versão web em **Conta → Instalar CubeLab**, quando disponível. Abra o site com conexão na primeira vez e aguarde o indicador de treino offline. Login e sincronização exigem internet.
+
+**v1.1.3 · Web, Windows e fontes Android** · [Arquitetura e validação](VERSAO-1.1.3.md) · [Instalação, privacidade e backup](android/CONFIGURAR.md) · [Código e testes](android/README.md)
 
 Entre com Google e combine os históricos entre o celular e o computador. A sincronização é opcional. Abra o HTML avulso para treinar como convidado ou use o iniciador do notebook para acessar a conta.
 
 Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial, pratique os 41 casos de F2L e aprenda a orientar e permutar a última camada. O guia acompanha 82 soluções de F2L, 57 casos de Full OLL e 21 de Full PLL. Também há lições em duas etapas para OLL e PLL. O simulador funciona offline em um único arquivo HTML.
 
-**[Baixar o CubeLab v1.1.0](https://github.com/matheusgdo/CubeLab/releases/tag/v1.1.0)** · [Todas as versões](https://github.com/matheusgdo/CubeLab/releases)
+[Versões para download](https://github.com/matheusgdo/CubeLab/releases)
 
 | Etapa | O que praticar |
 | --- | --- |
@@ -17,7 +23,7 @@ Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial
 | [OLL](#full-oll-em-uma-etapa) | 57 casos de orientação e treino de reconhecimento |
 | [PLL](#full-pll-em-uma-etapa) | 21 casos de permutação em cinco grupos |
 
-**Antes de atualizar**, exporte uma cópia JSON em cada aparelho. No Android, instale sobre a versão anterior. No Windows, extraia o ZIP do notebook e abra `CubeLab-1.1.0.pyw` com Python 3. Use o mesmo perfil do navegador. Em Conta, confira o e-mail e selecione **Combinar treinos** se ainda não tiver ativado a sincronização.
+**Antes de atualizar**, exporte uma cópia JSON em cada aparelho. Mantenha o APK atual. Os novos documentos estão na web, no notebook e nos fontes Android. A compilação anterior do APK 1.1.3 não inclui esses textos. No Windows, extraia o ZIP do notebook e abra `CubeLab-1.1.3.pyw` com Python 3. Use o mesmo perfil do navegador. Em Conta, confira o e-mail e selecione **Combinar treinos** se ainda não tiver ativado a sincronização.
 
 ## Como surgiu
 
@@ -249,4 +255,5 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.
+
 

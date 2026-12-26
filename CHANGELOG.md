@@ -2,6 +2,19 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v1.1.3 · 26/12/2026 — Refinamento Cosmos
+
+- A confirmação de combinação mostra o aparelho, a nuvem e o total previsto, com opção de cancelar. Ações de privacidade e restauração usam o tema Cosmos.
+- Barras de rolagem mais finas, notificações integradas e correção da oferta de perfil local com Google conectado.
+- Nome e logo do CubeLab visíveis no login Google. A verificação da marca OAuth se limita à identidade exibida.
+- Política revisada e termos disponíveis na página inicial e em Conta, inclusive offline no conteúdo do aplicativo. O APK já distribuído é anterior à inclusão desses textos.
+- [Guia técnico e limites dos testes](VERSAO-1.1.3.md).
+
+## v1.1.2 · 25/12/2026 — CubeLab Web
+
+- Hospedagem pública, instalação como PWA, suporte a treino offline e retorno de login pelo site.
+- O site, o servidor local e o APK têm armazenamentos locais separados. A combinação é opcional.
+
 ## v1.1.0 · 25/12/2026 — Contas e sincronização
 
 Em 25/12/2026, o autor aprovou a v1.1.0 no Galaxy A16 e no notebook Windows, incluindo os indicadores de conexão, a sincronização após uso offline e a navegação na tela de privacidade.
@@ -266,4 +279,5 @@ A suíte passou no Node.js 24. O fluxo foi exercitado no Chromium em três taman
 - Testes das nove camadas e de 100 embaralhamentos, incluindo inversão da sequência.
 
 **Validação.** A manipulação pelo mouse e a câmera foram aprovadas. O teste no celular revelou a necessidade de suavizar os giros das camadas.
+
 

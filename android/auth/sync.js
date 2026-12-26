@@ -145,7 +145,8 @@ function cubeSync(api,base,key,uid,email,refresh){
    guard()
    if(first){
     const [a,b,total]=merged.counts
-    if(!confirm('Combinar os treinos com '+email+'?\n\nNeste aparelho: '+a+' tentativas\nNa nuvem: '+b+'\nApós combinar: '+total+'\n\nInclui todo o progresso local, inclusive de convidados. Vamos guardar uma cópia local antes de começar. Os treinos seguintes serão sincronizados automaticamente.')){notice='Sincronização desativada.';return}
+    if(!await cubeAsk({title:'Combinar treinos?',action:'Combinar treinos',user:email,counts:[a,b,total],body:'O total de tentativas inclui treinos de convidados e conta cada registro uma vez. Os próximos treinos serão sincronizados automaticamente.'})){notice='Sincronização desativada.';return}
+    guard()
     await snapshot({local,cloud,created:Date.now()});hasCopy=true
    }
    const insert=async(table,rows)=>{
@@ -170,11 +171,13 @@ function cubeSync(api,base,key,uid,email,refresh){
    progressF=d[F]||{};ollProgress=d[ollKey]||{};scheduleOLL=d[scheduleKey]||{}
    attempts=d[recKey]||[];physicalRows=d[physicalKey]||[];crossRows=d[crossLogKey]||[];daily=d[D]||[]
    lastPull=Date.now();notice='Sincronizado'
+   if(manual)cubeNote(first?'Treinos combinados. Sincronização ativa.':'Treinos sincronizados.')
    if(atHome)paintDash()
    if(modal.open&&$('cloudMsg'))refresh()
   }catch(e){
    repeat=e.message==='changed'&&retries>0&&enabled()
    notice=e.message==='space'||e.message==='backup'?'Confira o espaço para salvar a cópia.':'Sincronização pendente. Confira a conexão e tente novamente.'
+   if(!closed&&!repeat&&manual)cubeNote(notice,'bad')
   }finally{
    running=false;draw()
    if(!closed&&(again||repeat)){again=false;schedule(1200,retries-1)}
@@ -190,16 +193,19 @@ function cubeSync(api,base,key,uid,email,refresh){
   try{
    const saved=await snapshot()
    assert()
-   if(!saved){alert('Ainda não há cópia anterior à combinação.');return}
-   if(!confirm('Voltar à primeira cópia local de '+new Date(saved.created).toLocaleString('pt-BR')+'? A sincronização será pausada. A nuvem não será alterada. Exporte seu progresso atual antes de continuar.'))return
+   if(!saved){cubeNote('Ainda não há cópia anterior à combinação.','bad');return}
+   if(!await cubeAsk({title:'Voltar à cópia inicial?',body:'O progresso deste aparelho será substituído pela cópia de '+new Date(saved.created).toLocaleString('pt-BR')+'. A sincronização será pausada. A nuvem não será alterada. Exporte os treinos atuais antes de continuar.',action:'Restaurar cópia',danger:true}))return
+   assert()
+   if(running){cubeNote('Aguarde a sincronização terminar.','warn');return}
    const old=state()
    check(saved.local)
    localStorage.removeItem(meta)
    clearTimeout(timer)
    try{replaceProgress(saved.local)}catch(e){replaceProgress(old);throw e}
+   cubeAfterRestart('Cópia inicial restaurada. Sincronização pausada.')
    if(devicePreview)cubeNative('restart')
    else location.reload()
-  }catch{alert('Não foi possível recuperar a cópia. Confira o armazenamento.')}
+  }catch{cubeNote('Não foi possível recuperar a cópia. Confira o armazenamento.','bad')}
  }
  function draw(){
   const area=$('syncArea')
@@ -212,7 +218,7 @@ function cubeSync(api,base,key,uid,email,refresh){
   $('syncNow').onclick=()=>run(true)
   $('syncPause').hidden=!on
   $('syncPause').disabled=running
-  $('syncPause').onclick=()=>{clearTimeout(timer);localStorage.removeItem(meta);notice='Sincronização pausada.';draw()}
+  $('syncPause').onclick=()=>{clearTimeout(timer);localStorage.removeItem(meta);notice='Sincronização pausada.';draw();cubeNote(notice,'warn')}
   $('syncRestore').onclick=recover
   $('syncRestore').disabled=running
   $('syncRestore').hidden=!hasCopy
@@ -225,7 +231,7 @@ function cubeSync(api,base,key,uid,email,refresh){
  }
  function wake(){if(!document.hidden&&Date.now()-lastPull>60000)schedule(500)}
  function online(){draw();schedule(500)}
- function offline(){draw()}
+ function offline(){draw();if(enabled())cubeNote('Sem conexão. Os treinos ficam neste aparelho.','warn')}
  function changed(e){if(e.key===meta&&!enabled())location.reload()}
  addEventListener('online',online);addEventListener('offline',offline);addEventListener('storage',changed)
  document.addEventListener('visibilitychange',wake)

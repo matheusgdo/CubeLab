@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CubeLab 1.1.0 para notebook. Abra com Python 3."""
+"""CubeLab 1.1.3 para notebook. Abra com Python 3."""
 import http.client
 import os
 import socket
@@ -60,7 +60,7 @@ def main():
     from tkinter import messagebox
     root = tk.Tk()
     root.withdraw()
-    root.title("CubeLab 1.1.0")
+    root.title("CubeLab 1.1.3")
     root.configure(bg="#101018")
     def launch():
         try:
@@ -86,7 +86,7 @@ def main():
                 return
             def label(text,size,color):
                 tk.Label(root, text=text, font=("Segoe UI",size), bg="#101018", fg=color).pack(pady=4)
-            label("CubeLab   ·   1.1.0",19,"#ffda96")
+            label("CubeLab   ·   1.1.3",19,"#ffda96")
             label("●   Servidor local ativo",11,"#9ae6ce")
             label("Mantenha esta janela aberta durante o treino.",10,"#eeeefa")
             entry=tk.Entry(root,justify="center",relief="flat",width=28,font=("Consolas",11),fg="#dedbea",readonlybackground="#101018")

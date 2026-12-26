@@ -77,12 +77,17 @@ with sync_playwright() as pw:
     if d.type=='confirm' and allow:d.accept()
     else:d.dismiss()
    p.on('dialog',dialog)
-   for bad in ['bad',json.dumps(dict(format='CubeLab-1',created=123,data={'cubelab.auth.v1':1})),raw]:
+   p.evaluate("v=>{window.pendingRestore=cubeRestore(v)}",raw)
+   p.click('#cNo')
+   assert not p.evaluate('window.pendingRestore')
+   for bad in ['bad',json.dumps(dict(format='CubeLab-1',created=123,data={'cubelab.auth.v1':1}))]:
     assert p.evaluate('v=>cubeRestore(v)',bad) is False
     assert p.evaluate('cubeState()')==before
    allow=True
    assert p.evaluate("cubeRestore('x'.repeat(4194305))") is False
-   assert p.evaluate('v=>cubeRestore(v)',chr(65279)+raw)
+   p.evaluate("v=>{window.pendingRestore=cubeRestore(v)}",chr(65279)+raw)
+   p.click('#cGo')
+   assert p.evaluate('window.pendingRestore')
    p.wait_for_function("window.operation==='restart'")
    assert p.evaluate('cubeState()')==json.loads(raw)['data']
    assert 'Privado' in p.evaluate('localStorage.getItem(localCardKey)')
