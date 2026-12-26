@@ -146,7 +146,13 @@ public final class MainActivity extends Activity {
             return out.toString("UTF-8");
         }
     }
-    private void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_LONG).show();}
+    private void toast(String msg){
+        if(isDestroyed())return;
+        if(pageReady&&PAGE.equals(web.getUrl())){
+            String kind="Cópia salva.".equals(msg)?"ok":"bad";
+            web.evaluateJavascript("window.cubeNote("+JSONObject.quote(msg)+",'"+kind+"')",null);
+        }else Toast.makeText(this,msg,Toast.LENGTH_LONG).show();
+    }
     private WebMessagePort bridge;
     private void command(String raw){
         try{
@@ -195,7 +201,7 @@ public final class MainActivity extends Activity {
         });
     }
     @Override public void onBackPressed(){
-        web.evaluateJavascript("(function(){const a=document.querySelectorAll('dialog[open]');if(!a.length)return false;const d=a[a.length-1];const b=d.querySelector('button.square');if(b)b.click();else d.close();return true})()",r->{
+        web.evaluateJavascript("(function(){const ask=document.getElementById('cosmosAsk');if(ask&&ask.open){ask.close();return true}const a=document.querySelectorAll('dialog[open]');if(!a.length)return false;const d=a[a.length-1];const b=d.querySelector('button.square');if(b)b.click();else d.close();return true})()",r->{
             if(!"true".equals(r))moveTaskToBack(true);
         });
     }

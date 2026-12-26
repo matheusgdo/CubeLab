@@ -12,6 +12,21 @@ function refresh(){
 function display(){
  const button=$('loginA')
  if(!button)return
+ if(!$('clDocs')){
+  const links=document.createElement('div')
+  links.id='clDocs';links.className='clLinks'
+  for(const [k,[title,body]] of Object.entries(cubeDocs)){
+   const item=document.createElement('button')
+   item.textContent=title
+   item.onclick=()=>{
+    panel(title,'<div class="clText">'+body+'</div><button id="clReturn" class="wide">Voltar para Conta</button>')
+    modal.scrollTop=0
+    $('clReturn').onclick=()=>{accountView();$('clDocs').querySelectorAll('button')[k==='termos'?1:0].focus()}
+   }
+   links.append(item)
+  }
+  $('privacyA').before(links)
+ }
  button.disabled=working
  button.textContent=working?'Aguarde…':profile?'Sair desta conta':'Entrar com Google'
  $('cloudMsg').textContent=msg||(profile?'Conta Google conectada.':'O login salva seu nome no CubeLab. Os treinos continuam locais.')
@@ -85,7 +100,7 @@ async function logout(){
  try{
   const {error}=await api.auth.signOut({scope:'local'})
   if(error)throw error
-  profile=null;localStorage.removeItem(pending);msg='Sessão encerrada neste aparelho. O progresso local foi preservado.';refresh()
+  profile=null;localStorage.removeItem(pending);msg='Sessão encerrada neste aparelho. O progresso local foi preservado.';refresh();cubeNote('Sessão encerrada. Treinos locais preservados.')
  }catch{msg='Não foi possível sair. Confira sua conexão e tente novamente.'}
  finally{busy(false)}
 }

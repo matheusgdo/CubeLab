@@ -1,4 +1,4 @@
-# CubeLab · 1.1.0
+# CubeLab · 1.1.3
 
 Consulte [CONFIGURAR.md](CONFIGURAR.md) para instalar a atualização e combinar os treinos. O login usa Google e Supabase Auth com PKCE. O modo convidado continua disponível offline.
 
@@ -15,7 +15,7 @@ Consulte [CONFIGURAR.md](CONFIGURAR.md) para instalar a atualização e combinar
 - Execute `node test.cjs` e `node test-android.cjs`. Os arquivos HTML incluem o SDK e executam sem instalação de pacotes.
 - Com Python, Playwright e Chromium instalados, execute `python teste-login.py` com a porta 8765 livre. O teste usa dados fictícios. Defina CHROME_BIN se usar um binário próprio. Para testar o perfil local, use `python teste-perfil.py`. Em seguida rode `python teste-sync.py` com a porta livre.
 - Em auth, os fontes do módulo de conta estão em conta.js. Para reconstruir o SDK, execute `npm ci` e `npx esbuild sdk.js --bundle --platform=browser --format=iife --minify --target=es2020 --outfile=sdk.min.js`. Depois execute `python integrar.py` na raiz para gerar index.html e app/src/main/assets/index.html a partir da base web e dos arquivos em auth. A chave pública de cliente não é uma chave administrativa.
-- O APK da prévia usa o mesmo certificado do teste anterior e versionCode 11006. As chaves privadas não estão nos fontes. O projeto Android usa SDK 35 e Android Gradle Plugin 8.7.3. O APK foi compilado diretamente com Build Tools 35.0.0, ECJ e D8. A compilação via Gradle não foi validada.
+- O APK da prévia já distribuída usa o mesmo certificado do teste anterior e versionCode 11007. Os fontes reservam 11008 para a próxima compilação. As chaves privadas não estão nos fontes. O projeto Android usa SDK 35 e Android Gradle Plugin 8.7.3. O APK foi compilado diretamente com Build Tools 35.0.0, ECJ e D8. A compilação via Gradle não foi validada.
 
 ## Atualização da Beta 3
 

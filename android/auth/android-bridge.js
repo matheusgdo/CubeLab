@@ -15,7 +15,7 @@
     waiting = message
     timer = setTimeout(() => {
       waiting = null
-      alert('Conexão com o Android indisponível. Feche e abra o CubeLab novamente.')
+      cubeNote('Conexão com o Android indisponível. Feche e abra o CubeLab novamente.','bad')
     }, 4000)
   }
 })()

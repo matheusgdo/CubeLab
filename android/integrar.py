@@ -1,6 +1,11 @@
+from textos.gerar import codigo
 from pathlib import Path
 s=Path('index.html').read_text().split('<script data-lib="supabase">')[0]
-s+='<script data-lib="supabase">'+Path('auth/sdk.min.js').read_text().replace('</script',r'<\/script')+'</script>\n<script data-lib="conta">'+Path('auth/privacy.js').read_text()+'\n'+Path('auth/sync.js').read_text()+'\n'+Path('auth/conta.js').read_text()+'</script></html>\n'
+import re
+for tag,ext in [('style','css'),('script','js')]:
+ pattern='<'+tag+' data-cosmos>.*?</'+tag+'>'
+ s=re.sub(pattern,lambda _: '<'+tag+' data-cosmos>'+Path('auth/cosmos.'+ext).read_text()+'</'+tag+'>',s,flags=re.S)
+s+='<script data-lib="supabase">'+Path('auth/sdk.min.js').read_text().replace('</script',r'<\/script')+'</script>\n<script data-lib="conta">'+codigo()+Path('auth/privacy.js').read_text()+'\n'+Path('auth/sync.js').read_text()+'\n'+Path('auth/conta.js').read_text()+'</script></html>\n'
 
 def change(before,after):
  global s

@@ -42,14 +42,15 @@ with sync_playwright() as pw:
   p.click('#privacyA');p.fill('#eraseWord','nao')
   assert p.is_disabled('#eraseNow')
   p.fill('#eraseWord','EXCLUIR');p.click('#eraseNow')
-  assert len(calls)==2*int(android)
-  allow=True;p.click('#eraseNow');p.wait_for_function("eraseInfo.textContent.includes('novamente')")
+  p.click('#cNo');assert len(calls)==2*int(android)
+  allow=True;p.click('#eraseNow');p.click('#cGo');p.wait_for_function("eraseInfo.textContent.includes('novamente')")
   assert p.evaluate("statusF(1)===3")
   p.fill('#eraseWord','EXCLUIR')
+  p.click('#eraseNow');p.click('#cGo');p.wait_for_selector('#cGo:has-text("Concluir")')
   if android:
-   p.click('#eraseNow');p.wait_for_function("window.operation==='restart'")
+   p.click('#cGo');p.wait_for_function("window.operation==='restart'")
   else:
-   with p.expect_navigation():p.click('#eraseNow')
+   with p.expect_navigation():p.click('#cGo')
   assert p.evaluate("!localStorage.getItem('cubelab.auth.v1') && !Object.keys(cubeState()).length")
   assert len(calls)==2+2*int(android) and not errors,errors
   print('OK estado offline, cancelamento, login vencido e exclusão simulada',start)

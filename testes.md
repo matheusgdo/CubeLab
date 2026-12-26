@@ -1,5 +1,7 @@
 # Como verificar uma versão
 
+Para a v1.1.3, consulte também [a matriz de validação por plataforma](VERSAO-1.1.3.md).
+
 Execute `node test.cjs` na raiz do repositório. O teste lê o script do HTML e simula elementos da página, eventos e quadros de animação. Uma asserção com falha interrompe o processo. Para conferir o resultado de uma versão anterior sem mudar a pasta atual, use uma segunda árvore de trabalho.
 
 ## Prévia Android · v1.0.1-preview.2
@@ -169,3 +171,4 @@ A suíte passou no Node.js 24.24.0. No Chromium automatizado, em 360 × 740, 385
 ## Comparação de desempenho
 
 No mesmo aparelho e navegador, faça a mesma sequência com o modo leve ligado e desligado. Alterne a ordem, mantenha o zoom e a sensibilidade e registre ao menos cinco tentativas por modo. Compare as medianas e anote toques perdidos ou giros inesperados. Uma comparação entre resoluções com embaralhamentos distintos mistura desempenho do aparelho, dificuldade e prática do usuário.
+

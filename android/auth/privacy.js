@@ -15,7 +15,9 @@ function privacyPanel({api,id,email,back,sync,reset}){
  const word=$('eraseWord'),btn=$('eraseNow'),info=$('eraseInfo')
  word.oninput=()=>{btn.disabled=word.value!=='EXCLUIR'}
  btn.onclick=async()=>{
-  if(btn.disabled||word.value!=='EXCLUIR'||!confirm('Excluir de forma permanente a conta CubeLab de '+email+' e os dados deste aparelho? Esta ação não pode ser desfeita.'))return
+  if(btn.disabled||word.value!=='EXCLUIR')return
+  if(!await cubeAsk({title:'Excluir conta CubeLab?',user:email,body:'A conta, os dados na nuvem e os treinos deste aparelho serão apagados permanentemente. Esta ação não pode ser desfeita.',action:'Excluir conta',danger:true}))return
+  if(!word.isConnected||word.value!=='EXCLUIR')return
   const controls=[...modal.querySelectorAll('button,input')]
   const lock=e=>e.preventDefault()
   modal.addEventListener('cancel',lock)
@@ -37,7 +39,7 @@ function privacyPanel({api,id,email,back,sync,reset}){
     if(current&&current.user?.id!==id)throw Error('session')
     for(const k of [...Object.keys(transferRules),localCardKey,'cubelab.sync.4','cubelab.auth.v1','cubelab.auth.v1-code-verifier','cubelab.google.pending.v1'])localStorage.removeItem(k)
    }catch{partial=true}
-   alert(partial?'Conta excluída na nuvem. Confira e limpe os dados locais restantes nas configurações do aparelho.':'Conta do CubeLab excluída. As cópias de outros aparelhos e os arquivos exportados permanecem.')
+   await cubeAsk({title:'Conta excluída',body:partial?'Confira e limpe os dados locais restantes nas configurações do aparelho.':'Os arquivos exportados e as cópias de outros aparelhos permanecem.',info:true,action:'Concluir'})
    reset()
   }catch(e){
    info.textContent=deleted?'Conta excluída na nuvem. Feche o app e confira os dados locais.':e.message==='recent_login_required'?'Saia e entre novamente com Google. Depois volte a Privacidade.':'Não foi possível confirmar a exclusão. Confira sua conta e sua conexão.'
