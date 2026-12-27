@@ -2,6 +2,12 @@
 
 [Voltar ao projeto](README.md) · [Versões para download](https://github.com/matheusgdo/CubeLab/releases) · [Como testar](testes.md)
 
+## v1.1.4 · 27/12/2026 — Distribuição Android
+
+- O pacote `com.matheusgdo.cubelab` tem assinatura própria e retorno do Google independente da prévia.
+- O APK inclui os documentos e ajustes Cosmos da v1.1.3.
+- [Migração, dez testes no Galaxy A16 e identificação do certificado](VERSAO-1.1.4.md).
+
 ## v1.1.3 · 26/12/2026 — Refinamento Cosmos
 
 - A confirmação de combinação mostra o aparelho, a nuvem e o total previsto, com opção de cancelar. Ações de privacidade e restauração usam o tema Cosmos.
@@ -279,5 +285,6 @@ A suíte passou no Node.js 24. O fluxo foi exercitado no Chromium em três taman
 - Testes das nove camadas e de 100 embaralhamentos, incluindo inversão da sequência.
 
 **Validação.** A manipulação pelo mouse e a câmera foram aprovadas. O teste no celular revelou a necessidade de suavizar os giros das camadas.
+
 
 

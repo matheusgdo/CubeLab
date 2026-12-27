@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const base='https://gkavcpiberiwixcqhyec.supabase.co',key='sb_publishable_uks_s_lba5ATuVs2VW4w9Q_LYOaw9mb'
-const web='http://127.0.0.1:8765/',native='com.matheusgdo.cubelab.preview://login-callback/'
+const web='http://127.0.0.1:8765/',native='com.matheusgdo.cubelab://login-callback/'
 const dest=devicePreview?native:web
 const allowed=devicePreview||location.origin+'/'===web
 const pending='cubelab.google.pending.v1'
@@ -26,6 +26,7 @@ function display(){
    links.append(item)
   }
   $('privacyA').before(links)
+  if(devicePreview){const version=document.createElement('p');version.textContent='CubeLab Android · 1.1.4';version.style.textAlign='center';links.after(version)}
  }
  button.disabled=working
  button.textContent=working?'Aguarde…':profile?'Sair desta conta':'Entrar com Google'
