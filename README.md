@@ -8,7 +8,7 @@
 
 Acesse pelo navegador ou instale a versão web em **Conta → Instalar CubeLab**, quando disponível. Abra o site com conexão na primeira vez e aguarde o indicador de treino offline. Login e sincronização exigem internet.
 
-**v1.1.3 · Web, Windows e fontes Android** · [Arquitetura e validação](VERSAO-1.1.3.md) · [Instalação, privacidade e backup](android/CONFIGURAR.md) · [Código e testes](android/README.md)
+**[Android v1.1.4 · Instalação e validação](VERSAO-1.1.4.md)** · **Web e Windows v1.1.3** · [Arquitetura e validação](VERSAO-1.1.3.md) · [Instalação, privacidade e backup](android/CONFIGURAR.md) · [Código e testes](android/README.md)
 
 Entre com Google e combine os históricos entre o celular e o computador. A sincronização é opcional. Abra o HTML avulso para treinar como convidado ou use o iniciador do notebook para acessar a conta.
 
@@ -23,7 +23,7 @@ Treinador de cubo mágico 3×3 para celular e computador. Planeje a cruz inicial
 | [OLL](#full-oll-em-uma-etapa) | 57 casos de orientação e treino de reconhecimento |
 | [PLL](#full-pll-em-uma-etapa) | 21 casos de permutação em cinco grupos |
 
-**Antes de atualizar**, exporte uma cópia JSON em cada aparelho. Mantenha o APK atual. Os novos documentos estão na web, no notebook e nos fontes Android. A compilação anterior do APK 1.1.3 não inclui esses textos. No Windows, extraia o ZIP do notebook e abra `CubeLab-1.1.3.pyw` com Python 3. Use o mesmo perfil do navegador. Em Conta, confira o e-mail e selecione **Combinar treinos** se ainda não tiver ativado a sincronização.
+**Antes de atualizar**, exporte uma cópia JSON em cada aparelho. O Android 1.1.4 instala ao lado da prévia. Mantenha os dois até conferir o progresso. No Windows, extraia o ZIP do notebook e abra `CubeLab-1.1.3.pyw` com Python 3. Use o mesmo perfil do navegador. Em Conta, confira o e-mail e selecione **Combinar treinos** se ainda não tiver ativado a sincronização.
 
 ## Como surgiu
 
@@ -255,5 +255,6 @@ A suíte foi verificada com Node.js 24. Ela simula elementos do navegador e cobr
 [Diário de desenvolvimento](CHANGELOG.md) · [Do gesto à rotação](motor.md) · [Roteiro de testes](testes.md) · [Como registrar versões](versoes.md)
 
 Projeto de Engenharia de [@matheusgdo](https://github.com/matheusgdo), com desenvolvimento assistido por IA e testes de interação no computador e no Samsung Galaxy A16 5G.
+
 
 

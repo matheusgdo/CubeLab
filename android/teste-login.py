@@ -16,7 +16,7 @@ with sync_playwright() as pw:
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.on('console',lambda m:print(m.text[:80]) if m.type=='error' else None)
   start='https://appassets.androidplatform.net/index.html' if android else 'http://127.0.0.1:8765/'
-  callback='com.matheusgdo.cubelab.preview://login-callback/' if android else start
+  callback='com.matheusgdo.cubelab://login-callback/' if android else start
   if android:
    p.route(start,lambda r:r.fulfill(path='app/src/main/assets/index.html',content_type='text/html'))
    p.add_init_script("""window.prompt=()=>{throw Error('prompt indevido')};

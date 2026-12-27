@@ -21,7 +21,7 @@ public final class MainActivity extends Activity {
     private String oauthReturn;
     private void handleRedirect(Intent intent){
         Uri u=intent.getData();
-        if(u==null||!"com.matheusgdo.cubelab.preview".equals(u.getScheme())||
+        if(u==null||!"com.matheusgdo.cubelab".equals(u.getScheme())||
            !"login-callback".equals(u.getEncodedAuthority())||!"/".equals(u.getPath())||u.toString().length()>4096)return;
         oauthReturn=u.toString();
         intent.setData(null);
@@ -44,7 +44,7 @@ public final class MainActivity extends Activity {
            ||!"google".equals(u.getQueryParameter("provider"))||u.getQueryParameters("provider").size()!=1
            ||!"s256".equals(u.getQueryParameter("code_challenge_method"))||u.getQueryParameter("code_challenge")==null
            ||u.getQueryParameters("redirect_to").size()!=1
-           ||!"com.matheusgdo.cubelab.preview://login-callback/".equals(u.getQueryParameter("redirect_to"))){
+           ||!"com.matheusgdo.cubelab://login-callback/".equals(u.getQueryParameter("redirect_to"))){
             toast("Endereço de login inválido. Tente novamente.");return;
         }
         try{startActivity(new Intent(Intent.ACTION_VIEW,u).addCategory(Intent.CATEGORY_BROWSABLE));}

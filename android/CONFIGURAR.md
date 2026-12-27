@@ -1,10 +1,10 @@
-# CubeLab 1.1.3 · Sincronização
+# CubeLab 1.1.4 · Sincronização
 
 ## Atualização das versões de teste
 
 1. Antes de atualizar, salve um JSON em Conta → Backup e restauração em cada dispositivo. Guarde os arquivos separadamente.
-2. No Android, mantenha o APK instalado. Esta revisão atualiza os fontes e a PWA. Não desinstale para tentar trocar a assinatura.
-3. No Windows, feche o servidor anterior com Ctrl+C. Extraia o ZIP em uma pasta nova, dê dois cliques em CubeLab-1.1.3.pyw e use o navegador e o perfil habituais em http://127.0.0.1:8765/. Recarregue a página se estiver aberta. O HTML avulso funciona como convidado, em outro armazenamento.
+2. No Android, siga [as instruções da v1.1.4](../VERSAO-1.1.4.md). Preserve a prévia.
+3. No Windows, feche o servidor anterior com Ctrl+C. Extraia o ZIP em uma pasta nova, dê dois cliques em CubeLab-1.1.3.pyw (distribuição Windows v1.1.3) e use o navegador e o perfil habituais em http://127.0.0.1:8765/. Recarregue a página se estiver aberta. O HTML avulso funciona como convidado, em outro armazenamento.
 4. Se o aparelho já mostrar Em dia, use Sincronizar agora. Para configurar pela primeira vez, abra Conta no aparelho com seu histórico principal. Confira o e-mail e toque em Combinar treinos. Revise as quantidades e confirme. Espere aparecer Sincronizado. Repita no segundo aparelho com a mesma conta. De volta ao primeiro, toque em Sincronizar agora.
 5. Marque um caso no celular, aguarde o envio e sincronize no notebook. Depois experimente o sentido inverso. Ao repetir a sincronização, a quantidade de tentativas deve permanecer igual.
 
@@ -20,7 +20,7 @@ As alterações são enviadas após uma pausa de dois segundos nos registros. Of
 
 ## Inicialização no Windows
 
-O iniciador inclui o HTML. Use Python 3 com Tcl/Tk e associação de arquivos .pyw. Se necessário, clique com o botão direito em CubeLab-1.1.3.pyw e escolha Abrir com → Python. Na janela do CubeLab, use Abrir no navegador para reabrir a página ou Encerrar servidor quando terminar. Se a porta 8765 estiver ocupada pela Beta 4, encerre o iniciador anterior. A alternativa no terminal da pasta extraída é `py CubeLab-1.1.3.pyw`.
+O iniciador inclui o HTML. Use Python 3 com Tcl/Tk e associação de arquivos .pyw. Se necessário, clique com o botão direito em CubeLab-1.1.3.pyw (distribuição Windows v1.1.3) e escolha Abrir com → Python. Na janela do CubeLab, use Abrir no navegador para reabrir a página ou Encerrar servidor quando terminar. Se a porta 8765 estiver ocupada pela Beta 4, encerre o iniciador anterior. A alternativa no terminal da pasta extraída é `py CubeLab-1.1.3.pyw (distribuição Windows v1.1.3)`.
 
 ## Privacidade
 
@@ -28,14 +28,15 @@ A seção Conta → Privacidade e exclusão da conta permite exportar o progress
 
 ## Configuração inicial de desenvolvimento
 
-Quem já usa o login da Beta 3 pode ignorar esta seção. As URLs e as tabelas permanecem as mesmas.
 
 ## 1. Configurar o retorno no Supabase
 
-Abra [URL Configuration](https://supabase.com/dashboard/project/gkavcpiberiwixcqhyec/auth/url-configuration). Adicione estes dois endereços em Redirect URLs, um por vez. Inclua a barra final.
+Abra [URL Configuration](https://supabase.com/dashboard/project/gkavcpiberiwixcqhyec/auth/url-configuration). Preserve os endereços já cadastrados e adicione os que faltarem em Redirect URLs, um por vez. Inclua a barra final.
 
 - `http://127.0.0.1:8765/`
 - `com.matheusgdo.cubelab.preview://login-callback/`
+- `com.matheusgdo.cubelab://login-callback/`
+- `https://cubelab.ablepaper512.chatgpt.site/`
 
 Para o projeto de desenvolvimento, use `http://127.0.0.1:8765/` em Site URL se ainda estiver com o endereço de exemplo. Mantenha outros retornos legítimos. Não use curingas.
 
